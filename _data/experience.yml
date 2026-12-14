@@ -1,0 +1,27 @@
+- role: Software Engineer
+  org: InsightBridge Consulting & Research
+  location: Bengaluru
+  period: Feb 2025 – 2026
+  points:
+    - Designed multi-agent AI systems in LangGraph with stateful orchestration, conditional routing and human-in-the-loop approval, for travel, fitness and business-management products.
+    - Built CommandOS, an AI "C-suite" that runs CEO, CHRO and CSO agents on Gemini 2.5 Flash with Google Search grounding and a 39-method Zoho CRM integration.
+    - Shipped 12+ FastAPI microservices for e-commerce (product filtering, price tracking, wishlists, affiliate links, carts) on MongoDB and Docker.
+    - Built visual and semantic product search (CLIP, ResNet50, FAISS, MPNet) and an ensemble price-prediction engine (Prophet, RandomForest, rules).
+  stack: [Python, LangGraph, Gemini, FastAPI, MongoDB, Docker, GCP]
+
+- role: AICTE Intern
+  org: VaultOfCodes
+  location: Remote
+  period: Nov 2023 – Feb 2024
+  points:
+    - Built web apps including a to-do list, a login system with sessions and database storage, and a portfolio site, in HTML, CSS and Flask.
+    - Worked in a team of five using Git, with code reviews.
+  stack: [Python, Flask, HTML, CSS, Git]
+
+- role: B.Tech, Computer Science
+  org: Bangalore Institute of Technology
+  location: Bengaluru
+  period: 2021 – 2025
+  points:
+    - CGPA 8.17 / 10.
+  stack: []

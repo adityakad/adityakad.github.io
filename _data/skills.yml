@@ -1,0 +1,12 @@
+- group: AI & agents
+  items: [LangGraph, LangChain, Google Gemini, OpenAI GPT-4o, Prompt engineering, Human-in-the-loop workflows]
+- group: ML & vision
+  items: [PyTorch, TensorFlow, CLIP, ResNet50, YOLOv8, MediaPipe, FAISS, SentenceTransformers, Prophet]
+- group: Backend
+  items: [Python, FastAPI, Flask, Django, Pydantic, REST APIs, Async processing]
+- group: Data & cloud
+  items: [MongoDB, MySQL, Redis, Docker, Google Cloud, GitHub Actions]
+- group: Frontend
+  items: [JavaScript, TypeScript, React, HTML, CSS]
+- group: Integrations
+  items: [Zoho CRM API, SerpAPI, Amadeus API, Selenium]

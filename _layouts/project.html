@@ -1,0 +1,56 @@
+---
+layout: default
+---
+<article class="case container container--narrow">
+  <a class="back mono" href="{{ '/projects/' | relative_url }}">{% include icon.html name="back" %} all projects</a>
+
+  <header class="case__header">
+    <p class="eyebrow mono"><span class="tag tag--{{ page.kind | downcase }}">{{ page.kind }}</span> {{ page.period }}</p>
+    <h1>{{ page.title }}</h1>
+    <p class="lead">{{ page.summary }}</p>
+
+    <dl class="facts">
+      {% if page.role %}<div><dt>role</dt><dd>{{ page.role }}</dd></div>{% endif %}
+      {% if page.org %}<div><dt>where</dt><dd>{{ page.org }}</dd></div>{% endif %}
+      <div><dt>stack</dt><dd><ul class="chips">{% for t in page.stack %}<li>{{ t }}</li>{% endfor %}</ul></dd></div>
+    </dl>
+
+    {% if page.links %}
+    <div class="actions">
+      {% for l in page.links %}
+      <a class="btn {% if forloop.first %}btn--primary{% endif %}" href="{{ l.url }}" target="_blank" rel="noopener">{{ l.label }} {% include icon.html name="external" %}</a>
+      {% endfor %}
+    </div>
+    {% endif %}
+  </header>
+
+  {% if page.highlights %}
+  <section class="highlights" aria-label="Highlights">
+    {% for h in page.highlights %}
+    <div class="highlight">
+      <span class="highlight__value">{{ h.value }}</span>
+      <span class="highlight__label">{{ h.label }}</span>
+    </div>
+    {% endfor %}
+  </section>
+  {% endif %}
+
+  <div class="prose">
+    {{ content }}
+  </div>
+
+  {%- assign sorted = site.projects | sort: "order" -%}
+  {%- for p in sorted -%}
+    {%- if p.url == page.url -%}
+      {%- assign i = forloop.index0 | plus: 1 -%}
+      {%- if i >= sorted.size %}{% assign i = 0 %}{% endif -%}
+      {%- assign next = sorted[i] -%}
+    {%- endif -%}
+  {%- endfor -%}
+  {% if next and next.url != page.url %}
+  <a class="next" href="{{ next.url | relative_url }}">
+    <span class="mono muted small">next project</span>
+    <span class="next__title">{{ next.title }} {% include icon.html name="arrow" %}</span>
+  </a>
+  {% endif %}
+</article>

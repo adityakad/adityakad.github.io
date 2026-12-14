@@ -1,0 +1,18 @@
+<header class="nav">
+  <div class="container nav__inner">
+    <a class="nav__brand" href="{{ '/' | relative_url }}">
+      <span class="prompt">~/</span>aditya<span class="cursor" aria-hidden="true">_</span>
+    </a>
+    <button class="nav__toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
+      <span></span><span></span>
+    </button>
+    <nav id="nav-links" class="nav__links" aria-label="Main">
+      {%- assign home = '/' | relative_url -%}
+      <a href="{{ home }}#work">work</a>
+      <a href="{{ home }}#experience">experience</a>
+      <a href="{{ '/projects/' | relative_url }}"{% if page.url == '/projects/' or page.collection == 'projects' %} aria-current="page"{% endif %}>projects</a>
+      <a href="{{ home }}#skills">skills</a>
+      <a href="{{ home }}#contact" class="nav__cta">contact</a>
+    </nav>
+  </div>
+</header>

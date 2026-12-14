@@ -1,0 +1,6 @@
+<ul class="social" aria-label="Social links">
+  <li><a href="https://github.com/{{ site.author.github }}" target="_blank" rel="noopener" aria-label="GitHub">{% include icon.html name="github" %}</a></li>
+  {% if site.author.linkedin %}<li><a href="https://www.linkedin.com/in/{{ site.author.linkedin }}" target="_blank" rel="noopener" aria-label="LinkedIn">{% include icon.html name="linkedin" %}</a></li>{% endif %}
+  {% if site.author.twitter %}<li><a href="https://x.com/{{ site.author.twitter }}" target="_blank" rel="noopener" aria-label="X (Twitter)">{% include icon.html name="x" %}</a></li>{% endif %}
+  <li><a href="mailto:{{ site.author.email }}" aria-label="Email">{% include icon.html name="mail" %}</a></li>
+</ul>

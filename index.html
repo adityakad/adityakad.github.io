@@ -1,0 +1,137 @@
+---
+layout: default
+---
+<section class="hero container">
+  <div class="hero__text">
+    {% if site.availability != "" %}
+    <p class="status mono"><span class="status__dot" aria-hidden="true"></span>{{ site.availability }}</p>
+    {% endif %}
+    <h1 class="hero__title">
+      <span class="hero__hello mono">$ whoami</span>
+      {{ site.author.name }}
+    </h1>
+    <p class="hero__role mono"><span class="accent">&gt;</span> <span class="typed" data-words='["Software Engineer (AI)","building LangGraph agents","shipping FastAPI services","turning models into products"]'>{{ site.tagline }}</span></p>
+    <p class="hero__bio">
+      I build AI agents and the backend systems around them: LangGraph workflows that route,
+      plan and ask a human before acting, the FastAPI services that serve them, and the search
+      and ML pipelines underneath. Based in {{ site.author.location }}.
+    </p>
+    <div class="actions">
+      <a class="btn btn--primary" href="#work">See my work {% include icon.html name="arrow" %}</a>
+      {% if site.resume != "" %}
+      <a class="btn" href="{{ site.resume | relative_url }}" target="_blank">{% include icon.html name="file" %} Résumé</a>
+      {% endif %}
+      <a class="btn btn--ghost" href="#contact">Get in touch</a>
+    </div>
+    {% include social.html %}
+  </div>
+
+  <div class="hero__card terminal" aria-hidden="true">
+    <div class="terminal__bar"><span></span><span></span><span></span><em>aditya.json</em></div>
+<pre class="terminal__body"><code>{
+  <span class="k">"name"</span>: <span class="s">"Aditya Kadlimatti"</span>,
+  <span class="k">"role"</span>: <span class="s">"Software Engineer (AI)"</span>,
+  <span class="k">"focus"</span>: [<span class="s">"agents"</span>, <span class="s">"backend"</span>, <span class="s">"search"</span>],
+  <span class="k">"stack"</span>: [<span class="s">"Python"</span>, <span class="s">"LangGraph"</span>,
+            <span class="s">"FastAPI"</span>, <span class="s">"MongoDB"</span>],
+  <span class="k">"shipped"</span>: <span class="n">12</span>, <span class="c">// microservices</span>
+  <span class="k">"location"</span>: <span class="s">"Bengaluru"</span>
+}</code></pre>
+    <img class="hero__avatar" src="{{ '/assets/img/avatar.jpg' | relative_url }}" alt="" width="96" height="96">
+  </div>
+</section>
+
+<section id="work" class="section container">
+  <header class="section__head">
+    <h2><span class="mono accent">01.</span> Selected work</h2>
+    <a class="link mono" href="{{ '/projects/' | relative_url }}">all projects {% include icon.html name="arrow" %}</a>
+  </header>
+  <div class="grid">
+    {%- assign featured = site.projects | where: "featured", true | sort: "order" -%}
+    {%- for project in featured -%}
+      {% include project-card.html project=project %}
+    {%- endfor -%}
+  </div>
+</section>
+
+<section id="experience" class="section container">
+  <header class="section__head">
+    <h2><span class="mono accent">02.</span> Experience</h2>
+  </header>
+  <ol class="timeline">
+    {%- for job in site.data.experience -%}
+    <li class="timeline__item">
+      <div class="timeline__meta mono">{{ job.period }}</div>
+      <div class="timeline__body">
+        <h3>{{ job.role }} <span class="muted">· {{ job.org }}</span></h3>
+        <ul>
+          {%- for pt in job.points %}<li>{{ pt }}</li>{% endfor -%}
+        </ul>
+        {% if job.stack.size > 0 %}
+        <ul class="chips">{% for t in job.stack %}<li>{{ t }}</li>{% endfor %}</ul>
+        {% endif %}
+      </div>
+    </li>
+    {%- endfor -%}
+  </ol>
+</section>
+
+<section id="skills" class="section container">
+  <header class="section__head">
+    <h2><span class="mono accent">03.</span> Skills</h2>
+  </header>
+  <div class="skills">
+    {%- for g in site.data.skills -%}
+    <div class="skills__group">
+      <h3 class="mono">{{ g.group }}</h3>
+      <ul class="chips chips--lg">{% for s in g.items %}<li>{{ s }}</li>{% endfor %}</ul>
+    </div>
+    {%- endfor -%}
+  </div>
+</section>
+
+<section id="about" class="section container">
+  <header class="section__head">
+    <h2><span class="mono accent">04.</span> About</h2>
+  </header>
+  <div class="about">
+    <div class="prose">
+      <p>
+        I graduated in Computer Science from Bangalore Institute of Technology in 2025 and spent the
+        next year at InsightBridge building AI products end to end, from the agent graph and its prompts
+        down to the database schema and the Docker image it ships in.
+      </p>
+      <p>
+        I care about AI systems that hold up outside a demo: validation and repair loops instead of
+        trusting the first answer, caching so the same question doesn't cost twice, and a human approval
+        step wherever an agent can do something irreversible.
+      </p>
+      <p>Off the keyboard you'll find me on a tennis court, over a chessboard, or playing Valorant.</p>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="section container">
+  <header class="section__head">
+    <h2><span class="mono accent">05.</span> Contact</h2>
+  </header>
+  <div class="contact">
+    <div class="contact__intro">
+      <p class="lead">Have a role, a project or a question? Send a message and I'll reply within a couple of days.</p>
+      <button class="copy mono" type="button" data-copy="{{ site.author.email }}">
+        {% include icon.html name="mail" %} <span>{{ site.author.email }}</span> <em class="copy__hint">click to copy</em>
+      </button>
+      {% include social.html %}
+    </div>
+    <form class="form" action="https://formspree.io/f/{{ site.formspree_id }}" method="POST" data-email="{{ site.author.email }}">
+      <div class="form__row">
+        <label>Name<input name="name" type="text" autocomplete="name" required></label>
+        <label>Email<input name="email" type="email" autocomplete="email" required></label>
+      </div>
+      <label>Message<textarea name="message" rows="5" required></textarea></label>
+      <input type="text" name="_gotcha" class="visually-hidden" tabindex="-1" autocomplete="off">
+      <button class="btn btn--primary" type="submit">Send message {% include icon.html name="arrow" %}</button>
+      <p class="form__status mono" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>

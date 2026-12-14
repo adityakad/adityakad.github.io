@@ -1,0 +1,14 @@
+{%- assign p = include.project -%}
+<article class="card" data-kind="{{ p.kind | downcase }}">
+  <a class="card__link" href="{{ p.url | relative_url }}" aria-label="{{ p.title }} case study"></a>
+  <div class="card__top">
+    <span class="tag tag--{{ p.kind | downcase }}">{{ p.kind }}</span>
+    <span class="mono muted small">{{ p.period }}</span>
+  </div>
+  <h3 class="card__title">{{ p.title }}</h3>
+  <p class="card__summary">{{ p.summary }}</p>
+  <ul class="chips" aria-label="Tech stack">
+    {%- for t in p.stack limit: 5 %}<li>{{ t }}</li>{% endfor -%}
+  </ul>
+  <span class="card__more mono">read case study {% include icon.html name="arrow" %}</span>
+</article>
