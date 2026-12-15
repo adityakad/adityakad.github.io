@@ -1,6 +1,6 @@
 ---
 title: "Dots to Dialogue: Braille to speech"
-summary: "Point a camera at Braille text and hear it read aloud. Image preprocessing, a CNN that recognises Braille cells, and text-to-speech output."
+description: "Point a camera at Braille text and hear it read aloud. Image preprocessing, a CNN that recognises Braille cells, and text-to-speech output."
 kind: Personal
 period: "2024 – 2025"
 role: "College project: preprocessing pipeline and CNN classifier"

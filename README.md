@@ -25,7 +25,7 @@ Create `_projects/my-project.md`:
 ```yaml
 ---
 title: My project
-summary: One or two sentences for the card.
+description: One or two sentences for the card, page intro and link preview.
 kind: Personal        # or Work
 period: 2026
 role: What I did

@@ -1,6 +1,6 @@
 ---
 title: "CommandOS: an AI C-suite"
-summary: "A management platform where CEO, CHRO and CSO agents turn a company goal into department-level plans, grounded in live market data and the company's own CRM."
+description: "A management platform where CEO, CHRO and CSO agents turn a company goal into department-level plans, grounded in live market data and the company's own CRM."
 kind: Work
 period: "2025 – 2026"
 org: "InsightBridge"
