@@ -1,6 +1,6 @@
 ---
 title: "Multi-agent travel assistant"
-summary: "A chat assistant for HeyBobo that plans trips in plain language. A LangGraph router sends each message to flight, hotel and itinerary agents that run in parallel."
+description: "A chat assistant for HeyBobo that plans trips in plain language. A LangGraph router sends each message to flight, hotel and itinerary agents that run in parallel."
 kind: Work
 period: "2025 – 2026"
 org: "InsightBridge (HeyBobo)"

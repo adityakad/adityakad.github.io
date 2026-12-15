@@ -1,6 +1,6 @@
 ---
 title: "Contactless heart-rate monitor (rPPG)"
-summary: "Measures your pulse from an ordinary webcam by tracking tiny colour changes in your skin. Real-time video, deep-learning skin segmentation and FFT signal processing."
+description: "Measures your pulse from an ordinary webcam by tracking tiny colour changes in your skin. Real-time video, deep-learning skin segmentation and FFT signal processing."
 kind: Personal
 period: "2026"
 role: "Built on open-source rPPG research code; adapted, tuned and extended it"

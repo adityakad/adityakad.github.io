@@ -6,7 +6,7 @@
     <span class="mono muted small">{{ p.period }}</span>
   </div>
   <h3 class="card__title">{{ p.title }}</h3>
-  <p class="card__summary">{{ p.summary }}</p>
+  <p class="card__summary">{{ p.description }}</p>
   <ul class="chips" aria-label="Tech stack">
     {%- for t in p.stack limit: 5 %}<li>{{ t }}</li>{% endfor -%}
   </ul>

@@ -1,6 +1,6 @@
 ---
 title: "Ensemble price prediction"
-summary: "A \"should I buy now?\" engine that suggests a fair price for a product by combining Prophet forecasting, a RandomForest trend model and market rules, each weighted by its own confidence."
+description: "A \"should I buy now?\" engine that suggests a fair price for a product by combining Prophet forecasting, a RandomForest trend model and market rules, each weighted by its own confidence."
 kind: Work
 period: "2025"
 org: "InsightBridge (Dishoom)"

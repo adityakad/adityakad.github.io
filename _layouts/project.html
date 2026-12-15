@@ -7,7 +7,7 @@ layout: default
   <header class="case__header">
     <p class="eyebrow mono"><span class="tag tag--{{ page.kind | downcase }}">{{ page.kind }}</span> {{ page.period }}</p>
     <h1>{{ page.title }}</h1>
-    <p class="lead">{{ page.summary }}</p>
+    <p class="lead">{{ page.description }}</p>
 
     <dl class="facts">
       {% if page.role %}<div><dt>role</dt><dd>{{ page.role }}</dd></div>{% endif %}

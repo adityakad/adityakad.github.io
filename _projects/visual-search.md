@@ -1,6 +1,6 @@
 ---
 title: "Visual & semantic product search"
-summary: "Search a fashion catalogue by photo or by meaning. CLIP and ResNet50 embeddings in a FAISS index for \"find similar\", plus MPNet sentence embeddings with TF-IDF for text queries."
+description: "Search a fashion catalogue by photo or by meaning. CLIP and ResNet50 embeddings in a FAISS index for \"find similar\", plus MPNet sentence embeddings with TF-IDF for text queries."
 kind: Work
 period: "2025"
 org: "InsightBridge (Dishoom)"
