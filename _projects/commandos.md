@@ -4,8 +4,8 @@ description: "A management platform where CEO, CHRO and CSO agents turn a compan
 kind: Work
 period: "2025 – 2026"
 org: "InsightBridge"
-role: "Software Engineer: agent design, CRM integration, Skill Matrix service"
-order: 1
+role: "Contributor on a company project"
+order: 4.5
 featured: true
 stack: [Python, LangGraph, Gemini 2.5 Flash, GPT-4o-mini, FastAPI, MongoDB, Zoho CRM API, Docker]
 highlights:
@@ -23,7 +23,7 @@ Small companies don't have a strategy team. Founders set goals like "grow revenu
 but turning that into who does what, by when, with which people, is slow manual work, and it's
 usually done without looking at what the CRM data actually says.
 
-## What I built
+## What it does
 
 CommandOS simulates a leadership team. You give it a high-level directive and three AI executives
 work it through:
@@ -59,7 +59,7 @@ separate CEO and employee dashboards.
 
 ## Zoho CRM integration
 
-I wrote the CRM plugin as its own service: an API client covering 39 Zoho CRM methods (leads,
+The CRM plugin is its own service: an API client covering 39 Zoho CRM methods (leads,
 deals, accounts, contacts, tasks and more), a sync job that keeps a local copy fresh, and a tool layer
 so agents can query CRM data mid-reasoning. That way the CEO agent can say "pipeline is thin in
 segment X" based on real deals, not guesses.
@@ -76,6 +76,13 @@ A standalone FastAPI service that reads résumés and works out who in the compa
   with proficiency capped by years of experience.
 - Tracks availability, so fully-booked people aren't suggested, and exports a five-sheet Excel
   skills matrix.
+
+## The LangGraph version
+
+A later version runs as a LangGraph workflow. A CEO agent routes each question to CSO, CFO and COO
+agents that work in parallel, then combines their reports into one verdict. Department managers
+analyse their own Excel data before the COO reports, every verdict is checked against the company's
+policies (pass, warn or block), and decisions can become tickets.
 
 ## What I learned
 

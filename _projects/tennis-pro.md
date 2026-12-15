@@ -3,7 +3,7 @@ title: "Tennis Pro"
 description: "Full-stack ATP and WTA stats app: rankings, player profiles, results and head-to-heads on real tour data. ASP.NET Core 10 API with EF Core, Swagger and integration tests, a React frontend, and a pipeline that deploys only when every check passes."
 kind: Personal
 period: "2026"
-role: "Solo: API, data pipeline, frontend, deployment"
+role: "Personal project, built with AI assistance"
 order: 1.5
 featured: true
 stack: [C#, ASP.NET Core 10, EF Core, SQLite, React, Vite, xUnit, Docker, Render, GitHub Actions]

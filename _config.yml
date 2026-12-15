@@ -20,7 +20,7 @@ author:
 formspree_id: mwlbblna
 
 # Path to résumé PDF, e.g. /assets/resume.pdf. Leave empty to hide the button.
-resume: ""
+resume: /assets/resume.pdf
 
 # Shown in the hero. Set to "" to hide.
 availability: Open to software engineering roles
