@@ -1,6 +1,6 @@
 ---
 title: "Tennis Pro"
-summary: "Full-stack ATP and WTA stats app: rankings, player profiles, results and head-to-heads on real tour data. ASP.NET Core 10 API with EF Core, Swagger and integration tests, a React frontend, deployed on Render from one Blueprint."
+summary: "Full-stack ATP and WTA stats app: rankings, player profiles, results and head-to-heads on real tour data. ASP.NET Core 10 API with EF Core, Swagger and integration tests, a React frontend, and a pipeline that deploys only when every check passes."
 kind: Personal
 period: "2026"
 role: "Solo: API, data pipeline, frontend, deployment"
@@ -71,8 +71,30 @@ a production service: real data, documented endpoints, tests and a repeatable de
   SQLite database. They check things like "a player's wins plus losses equals their match count" and
   "a new match appears straight away".
 - A **multi-stage Docker image** that runs as a non-root user.
-- **GitHub Actions** runs the tests, the image build, and the web lint and build.
 - **One Render Blueprint** creates both services.
+
+## From push to production
+
+```
+ push to main
+      |
+      v
+ API tests + web lint and build
+      |
+      v
+ build API image --> smoke test --> publish to GHCR
+                                         |
+                                         v
+                       all checks pass: Render deploys
+```
+
+- The **smoke test** starts the freshly built image and checks that it's healthy, has its data,
+  serves the docs, refuses writes when no admin key is set, and doesn't run as root.
+- The **image that passed** is the one published, tagged with its commit SHA, so any version can be
+  pulled and run again.
+- **Render waits for the checks**, then builds from the same commit. A failing test stops the deploy.
+- **No deploy secrets:** there are no SSH keys or registry passwords to store. Publishing uses the
+  short-lived token GitHub issues for each run.
 
 ## Something I learned
 
