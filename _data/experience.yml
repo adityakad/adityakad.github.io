@@ -1,13 +1,23 @@
 - role: Software Engineer
-  org: InsightBridge Consulting & Research
+  org: HeyBobo.ai (formerly InsightBridge Consulting)
   location: Bengaluru
-  period: Feb 2025 – 2026
+  period: Jul 2025 – Mar 2026
   points:
-    - Designed multi-agent AI systems in LangGraph with stateful orchestration, conditional routing and human-in-the-loop approval, for travel, fitness and business-management products.
-    - Built CommandOS, an AI "C-suite" that runs CEO, CHRO and CSO agents on Gemini 2.5 Flash with Google Search grounding and a 39-method Zoho CRM integration.
-    - Shipped 12+ FastAPI microservices for e-commerce (product filtering, price tracking, wishlists, affiliate links, carts) on MongoDB and Docker.
+    - Built a multi-agent travel assistant in LangGraph that plans flights, hotels and itineraries in one chat, with agents running in parallel and memory across turns.
+    - Engineered 100+ production web scrapers processing 100K+ products daily across India, UAE and USA.
+    - Shipped 12+ FastAPI microservices for e-commerce (product filtering, price history, wishlists, affiliate links, cart) on MongoDB and Docker.
     - Built visual and semantic product search (CLIP, ResNet50, FAISS, MPNet) and an ensemble price-prediction engine (Prophet, RandomForest, rules).
-  stack: [Python, LangGraph, Gemini, FastAPI, MongoDB, Docker, GCP]
+    - Contributed to CommandOS, a multi-agent "executive team" for business decisions.
+  stack: [Python, LangGraph, FastAPI, MongoDB, Docker, GCP]
+
+- role: Python Developer Intern
+  org: HeyBobo.ai (formerly InsightBridge Consulting)
+  location: Bengaluru
+  period: Feb 2025 – Jul 2025
+  points:
+    - Built scraping backends with Django, Selenium and BeautifulSoup, and REST APIs with Django REST Framework.
+    - Implemented an image similarity search API using ResNet50 and GCP, and a spelling correction API with auto-suggestions.
+  stack: [Python, Django, Selenium, ResNet50, GCP]
 
 - role: AICTE Intern
   org: VaultOfCodes

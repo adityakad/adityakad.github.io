@@ -5,9 +5,9 @@ kind: Work
 period: "2025 – 2026"
 org: "InsightBridge (HeyBobo)"
 role: "Software Engineer: graph design, flight recommendation agent, backend"
-order: 2
+order: 1
 featured: true
-stack: [Python, LangGraph, Gemini, FastAPI, SerpAPI, Redis, MongoDB, React]
+stack: [Python, LangGraph, Gemini, FastAPI, SerpAPI, MongoDB, React]
 highlights:
   - value: "3"
     label: agents running in parallel
@@ -71,7 +71,7 @@ I built the flight agent first as a standalone LangGraph service, then folded it
 - **Multi-factor scoring** ranks options on price, duration, number of layovers and carbon
   emissions, and the agent explains its top 5 picks.
 - **Caching** stores recommendations so repeat and near-repeat queries return instantly.
-  The planner service also uses Redis.
+  The planner caches its results in MongoDB, with a file fallback.
 
 ## Engineering decisions
 
