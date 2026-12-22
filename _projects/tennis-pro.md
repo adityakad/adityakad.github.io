@@ -36,16 +36,7 @@ a production service: real data, documented endpoints, tests and a repeatable de
 
 ## How it fits together
 
-```
- CSV dataset --> build_seed.py --> seed JSON (in repo)
-                                         | loaded on start
- ┌──────────────────┐  fetch  ┌──────────v──────────────┐
- │ React + Vite     │ ------> │ ASP.NET Core 10 API     │
- │ static site      │         │ controllers -> EF Core  │
- │ (Render)         │         │ SQLite + output cache   │
- └──────────────────┘         │ (Docker on Render)      │
-                              └─────────────────────────┘
-```
+{% include flow.html id="tennis-pro-system" %}
 
 - **Data:** a Python script turns Jeff Sackmann's open tennis dataset into seed files:
   - the top 200 on each tour at the latest ranking date
@@ -81,24 +72,10 @@ a production service: real data, documented endpoints, tests and a repeatable de
 
 ## From push to production
 
-```
- push to main
-      |
-      v
- API tests + web lint and build
-      |
-      v
- build API image --> smoke test --> publish to GHCR
-                                         |
-                                         v
-                       all checks pass: Render deploys
-```
+{% include flow.html id="tennis-pro-pipeline" %}
 
 - The **smoke test** starts the freshly built image and checks that it's healthy, has its data,
   serves the docs, refuses writes when no admin key is set, and doesn't run as root.
-- The **image that passed** is the one published, tagged with its commit SHA, so any version can be
-  pulled and run again.
-- **Render waits for the checks**, then builds from the same commit. A failing test stops the deploy.
 - **No deploy secrets:** there are no SSH keys or registry passwords to store. Publishing uses the
   short-lived token GitHub issues for each run.
 

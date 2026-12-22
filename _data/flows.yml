@@ -1,0 +1,94 @@
+# Flow diagrams for the case studies. Use with: {% include flow.html id="pitwall" %}
+#
+# With art: an animated picture from _includes/flows/<id>.svg, and these steps as its captions.
+#           The captions light up in order as the picture plays.
+# Without:  step cards, one per step, with an icon from _includes/icons/.
+#
+# kind sets the colour: input (blue), decide (green), work (teal), result (purple)
+
+travel-assistant:
+  art: true
+  label: How a message becomes one reply
+  alt: "A flight map. A plane flies from your message to the router and the detail check, splits into three planes for flights, hotels and the planner, and they land together at one reply."
+  steps:
+    - {kind: input, title: Your message, text: 'For example, "find me a hotel in Manali".'}
+    - {kind: decide, title: Router, text: "An LLM works out which agents are needed, so a hotel question doesn't waste time on flights."}
+    - {kind: decide, title: Check the details, text: 'Pulls out dates, travellers and budget, and asks if something is missing. After "actually, make it Goa", only the affected agents run again.'}
+    - {kind: work, title: Three agents at once, text: "Flights, hotels and the planner all work at the same time."}
+    - {kind: result, title: One reply, text: Everything merged into a single answer.}
+
+pitwall:
+  art: true
+  label: How a question is answered
+  alt: "A race track. A question starts on the grid, the track splits into two lanes for keyword and meaning search, then passes the model and a quote check. Good laps reach the chequered flag, and the rest go to the pit lane."
+  steps:
+    - {kind: input, title: Question, text: 'For example, "Is traction control allowed?"'}
+    - {kind: work, title: Two searches, text: "BM25 finds article numbers and exact terms, and vector search finds the same idea in other words. Rank fusion merges them and keeps the top 6."}
+    - {kind: work, title: Gemini, text: Writes an answer with a word-for-word quote for every source.}
+    - {kind: decide, title: Quote check, text: "Is each quote really in the article it cites? Any that aren't are dropped."}
+    - {kind: result, title: Flag or pit lane, text: "Verified quotes finish as an answer with its articles. With none, it refuses instead of guessing."}
+
+rppg:
+  art: true
+  label: From webcam video to heart rate
+  alt: "A face on a webcam with its forehead and cheeks highlighted, three noisy colour signals passing through a filter to become one clean wave, a frequency chart with one tall bar, and a beating heart."
+  steps:
+    - {kind: input, title: Webcam, text: Frames are captured in their own process.}
+    - {kind: work, title: Skin mask, text: "A LinkNet model picks out skin, so hair and background don't add noise. MediaPipe face detection is the lighter option."}
+    - {kind: work, title: Colour signal, text: "Averages the red, green and blue of the skin in every frame."}
+    - {kind: work, title: Band-pass filter, text: "Keeps only 0.7 to 4 Hz, the range of a human pulse."}
+    - {kind: work, title: FFT, text: Finds the strongest frequency left in the signal.}
+    - {kind: result, title: Heart rate, text: "That frequency, in beats per minute."}
+
+dots-to-dialogue:
+  art: true
+  label: From a photo of Braille to speech
+  alt: "A noisy photo of Braille is scanned clean, split into five cells, and read as the letters h, e, l, l, o, which are then spoken aloud."
+  steps:
+    - {kind: input, title: Photo of Braille, text: Uneven light and specks make the dots hard to see.}
+    - {kind: work, title: Clean-up, text: "Grayscale, denoising and thresholding bring out the dots. De-skewing lines up the rows."}
+    - {kind: work, title: Find the cells, text: Locates the dot grid and crops each six-dot cell.}
+    - {kind: work, title: CNN classifier, text: "One cell in, one character out."}
+    - {kind: work, title: Text, text: Characters are joined into words.}
+    - {kind: result, title: Speech, text: "Text-to-speech reads it aloud, in more than one language."}
+
+commandos:
+  art: true
+  label: How a business question becomes tickets
+  alt: "A boardroom table seen from above. The CEO agent sends a question to the CSO, CFO and COO agents, collects their answers, and passes the verdict through a traffic light that turns it into tickets."
+  steps:
+    - {kind: decide, title: CEO agent, text: Takes the business question and decides which executives to consult.}
+    - {kind: work, title: Executives, text: "Strategy, finance and operations work at the same time. Department managers analyse their own Excel data before the COO reports."}
+    - {kind: decide, title: CEO verdict, text: Combines the reports into one decision.}
+    - {kind: decide, title: Policy check, text: "Compares the verdict with the company's rules: pass, warn or block."}
+    - {kind: result, title: Tickets, text: "Decisions can become tickets, so they turn into work someone owns."}
+
+visual-search:
+  art: true
+  label: How a photo finds similar products
+  alt: "Catalogue images are placed on a map where similar products sit close together. A photo of a shoe goes through the same encoder, lands among the other shoes, and the nearest ones light up."
+  steps:
+    - {kind: input, title: Catalogue images, text: "Encoded ahead of time, so similar products end up close together."}
+    - {kind: input, title: Shopper's photo, text: Arrives at search time.}
+    - {kind: work, title: The same encoder, text: CLIP or ResNet50 turns the photo into numbers that describe how it looks.}
+    - {kind: work, title: FAISS index, text: Finds the catalogue images closest to the photo.}
+    - {kind: result, title: Top matches, text: "Visually similar products, with prices and links."}
+
+tennis-pro-system:
+  art: true
+  label: How the website, API and data fit together
+  alt: "A tennis court. Data drops in to the API, then the website and the API rally a ball: a request goes over the net and the answer comes back."
+  steps:
+    - {kind: result, title: Tennis data, text: "A Python script turns an open dataset into seed files, which the API loads on start."}
+    - {kind: input, title: Website serves, text: "React and Vite, hosted as a static site. It asks the API for data."}
+    - {kind: decide, title: API returns, text: "ASP.NET Core 10, EF Core and SQLite with an output cache, in Docker."}
+
+tennis-pro-pipeline:
+  label: From a push to a live deploy
+  steps:
+    - {kind: input, icon: git-branch, title: Push to main}
+    - {kind: decide, icon: test-pipe, title: Tests, text: "API tests, plus lint and build for the website."}
+    - {kind: work, icon: package, title: Build the API image}
+    - {kind: decide, icon: flame, title: Smoke test, text: Starts the new image and checks that it really works.}
+    - {kind: work, icon: cloud-upload, title: Publish to GHCR, text: "The image that passed is the one published, tagged with its commit."}
+    - {kind: result, icon: rocket, title: Render deploys, text: "Waits for every check, then builds from the same commit. A failing test stops the deploy."}

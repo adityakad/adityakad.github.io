@@ -37,28 +37,10 @@ only from the official FIA documents, and shows the text it relied on.
 
 ## How it works
 
-```
- question
-    |
-    v
- search the rules        keywords (BM25) + meaning (vectors), merged: top 6
-    |
-    v
- Gemini                  writes an answer with a word-for-word quote per source
-    |
-    v
- quote check             is each quote really in that article?
-    |
-    +--> yes: answer + cited articles
-    +--> no:  refuse
-```
+{% include flow.html id="pitwall" %}
 
 - **One chunk per article.** The PDFs are split on their own numbering, so a citation points to the
   exact clause, not just a page.
-- **Two kinds of search.** Keyword search catches article numbers and exact terms, vector search
-  catches questions worded differently, and reciprocal rank fusion merges the two lists.
-- **Every quote is checked.** Quotes that aren't in the cited passage are dropped, and an answer
-  with no verified quote becomes a refusal.
 - **Future rules stay separate.** Changes approved for 2027 are labelled, so they never pass as
   the current rule.
 

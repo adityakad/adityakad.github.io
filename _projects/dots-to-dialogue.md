@@ -25,18 +25,9 @@ teachers and volunteers to help. Dots to Dialogue turns a photo of Braille into 
 
 ## Pipeline
 
-```
- photo ──► preprocessing ──► cell segmentation ──► CNN classifier ──► text ──► text-to-speech
-           (grayscale,        (find dot grid,      (one Braille cell      (audio)
-            denoise,           crop each cell)       → one character)
-            threshold)
-```
+{% include flow.html id="dots-to-dialogue" %}
 
-- **Preprocessing** was the most important part: grayscale conversion, denoising and adaptive
-  thresholding so raised dots stand out under uneven lighting, then de-skewing so rows line up.
-- **Segmentation** finds the dot grid and crops each six-dot Braille cell.
-- A **CNN** classifies each cell into a character, and the characters are joined into words.
-- **Text-to-speech** reads the result aloud, in more than one language.
+The clean-up step mattered most: everything after it depends on seeing the dots clearly.
 
 ## Results
 

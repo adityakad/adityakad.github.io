@@ -737,6 +737,122 @@ ul { margin: 0; padding: 0; }
 }
 .prose blockquote p:last-child { margin: 0; }
 
+/* --------------------------------------------------------------------------
+   Flow diagrams (_includes/flow.html, data in _data/flows.yml)
+   -------------------------------------------------------------------------- */
+.flow {
+  --c: var(--accent-2);
+  margin: 1.75rem 0;
+  padding: 1.5rem;
+  background: var(--bg-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+.flow--input { --c: var(--work); }
+.flow--decide { --c: var(--accent); }
+.flow--work { --c: var(--accent-2); }
+.flow--result { --c: var(--personal); }
+.flow strong { display: block; color: var(--text); font-size: 1rem; }
+.flow__text { display: block; }
+.flow__icon {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 40px; height: 40px;
+  border: 1px solid var(--c);
+  border-radius: 10px;
+  background: var(--surface-2);
+  color: var(--c);
+}
+.flow__icon .icon { width: 20px; height: 20px; }
+
+.flow .flow__steps { list-style: none; margin: 0; padding: 0; }
+.flow .flow__step { position: relative; margin: 0; padding: 0 0 1.6rem 58px; min-height: 66px; }
+.flow .flow__step:last-child { padding-bottom: 0; min-height: 40px; }
+.flow__step > .flow__icon { position: absolute; left: 0; top: 0; }
+/* a title on its own lines up with the middle of its icon */
+.flow__step > strong { padding-top: 7px; }
+.flow__step > strong:has(+ .flow__text) { padding-top: 0; }
+
+/* the line to the next step, with an arrowhead and a travelling dot */
+.flow__rail { position: absolute; left: 19px; top: 20px; bottom: -20px; width: 2px; background: var(--border-2); }
+.flow__rail::before {
+  content: "";
+  position: absolute;
+  left: -4px; bottom: 21px;
+  border: 5px solid transparent;
+  border-top: 6px solid var(--muted);
+  border-bottom: 0;
+}
+.flow__rail i { position: absolute; inset: 0; opacity: 0; }
+.flow__rail i::after {
+  content: "";
+  position: absolute;
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 10px 1px rgba(126, 231, 135, 0.55);
+}
+.flow__rail i::after { left: -3px; bottom: -4px; }
+
+/* Each line owns 1/n of the loop, so one dot appears to travel the whole way down.
+   The keyframes assume six steps, which means five lines (20% each). */
+.flow__rail i { animation: flow-down calc(var(--n) * 1s) linear calc(var(--i) * 1s) infinite; }
+@keyframes flow-down { 0% { transform: translateY(-100%); opacity: 1; } 20% { transform: none; opacity: 1; } 20.01%, 100% { transform: none; opacity: 0; } }
+
+/* illustrated flows: a picture on top, captions underneath */
+.flow--art { padding: 0; overflow: hidden; }
+.art { display: block; width: 100%; height: auto; border-bottom: 1px solid var(--border); font-family: var(--font); }
+.art text { user-select: none; }
+.art__n text, .art__t { font-weight: 700; }
+.art__n text { fill: #0b0d10; }
+.flow .flow__legend {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.25rem;
+  list-style: none;
+  margin: 0;
+  padding: 0.75rem;
+}
+.flow .flow__legend > li {
+  position: relative;
+  grid-column: span 2;
+  margin: 0;
+  padding: 0.7rem 0.75rem 0.75rem 2.75rem;
+  border-radius: 10px;
+  transition: background 0.3s;
+}
+/* two left over on the last row: share it */
+.flow .flow__legend > li:nth-child(3n + 1):nth-last-child(2),
+.flow .flow__legend > li:nth-child(3n + 2):last-child { grid-column: span 3; }
+.flow__legend strong { font-size: 0.95rem; }
+.flow__legend .flow__text { font-size: 0.875rem; }
+.flow__num {
+  position: absolute;
+  left: 0.75rem; top: 0.75rem;
+  display: grid;
+  place-items: center;
+  width: 22px; height: 22px;
+  border: 1.5px solid var(--c);
+  border-radius: 50%;
+  color: var(--c);
+  font: 700 0.75rem/1 var(--font);
+  transition: background 0.3s, color 0.3s;
+}
+.flow__legend .is-on { background: var(--surface-2); }
+.flow__legend .is-on .flow__num { background: var(--c); color: #0b0d10; }
+
+@media (max-width: 640px) {
+  .flow { padding: 1.15rem; }
+  .flow .flow__step { padding-left: 54px; }
+  .flow--art { padding: 0; }
+  .flow .flow__legend { display: block; padding: 0.5rem; }
+  .art__n { transform: scale(1.25); }
+}
+
 .next {
   display: flex;
   flex-direction: column;
@@ -834,4 +950,5 @@ ul { margin: 0; padding: 0; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   html { scroll-behavior: auto; }
   .js .reveal { opacity: 1; transform: none; }
+  .flow__rail i { display: none; }
 }

@@ -29,38 +29,9 @@ what you said three messages ago.
 
 Every message goes through a LangGraph state machine:
 
-```
- user message
-      │
- ┌────▼─────────┐   LLM decides which capabilities are needed
- │ Router       │   (flights? hotels? an itinerary? all three?)
- └────┬─────────┘
- ┌────▼─────────┐   LLM pulls out structured params:
- │ Param        │   origin, destination, dates, travellers, budget
- │ extractor    │
- └────┬─────────┘
- ┌────▼─────────┐   notices "actually, make it Goa" mid-conversation
- │ Change       │   and invalidates stale results
- │ detector     │
- └────┬─────────┘
-      │ parallel fan-out
- ┌────┼──────────────┐
- ▼    ▼              ▼
-Flight Hotel      Planner
-agent  agent      agent
- └────┼──────────────┘
- ┌────▼─────────┐
- │ Conversation │   merges results into one reply
- └──────────────┘
-```
+{% include flow.html id="travel-assistant" %}
 
-- **Router node.** An LLM call classifies intent and chooses which agents to run, so "find me
-  a hotel" doesn't waste time on flights.
-- **Parameter gate.** Agents only run once required fields are present. Otherwise the
-  assistant asks a follow-up question instead of guessing.
-- **Change detection.** If the user changes the destination or dates mid-conversation,
-  the graph detects it and re-runs only the affected agents.
-- **Sessions.** Each conversation has a `thread_id`, so multi-turn context survives between requests.
+Each conversation has a `thread_id`, so the assistant remembers earlier turns between requests.
 
 ## Flight recommendation agent
 

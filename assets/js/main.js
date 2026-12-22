@@ -70,6 +70,42 @@
     });
   }
 
+  // Illustrated flows: play while on screen, and light up the caption for the current step
+  document.querySelectorAll(".flow--art").forEach(function (fig) {
+    var svg = fig.querySelector(".art");
+    var captions = fig.querySelectorAll(".flow__legend > li");
+    if (!svg || !svg.pauseAnimations) return;
+    if (reduceMotion) {
+      svg.setCurrentTime(Number(svg.dataset.still));
+      svg.pauseAnimations();
+      return;
+    }
+    var marks = svg.dataset.marks.split(",").map(Number);
+    var loop = Number(svg.dataset.loop);
+    var timer = 0, seen = false;
+
+    function sync() {
+      var t = svg.getCurrentTime() % loop, current = 0;
+      marks.forEach(function (m, n) { if (t >= m) current = n; });
+      captions.forEach(function (li, n) { li.classList.toggle("is-on", n === current); });
+    }
+    function play(on) {
+      clearInterval(timer);
+      if (!on) { svg.pauseAnimations(); return; }
+      if (!seen) { seen = true; svg.setCurrentTime(0); }
+      svg.unpauseAnimations();
+      timer = setInterval(sync, 120);
+      sync();
+    }
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (entries) {
+        play(entries[entries.length - 1].isIntersecting);
+      }, { threshold: 0.35 }).observe(svg);
+    } else {
+      play(true);
+    }
+  });
+
   // Card spotlight follows the cursor
   document.querySelectorAll(".card").forEach(function (card) {
     card.addEventListener("pointermove", function (e) {

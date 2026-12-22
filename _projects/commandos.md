@@ -30,32 +30,7 @@ usually done without looking at what the CRM data actually says.
 CommandOS simulates a leadership team. You ask a business question, and AI executives work it
 through as a LangGraph workflow:
 
-- A **CEO agent** decides which executives to consult, then combines their reports into one verdict.
-- **CSO, CFO and COO agents** work in parallel on strategy, finance and operations. Department
-  managers analyse their own Excel data before the COO reports.
-- A **policy check** compares every verdict with the company's rules: pass, warn or block.
-- Decisions can become **tickets**, so they turn into work someone owns.
-
-```
-                 business question
-                        |
-                        v
-                    CEO agent
-                        |
-          +-------------+-------------+
-          v             v             v
-      CSO agent     CFO agent     COO agent <-- department managers
-          |             |             |
-          +-------------+-------------+
-                        v
-                   CEO verdict
-                        |
-                        v
-          policy check (pass, warn, block)
-                        |
-                        v
-                     tickets
-```
+{% include flow.html id="commandos" %}
 
 ## The first version
 

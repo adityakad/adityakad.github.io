@@ -27,28 +27,12 @@ differently. We needed search that works on **what a product looks like** and **
 
 ## Visual search: "find similar"
 
-```
- offline                                   online
- ───────                                   ──────
- catalogue images                          query image
-      │                                         │
- ┌────▼──────────┐                         ┌────▼──────────┐
- │ CLIP / ResNet50│  feature vectors       │ same encoder  │
- │ encoder       ├──────────┐              └────┬──────────┘
- └───────────────┘          │                   │
-                      ┌─────▼──────┐  k-NN      │
-                      │ FAISS index│◄───────────┘
-                      └─────┬──────┘
-                            ▼
-                    top-k similar products
-```
+{% include flow.html id="visual-search" %}
 
 - I compared several encoders (**VGG16, ResNet50 and CLIP**) on real catalogue images. CLIP gave the
   best "same style" matches, and ResNet50 was a strong, cheaper baseline.
-- An **offline job** encodes the whole catalogue and builds a **FAISS** index, so a query only needs
-  one forward pass and a nearest-neighbour lookup.
-- A small web service takes an uploaded photo and returns visually similar products with prices and
-  links.
+- The catalogue is encoded **ahead of time**, so each search needs only one pass through the model and
+  one lookup.
 
 ## Semantic text search
 

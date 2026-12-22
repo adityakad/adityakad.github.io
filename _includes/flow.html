@@ -1,0 +1,27 @@
+{%- comment -%} Flow diagram from _data/flows.yml. Usage: {% raw %}{% include flow.html id="pitwall" %}{% endraw %} {%- endcomment -%}
+{%- assign flow = site.data.flows[include.id] -%}
+{::nomarkdown}
+{% if flow.art %}<figure class="flow flow--art" aria-label="{{ flow.label | escape }}">
+{% include flows/{{ include.id }}.svg %}
+<ol class="flow__legend" role="list">
+{%- for s in flow.steps -%}
+<li class="flow--{{ s.kind }}"><span class="flow__num">{{ forloop.index }}</span><strong>{{ s.title }}</strong><span class="flow__text">{{ s.text }}</span></li>
+{%- endfor -%}
+</ol>
+</figure>
+{%- else -%}
+{%- assign segments = flow.steps.size | minus: 1 -%}
+<figure class="flow" aria-label="{{ flow.label | escape }}">
+<ol class="flow__steps" style="--n:{{ segments }}" role="list">
+{%- for s in flow.steps -%}
+<li class="flow__step flow--{{ s.kind }}" style="--i:{{ forloop.index0 }}">
+<span class="flow__icon">{% include icons/{{ s.icon }}.svg %}</span>
+<strong>{{ s.title }}</strong>
+{%- if s.text %}<span class="flow__text">{{ s.text }}</span>{% endif -%}
+{%- unless forloop.last %}<span class="flow__rail" aria-hidden="true"><i></i></span>{% endunless -%}
+</li>
+{%- endfor -%}
+</ol>
+</figure>
+{% endif %}
+{:/nomarkdown}

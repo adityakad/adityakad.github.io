@@ -26,20 +26,10 @@ signal from a normal camera, which makes heart-rate monitoring possible with no 
 
 ## Pipeline
 
-```
- webcam ──► frame capture ──► skin segmentation ──► colour signal ──► band-pass ──► FFT ──► BPM
-            (process 1)       (LinkNet / face      (mean RGB over     (0.7–4 Hz)    peak
-                               landmarks)           skin pixels)                     freq
-                                      │
-                                      └──► live plot (process 3)
-```
+{% include flow.html id="rppg" %}
 
-- **Region of interest:** a LinkNet segmentation model picks out skin pixels, so hair,
-  background and glasses don't add noise. MediaPipe face detection is the lighter alternative.
 - **Signal extraction:** I compared the classic **Green-channel** and **POS (plane-orthogonal-to-skin)**
   methods. POS was much more robust to lighting changes and small head movements.
-- **Heart rate:** after band-pass filtering to the human heart-rate range, the dominant frequency
-  in the FFT gives beats per minute.
 - **Real time:** capture, mask processing and live plotting run as **separate processes**,
   with CUDA for the segmentation model, keeping the loop near camera frame rate.
 
