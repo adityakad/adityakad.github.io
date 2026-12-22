@@ -63,6 +63,7 @@ image: /assets/img/city/social.jpg
           <p class="board__meta">{% if p.kind == "Work" %}Built at HeyBobo.ai{% else %}{% if slug == "dots-to-dialogue" %}College research{% else %}My own project{% endif %}{% endif %} with {{ p.stack | slice: 0, 4 | join: ", " }}</p>
           <div class="board__links">
             <a class="btn btn--paint" href="{{ p.url | relative_url }}">How it works<span class="visually-hidden">: {{ c.name }}</span> {% include icon.html name="arrow" %}</a>
+            {% if p.play %}<a class="btn btn--line" href="{{ p.url | relative_url }}#try">Try it<span class="visually-hidden">: {{ c.name }}</span></a>{% endif %}
             {% if demo %}<a class="btn btn--line" href="{{ demo.url }}" target="_blank" rel="noopener">Try it<span class="visually-hidden">: {{ c.name }} live demo</span></a>{% endif %}
             {% if source %}<a class="btn btn--line" href="{{ source.url }}" target="_blank" rel="noopener">Code<span class="visually-hidden">: {{ c.name }}</span></a>{% endif %}
           </div>

@@ -13,14 +13,16 @@ layout: default
       <div class="board__top"><h1>{{ page.title }}</h1></div>
       <div class="board__body">
         <p class="board__line">{{ page.description }}</p>
-        {% if page.links %}
+        {% if page.links or page.play %}
         <div class="board__links">
-          {% for l in page.links %}<a class="btn {% if forloop.first %}btn--paint{% else %}btn--line{% endif %}" href="{{ l.url }}" target="_blank" rel="noopener">{{ l.label }} {% include icon.html name="external" %}</a>{% endfor %}
+          {% if page.play %}<a class="btn btn--paint" href="#try">{{ page.play }}</a>{% endif %}
+          {% for l in page.links %}<a class="btn {% if forloop.first and page.play == nil %}btn--paint{% else %}btn--line{% endif %}" href="{{ l.url }}" target="_blank" rel="noopener">{{ l.label }} {% include icon.html name="external" %}</a>{% endfor %}
         </div>
         {% if page.demo_note %}<p class="demo-note">Free hosting: if nobody has used the demo recently, the first load can take up to a minute.</p>{% endif %}
         {% endif %}
       </div>
     </header>
+    {% if page.play %}</div>{% include play/{{ slug }}.html %}<div class="wrap case__in">{% endif %}
 
     <dl class="facts">
       {% if page.role %}<div><dt>My part</dt><dd>{{ page.role }}</dd></div>{% endif %}

@@ -5,6 +5,7 @@ kind: Personal
 period: "2026"
 role: "Built on open-source rPPG research code; adapted, tuned and extended it"
 order: 5
+play: "Try it on yourself"
 image: /assets/img/city/rppg-social.jpg
 stack: [Python, PyTorch, OpenCV, MediaPipe, NumPy, SciPy, CUDA]
 highlights:
@@ -37,3 +38,10 @@ I started from open-source rPPG research implementations and turned them into so
 live and compare: wiring up the multi-process pipeline, switching between face-detector and
 segmentation ROIs, logging per-frame signals to CSV, and comparing Green vs POS output against a
 reference pulse reading.
+
+## The version on this page
+
+The mirror above runs a lighter version of the same idea, written for the browser so it works on a phone with no
+graphics card. It uses the same **POS** method and the same FFT step. The difference is how it finds your skin: by
+colour, inside the oval, instead of with a neural network. It only shows a number when one rhythm stands clearly above
+the noise and stays put for a few seconds. In poor light it will say so rather than guess.

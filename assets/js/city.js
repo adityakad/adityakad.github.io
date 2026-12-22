@@ -583,8 +583,9 @@ export function createCity(canvas, options = {}) {
     ticks.push((t) => balls.forEach((o) => { const T = 4.4, f = mod(t + o.j * 0.32 - o.i * 0.12, T) / T, a = hub[o.i], b = top[o.i], k = f < 0.36 ? smooth(0, 0.36, f) : f < 0.52 ? 1 : f < 0.88 ? 1 - smooth(0.52, 0.88, f) : 0; o.m.visible = (f > 0.01 && f < 0.36) || (f > 0.52 && f < 0.88); o.m.position.set(lerp(a[0], b[0], k), a[2] + 0.75 + Math.sin(k * Math.PI) * 0.5, lerp(a[1], b[1], k)); }));
   }
 
-  // 7. heart-rate monitor: a hospital whose heart beats at 72
+  // 7. heart-rate monitor: a hospital whose heart beats at 72, or at your own pulse once you have measured it
   {
+    let ph = 0;
     const g = plot(7, "#dfe6ea", 30), near = close(7);
     solid.box(18, 8.4, 6.4, -1, 0.3, -4.6, C.white); solid.box(18.6, 0.5, 7, -1, 8.7, -4.6, C.red); solid.box(6.4, 5, 5.6, 10.8, 0.3, -4.4, "#f6cfd6"); solid.box(6.8, 0.4, 6, 10.8, 5.3, -4.4, C.white);
     for (let i = 0; i < 9; i++) { win(1.2, 1.2, 0.14, -9 + i * 2, 3.35, -1.36); if (Math.abs(i - 4) > 0.5) win(1.2, 1.5, 0.14, -9 + i * 2, 0.9, -1.36); } for (let i = 0; i < 3; i++) for (let j = 0; j < 2; j++) win(1.2, 1.1, 0.14, 9 + i * 1.8, 1 + j * 2, -1.56);
@@ -599,8 +600,8 @@ export function createCity(canvas, options = {}) {
     solid.box(3.4, 1.5, 1.6, 6.2, 0.75, 3.6, C.white); solid.box(1.1, 1, 1.6, 8.35, 0.75, 3.6, C.white); solid.box(4.5, 0.25, 1.64, 6.8, 1.05, 3.6, C.red); solid.box(0.1, 0.55, 1.3, 8.86, 1.15, 3.6, C.glass); for (const x of [5.4, 8]) for (const z of [2.85, 4.35]) solid.cyl(0.4, 0.4, 0.3, x, 0.5, z, "#221d33", { seg: 10, rx: Math.PI / 2 });
     const siren = [C.red, "#4aa8ff"].map((c, i) => { const m = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.28, 0.5), new THREE.MeshBasicMaterial({ color: c })); m.position.set(7.4, 2.4, 3.25 + i * 0.7); g.add(m); return m; });
     for (const [x, z, k] of [[-12.6, 3, 0], [-12.8, -6, 1], [-8.5, 6.4, 1], [13, 6.4, 0]]) tree(x, z, 1.1, k); person(solid, 3.2, 3.6, 0.3, C.white); person(solid, -4.4, 2.8, 0.3, C.teal); person(solid, -5.2, 3.2);
-    ticks.push((t) => {
-      const bpm = 72 / 60, ph = t * bpm, v = beat(ph), h = 1 + Math.max(0, v) * 0.16; heart.scale.set(h, h, h); heart.rotation.y = Math.sin(t * 0.6) * 0.18; heartMat.emissiveIntensity = 0.12 + Math.max(0, v) * 0.7;
+    ticks.push((t, dt) => {
+      const bpm = state.bpm / 60; ph += dt * bpm; const v = beat(ph), h = 1 + Math.max(0, v) * 0.16; heart.scale.set(h, h, h); heart.rotation.y = Math.sin(t * 0.6) * 0.18; heartMat.emissiveIntensity = 0.12 + Math.max(0, v) * 0.7;
       const head = (t * 0.32) % 1; let py = null;
       for (let i = 0; i < N; i++) { const f = i / (N - 1), when = f <= head ? ph - (head - f) / 0.32 * bpm : ph - (1 + head - f) / 0.32 * bpm, y = beat(when) * 1.7 - 0.4, gap = mod(f - head, 1), q = py === null ? y : py, mid = (y + q) / 2, ht = Math.abs(y - q) + 0.13; _m.compose(_p.set(-8.4 + f * 14.8, 6.6 + mid, -1.03), _q.identity(), _s.set(gap < 0.06 && gap > 0 ? 0.001 : 0.215, ht, 1)); trace.setMatrixAt(i, _m); py = y; } trace.instanceMatrix.needsUpdate = true;
       siren.forEach((m, i) => { m.visible = Math.floor(t * 3) % 2 === i; });
@@ -719,7 +720,7 @@ export function createCity(canvas, options = {}) {
   const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
 
   /* ----- state ----- */
-  const state = { p: 0, v: 0, target: 0, face: 1, way: 1, spin: 0, look: 0, lookTo: 0, tilt: 0, tiltTo: 0, time: 0, w: 1, h: 1, card: 0.34, hop: 0, hopV: 0, lift: 0 };
+  const state = { p: 0, v: 0, target: 0, face: 1, way: 1, dock: 0, head: 0, bpm: 72, spin: 0, look: 0, lookTo: 0, tilt: 0, tiltTo: 0, time: 0, w: 1, h: 1, card: 0.34, hop: 0, hopV: 0, lift: 0 };
   const eye = new THREE.Vector3(), aimAt = new THREE.Vector3();
 
   function size(w, h, ratio) { state.w = w; state.h = h; renderer.setPixelRatio(ratio); renderer.setSize(w, h, false); }
@@ -753,12 +754,12 @@ export function createCity(canvas, options = {}) {
 
     // camera: stands inside the ring and looks out
     const fov = portrait ? 40 : 30, k = 2 * Math.tan((fov * Math.PI) / 360), aspect = s.w / s.h, ends = nearest === 0 || nearest === PLACES;
-    const freeW = portrait ? 1.12 : ends ? 0.86 : 1 - s.card, freeH = portrait ? 0.44 : ends ? 0.62 : 0.84;
+    const freeW = portrait ? 1.12 : ends ? (s.h < 500 ? 0.5 : 0.86) : 1 - s.card, freeH = portrait ? (ends ? 0.44 : clamp(0.97 - s.dock - s.head, 0.3, 0.8)) : ends ? 0.62 : 0.84;
     const fit = Math.max((shot.w * (portrait ? 0.84 : 1)) / (k * aspect * freeW), shot.tall / (k * freeH)), travel = portrait ? 40 : 34;
     const dist = lerp(travel, fit, stop) + s.lift * 26, el = lerp(0.3, shot.el, stop) + s.tilt + s.lift * 0.3, yaw = lerp(-0.62, shot.yaw, stop) + s.look, out = lerp(2.5, shot.out, stop);
     aimAt.set(a.x + a.ox * out, lerp(1.6, shot.h, stop), a.z + a.oz * out); const ix = -a.ox, iz = -a.oz, cy = Math.cos(yaw), sy = Math.sin(yaw), dx = ix * cy + iz * sy, dz = -ix * sy + iz * cy;
     eye.set(aimAt.x + dx * dist * Math.cos(el), Math.max(1.6, aimAt.y + dist * Math.sin(el)), aimAt.z + dz * dist * Math.cos(el)); camera.position.copy(eye); camera.fov = fov; camera.aspect = aspect; camera.lookAt(aimAt);
-    const sx = portrait || ends ? 0 : lerp(0, -s.card * 0.5, stop), top = ends ? lerp(0, portrait ? -0.2 : -0.125, stop) : portrait ? lerp(0.08, 0.17, stop) : 0; camera.setViewOffset(s.w, s.h, sx * s.w, top * s.h, s.w, s.h); camera.updateProjectionMatrix(); camera.updateMatrixWorld();
+    const sx = portrait || (ends && s.h >= 500) ? 0 : ends ? lerp(0, -0.23, stop) : lerp(0, -s.card * 0.5, stop), top = ends ? lerp(0, portrait ? -0.2 : -0.125, stop) : portrait ? lerp(0.04, (s.dock - s.head) / 2, stop) : 0; camera.setViewOffset(s.w, s.h, sx * s.w, top * s.h, s.w, s.h); camera.updateProjectionMatrix(); camera.updateMatrixWorld();
 
     // light
     const [skyTop, skyLow, sunCol, fillTop, fillLow] = day.c; sky.material.uniforms.top.value.copy(skyTop); sky.material.uniforms.low.value.copy(skyLow); sky.material.uniforms.night.value = night; sky.material.uniforms.time.value = t; sky.position.copy(eye); scene.fog.color.copy(skyLow); scene.fog.near = Math.max(fogNear, dist + 12); scene.fog.far = Math.max(fogFar, dist + 190);

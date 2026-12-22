@@ -8,5 +8,5 @@
   <h2><a href="{{ p.url | relative_url }}">{{ c.name }}</a></h2>
   <p>{{ c.line }}</p>
   <p class="lot__meta">{{ p.period }}, with {{ p.stack | slice: 0, 4 | join: ", " }}</p>
-  {% if demo or source %}<div class="lot__links">{% if demo %}<a href="{{ demo.url }}" target="_blank" rel="noopener">Try it<span class="visually-hidden">: {{ c.name }}</span></a>{% endif %}{% if source %}<a href="{{ source.url }}" target="_blank" rel="noopener">Code<span class="visually-hidden">: {{ c.name }}</span></a>{% endif %}</div>{% endif %}
+  {% if demo or source or p.play %}<div class="lot__links">{% if p.play %}<a href="{{ p.url | relative_url }}#try">Try it<span class="visually-hidden">: {{ c.name }}</span></a>{% endif %}{% if demo %}<a href="{{ demo.url }}" target="_blank" rel="noopener">Try it<span class="visually-hidden">: {{ c.name }}</span></a>{% endif %}{% if source %}<a href="{{ source.url }}" target="_blank" rel="noopener">Code<span class="visually-hidden">: {{ c.name }}</span></a>{% endif %}</div>{% endif %}
 </article>

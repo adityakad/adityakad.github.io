@@ -1,23 +1,12 @@
 /* The drive: turns page scroll into a position on the ring road, and keeps the signs, meter and route in step.
    Scrolling stays native, so the back button, anchors, keyboard and screen readers all work as usual. */
+import { led } from "./led.js";
+
 const root = document.documentElement;
 const ride = document.getElementById("ride");
 const $ = (q, el = document) => el.querySelector(q);
 const $$ = (q, el = document) => [...el.querySelectorAll(q)];
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
-
-/* seven-segment digits for the fare meter */
-const SEG = { 0: "abcdef", 1: "bc", 2: "abged", 3: "abgcd", 4: "fgbc", 5: "afgcd", 6: "afgedc", 7: "abc", 8: "abcdefg", 9: "abcdfg" };
-const BARS = { a: "M3 1h10l-2 2H5z", b: "M14 2v9l-1 1-1-1V4z", c: "M14 14v9l-2-2v-7l1-1z", d: "M5 22h6l2 2H3z", e: "M2 14l1-1 1 1v7l-2 2z", f: "M2 2l2 2v7l-1 1-1-1z", g: "M4 12l1-1h6l1 1-1 1H5z" };
-function led(el, text) {
-  if (el.dataset.now === text) return;
-  el.dataset.now = text;
-  el.innerHTML = [...text].map((ch) => {
-    if (ch === ":") return '<svg viewBox="0 0 6 25" class="led__dot"><circle cx="3" cy="8" r="1.7"/><circle cx="3" cy="17" r="1.7"/></svg>';
-    if (ch === ".") return '<svg viewBox="0 0 6 25" class="led__dot"><circle cx="3" cy="22.500" r="1.7"/></svg>';
-    return '<svg viewBox="0 0 16 25">' + Object.keys(BARS).map((k) => `<path d="${BARS[k]}"${SEG[ch].includes(k) ? "" : ' opacity=".12"'}/>`).join("") + "</svg>";
-  }).join("");
-}
 
 async function start() {
   const stage = $(".ride__stage"), canvas = $(".ride__city"), tag = $(".ride__tag");
@@ -26,10 +15,13 @@ async function start() {
   const leds = { time: $('[data-led="time"]'), km: $('[data-led="km"]'), fare: $('[data-led="fare"]') };
   led(leds.time, "07:00"); led(leds.km, "0.0"); led(leds.fare, "36");
 
-  let anchors = [], vw = 0, vh = 0, top = 0;
+  const boards = stops.map((s) => $(".board", s)), hud = $(".hud");
+  let anchors = [], docks = [], vw = 0, vh = 0, top = 0, phone = false, head = 0;
   function measure() {
     vw = stage.clientWidth; vh = stage.clientHeight;
     top = ride.getBoundingClientRect().top + scrollY;
+    phone = matchMedia("(max-width: 760px), (max-aspect-ratio: 4/5)").matches;
+    docks = boards.map((b) => (b ? b.offsetHeight + 12 : 0)); head = (parseFloat(getComputedStyle(hud).top) || 0) + hud.offsetHeight;
     anchors = stops.map((s, i) => (i === 0 ? top : s.getBoundingClientRect().top + scrollY + s.offsetHeight / 2 - vh / 2));
     anchors[last] = Math.min(anchors[last], top + ride.offsetHeight - vh);
   }
@@ -66,7 +58,7 @@ async function start() {
   let ratio = best;
   function fit() {
     measure();
-    city.state.card = vw < 760 || vw / vh < 0.8 ? 0 : clamp(470 / vw, 0.26, 0.46);
+    city.state.card = vw < 760 || vw / vh < 0.8 ? 0 : clamp((vh < 500 ? 340 : 470) / vw, 0.26, 0.46);
     city.size(vw, vh, ratio);
   }
   fit();
@@ -77,7 +69,10 @@ async function start() {
   /* ---- signs, meter, route ---- */
   let here = -1, skyNight = null;
   function dress() {
-    const p = city.state.p, near = Math.round(p), at = Math.abs(p - near) < 0.16 ? near : -1;
+    const p = city.state.p, near = Math.round(p);
+    // on phones the sign sits under the city: tell the camera how much of the picture is left
+    city.state.dock = phone && docks[near] ? (vh - innerHeight + docks[near]) / vh : 0; city.state.head = phone ? head / vh : 0;
+    const at = Math.abs(p - near) < 0.16 ? near : -1;
     if (at !== here) {
       here = at;
       stops.forEach((s, i) => s.classList.toggle("is-here", i === at));
@@ -158,7 +153,7 @@ async function start() {
   addEventListener("pointercancel", () => { drag = null; city.state.lookTo = 0; stage.classList.remove("is-dragging"); });
 
   ride.addEventListener("focusin", (e) => { const s = e.target.closest(".stop"); if (s && e.target.matches(":focus-visible") && Math.round(progress()) !== +s.dataset.stop) go(+s.dataset.stop); });
-  addEventListener("scroll", () => { const past = scrollY > top + ride.offsetHeight - 70; if (past) document.body.classList.remove("is-sky"); else if (here === last || here === 0) document.body.classList.add("is-sky"); }, { passive: true });
+  addEventListener("scroll", () => { const past = scrollY > top + ride.offsetHeight - 70; ride.classList.toggle("is-away", scrollY > top + ride.offsetHeight - vh * 0.8); if (past) document.body.classList.remove("is-sky"); else if (here === last || here === 0) document.body.classList.add("is-sky"); }, { passive: true });
 
   addEventListener("festive", (e) => { city.festive.on = e.detail; });
 
@@ -178,6 +173,15 @@ async function start() {
   document.addEventListener("visibilitychange", () => run(visible && !document.hidden));
   let timer; new ResizeObserver(() => { clearTimeout(timer); timer = setTimeout(() => { if (stage.clientWidth !== vw || stage.clientHeight !== vh) fit(); else measure(); }, 60); }).observe(stage);
   addEventListener("load", measure);
+
+  /* ---- if you measured your pulse on the heart-rate page, the hospital beats with you ---- */
+  const ward = $("#stop-rppg");
+  function pulse() {
+    let bpm = 0; try { bpm = +sessionStorage.getItem("pulse") || 0; } catch (e) { /* private mode */ }
+    if (!ward || bpm < 40 || bpm > 200) return;
+    city.state.bpm = bpm; $(".board__top p", ward).textContent = `Beating at ${bpm}, same as you`; $(".board__why", ward).textContent = `The heart on the roof and the line on the wall are both beating at your ${bpm}.`;
+  }
+  pulse(); addEventListener("pageshow", (e) => e.persisted && pulse());
 
   city.state.target = progress(); city.update(0.016); dress(); city.render();
   run(true);
