@@ -1,12 +1,21 @@
 ---
 title: "Dots to Dialogue: Braille to speech"
-description: "Point a camera at Braille text and hear it read aloud. Image preprocessing, a CNN that recognises Braille cells, and text-to-speech output."
+description: "Turns a photo of Braille into speech. Published research that compared four neural networks for reading Braille characters; the best reached 97.28% accuracy."
 kind: Personal
 period: "2024 – 2025"
 role: "College project: preprocessing pipeline and CNN classifier"
 order: 6
 featured: false
-stack: [Python, TensorFlow, CNN, OpenCV, Text-to-speech]
+card_image: /assets/img/projects/dots-to-dialogue.svg
+card_alt: "Diagram: a Braille photo is cleaned up, split into cells, classified and spoken aloud"
+stack: [Python, TensorFlow, CNN, OpenCV, gTTS]
+highlights:
+  - value: "97.28%"
+    label: character accuracy (AlexNet)
+  - value: "4"
+    label: CNN architectures compared
+  - value: "Published"
+    label: as a research paper
 ---
 
 ## The idea
@@ -27,7 +36,13 @@ teachers and volunteers to help. Dots to Dialogue turns a photo of Braille into 
   thresholding so raised dots stand out under uneven lighting, then de-skewing so rows line up.
 - **Segmentation** finds the dot grid and crops each six-dot Braille cell.
 - A **CNN** classifies each cell into a character, and the characters are joined into words.
-- **Text-to-speech** reads the result aloud.
+- **Text-to-speech** reads the result aloud, in more than one language.
+
+## Results
+
+We compared four CNN architectures for recognising Braille characters: **AlexNet, VGG16, DenseNet121
+and ResNet50**. AlexNet did best, with **97.28% accuracy** on a Kaggle dataset. The work was published
+as a research paper.
 
 ## What I learned
 

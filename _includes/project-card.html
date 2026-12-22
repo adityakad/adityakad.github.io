@@ -1,6 +1,11 @@
 {%- assign p = include.project -%}
+{%- assign demo = p.links | where: "label", "Live demo" | first -%}
+{%- assign source = p.links | where: "label", "Source" | first -%}
 <article class="card" data-kind="{{ p.kind | downcase }}">
-  <a class="card__link" href="{{ p.url | relative_url }}" aria-label="{{ p.title }} case study"></a>
+  <a class="card__link" href="{{ p.url | relative_url }}" aria-label="{{ p.title | escape }} case study"></a>
+  {% if p.card_image %}
+  <img class="card__media" src="{{ p.card_image | relative_url }}" alt="{{ p.card_alt | escape }}" width="1080" height="540" loading="lazy">
+  {% endif %}
   <div class="card__top">
     <span class="tag tag--{{ p.kind | downcase }}">{{ p.kind }}</span>
     <span class="mono muted small">{{ p.period }}</span>
@@ -10,5 +15,13 @@
   <ul class="chips" aria-label="Tech stack">
     {%- for t in p.stack limit: 5 %}<li>{{ t }}</li>{% endfor -%}
   </ul>
-  <span class="card__more mono">read case study {% include icon.html name="arrow" %}</span>
+  <div class="card__foot">
+    <span class="card__more mono">read case study {% include icon.html name="arrow" %}</span>
+    {% if demo or source %}
+    <span class="card__actions">
+      {% if source %}<a class="btn btn--sm" href="{{ source.url }}" target="_blank" rel="noopener" aria-label="{{ p.title | escape }} source code">{% include icon.html name="github" %} Code</a>{% endif %}
+      {% if demo %}<a class="btn btn--sm btn--primary" href="{{ demo.url }}" target="_blank" rel="noopener" aria-label="{{ p.title | escape }} live demo">Live demo {% include icon.html name="external" %}</a>{% endif %}
+    </span>
+    {% endif %}
+  </div>
 </article>

@@ -13,8 +13,8 @@ layout: default
     <p class="hero__role mono"><span class="accent">&gt;</span> <span class="typed" data-words='["Software Engineer (AI)","building LangGraph agents","shipping FastAPI services","turning models into products"]'>{{ site.tagline }}</span></p>
     <p class="hero__bio">
       I build AI agents and the backend systems around them: LangGraph workflows that route,
-      plan and ask a human before acting, the FastAPI services that serve them, and the search
-      and ML pipelines underneath. Based in {{ site.author.location }}.
+      plan and ask follow-up questions when details are missing, the FastAPI services that
+      serve them, and the search and ML pipelines underneath. Based in {{ site.author.location }}.
     </p>
     <div class="actions">
       <a class="btn btn--primary" href="#work">See my work {% include icon.html name="arrow" %}</a>
@@ -38,6 +38,7 @@ layout: default
   <span class="k">"location"</span>: <span class="s">"Bengaluru"</span>
 }</code></pre>
     <img class="hero__avatar" src="{{ '/assets/img/avatar.jpg' | relative_url }}" alt="" width="96" height="96">
+    <span class="hero__hat festive-only"><svg viewBox="0 0 64 48"><path d="M8 36C12 16 26 4 44 6c8 1 13 8 14 18-6-7-10-8-13-6 5 5 8 11 9 18z" fill="#d6303a"/><path d="M8 36C12 16 26 4 44 6 30 10 22 20 22 36z" fill="#b3202c"/><rect x="3" y="33" width="55" height="11" rx="5.5" fill="#f4f7fb"/><circle cx="58" cy="26" r="5.5" fill="#f4f7fb"/></svg></span>
   </div>
 </section>
 
@@ -46,7 +47,7 @@ layout: default
     <h2><span class="mono accent">01.</span> Selected work</h2>
     <a class="link mono" href="{{ '/projects/' | relative_url }}">all projects {% include icon.html name="arrow" %}</a>
   </header>
-  <div class="grid">
+  <div class="grid grid--wide">
     {%- assign featured = site.projects | where: "featured", true | sort: "order" -%}
     {%- for project in featured -%}
       {% include project-card.html project=project %}
@@ -98,13 +99,13 @@ layout: default
     <div class="prose">
       <p>
         I graduated in Computer Science from Bangalore Institute of Technology in 2025 and spent the
-        next year at InsightBridge building AI products end to end, from the agent graph and its prompts
-        down to the database schema and the Docker image it ships in.
+        best part of a year at HeyBobo.ai (formerly InsightBridge) building AI products end to end, from
+        the agent graph and its prompts down to the database schema and the Docker image it ships in.
       </p>
       <p>
         I care about AI systems that hold up outside a demo: validation and repair loops instead of
-        trusting the first answer, caching so the same question doesn't cost twice, and a human approval
-        step wherever an agent can do something irreversible.
+        trusting the first answer, caching so the same question doesn't cost twice, and asking when a detail
+        is missing instead of guessing.
       </p>
       <p>Off the keyboard you'll find me on a tennis court, over a chessboard, or playing Valorant.</p>
     </div>

@@ -8,7 +8,7 @@ description: Case studies of AI agents, search systems and backend services buil
   <header class="section__head section__head--stack">
     <p class="mono accent">$ ls ~/projects</p>
     <h1>Projects</h1>
-    <p class="lead">Production work from my time at InsightBridge, and things I've built on my own.</p>
+    <p class="lead">Production work from my time at HeyBobo.ai (formerly InsightBridge), and things I've built on my own.</p>
   </header>
 
   <div class="filters" role="group" aria-label="Filter projects">
@@ -17,7 +17,7 @@ description: Case studies of AI agents, search systems and backend services buil
     <button class="filter" data-filter="personal" aria-pressed="false">personal</button>
   </div>
 
-  <div class="grid">
+  <div class="grid grid--wide">
     {%- assign sorted = site.projects | sort: "order" -%}
     {%- for project in sorted -%}
       {% include project-card.html project=project %}

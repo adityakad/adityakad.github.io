@@ -3,10 +3,12 @@ title: "Visual & semantic product search"
 description: "Search a fashion catalogue by photo or by meaning. CLIP and ResNet50 embeddings in a FAISS index for \"find similar\", plus MPNet sentence embeddings with TF-IDF for text queries."
 kind: Work
 period: "2025"
-org: "InsightBridge (Dishoom)"
+org: "HeyBobo.ai (formerly InsightBridge), Dishoom product"
 role: "Software Engineer: model evaluation, indexing pipeline, search APIs"
 order: 3
 featured: true
+card_image: /assets/img/projects/visual-search.svg
+card_alt: "Diagram: photos and text queries are encoded, searched and returned as matching products"
 stack: [Python, PyTorch, CLIP, ResNet50, FAISS, SentenceTransformers (MPNet), TF-IDF, FastAPI, Flask]
 highlights:
   - value: "2"

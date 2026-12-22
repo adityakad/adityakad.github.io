@@ -3,10 +3,12 @@ title: "Ensemble price prediction"
 description: "A \"should I buy now?\" engine that suggests a fair price for a product by combining Prophet forecasting, a RandomForest trend model and market rules, each weighted by its own confidence."
 kind: Work
 period: "2025"
-org: "InsightBridge (Dishoom)"
+org: "HeyBobo.ai (formerly InsightBridge), Dishoom product"
 role: "Software Engineer: model design, feature engineering, API"
 order: 4
-featured: true
+featured: false
+card_image: /assets/img/projects/price-prediction.svg
+card_alt: "Diagram: three models each suggest a price, combined by confidence"
 stack: [Python, Prophet, scikit-learn, pandas, FastAPI, Pydantic, MongoDB]
 highlights:
   - value: "3"

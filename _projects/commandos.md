@@ -1,16 +1,18 @@
 ---
 title: "CommandOS: an AI C-suite"
-description: "A management platform where CEO, CHRO and CSO agents turn a company goal into department-level plans, grounded in live market data and the company's own CRM."
+description: "An AI executive team. A CEO agent consults CSO, CFO and COO agents, checks the result against company policies and turns decisions into tickets."
 kind: Work
 period: "2025 – 2026"
-org: "InsightBridge"
+org: "HeyBobo.ai (formerly InsightBridge)"
 role: "Contributor on a company project"
 order: 4.5
-featured: true
+featured: false
+card_image: /assets/img/projects/commandos.svg
+card_alt: "Diagram: a CEO agent consults CSO, CFO and COO agents, then a policy check, then tickets"
 stack: [Python, LangGraph, Gemini 2.5 Flash, GPT-4o-mini, FastAPI, MongoDB, Zoho CRM API, Docker]
 highlights:
   - value: "3"
-    label: executive AI agents
+    label: executive agents working in parallel
   - value: "39"
     label: Zoho CRM API methods
   - value: "130+"
@@ -25,37 +27,41 @@ usually done without looking at what the CRM data actually says.
 
 ## What it does
 
-CommandOS simulates a leadership team. You give it a high-level directive and three AI executives
-work it through:
+CommandOS simulates a leadership team. You ask a business question, and AI executives work it
+through as a LangGraph workflow:
 
-- **CEO agent** breaks the directive into goals and priorities, using Gemini with Google Search
-  grounding so its reasoning reflects real, current market information rather than model memory.
-- **CSO agent** produces a strategic analysis of the company: market position, competitors, risks.
-- **CHRO agent** maps the work to people, using the Skill Matrix service to find who can do it.
-
-Each agent hands structured output to managers that create department-level tasks, which show up on
-separate CEO and employee dashboards.
+- A **CEO agent** decides which executives to consult, then combines their reports into one verdict.
+- **CSO, CFO and COO agents** work in parallel on strategy, finance and operations. Department
+  managers analyse their own Excel data before the COO reports.
+- A **policy check** compares every verdict with the company's rules: pass, warn or block.
+- Decisions can become **tickets**, so they turn into work someone owns.
 
 ```
-            ┌──────────────────────────────┐
-            │  CEO / Employee dashboards   │
-            └──────────────┬───────────────┘
-                           │ REST
-            ┌──────────────▼───────────────┐
-            │     FastAPI + orchestrator   │
-            └──┬───────────┬────────────┬──┘
-               │           │            │
-        ┌──────▼──┐  ┌─────▼────┐  ┌────▼─────┐
-        │ CEO     │  │ CSO      │  │ CHRO     │   Gemini 2.5 Flash
-        │ agent   │  │ agent    │  │ agent    │   + Search grounding
-        └──────┬──┘  └─────┬────┘  └────┬─────┘
-               │           │            │
-        ┌──────▼───────────▼──┐   ┌─────▼──────────┐
-        │ Zoho CRM plugin     │   │ Skill Matrix   │
-        │ (39 API methods,    │   │ API            │
-        │  background sync)   │   │ (GPT-4o-mini)  │
-        └─────────────────────┘   └────────────────┘
+                 business question
+                        |
+                        v
+                    CEO agent
+                        |
+          +-------------+-------------+
+          v             v             v
+      CSO agent     CFO agent     COO agent <-- department managers
+          |             |             |
+          +-------------+-------------+
+                        v
+                   CEO verdict
+                        |
+                        v
+          policy check (pass, warn, block)
+                        |
+                        v
+                     tickets
 ```
+
+## The first version
+
+An earlier version had CEO, CSO and CHRO agents. It used Gemini with Google Search grounding for
+current market information, read the company's CRM, and matched the resulting work to people. The two
+services below were built for it.
 
 ## Zoho CRM integration
 
@@ -76,13 +82,6 @@ A standalone FastAPI service that reads résumés and works out who in the compa
   with proficiency capped by years of experience.
 - Tracks availability, so fully-booked people aren't suggested, and exports a five-sheet Excel
   skills matrix.
-
-## The LangGraph version
-
-A later version runs as a LangGraph workflow. A CEO agent routes each question to CSO, CFO and COO
-agents that work in parallel, then combines their reports into one verdict. Department managers
-analyse their own Excel data before the COO reports, every verdict is checked against the company's
-policies (pass, warn or block), and decisions can become tickets.
 
 ## What I learned
 

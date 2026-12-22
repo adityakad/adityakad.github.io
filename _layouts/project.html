@@ -21,6 +21,7 @@ layout: default
       <a class="btn {% if forloop.first %}btn--primary{% endif %}" href="{{ l.url }}" target="_blank" rel="noopener">{{ l.label }} {% include icon.html name="external" %}</a>
       {% endfor %}
     </div>
+    {% if page.demo_note %}<p class="demo-note mono">Free hosting: if nobody has used the demo recently, the first load can take up to a minute.</p>{% endif %}
     {% endif %}
   </header>
 

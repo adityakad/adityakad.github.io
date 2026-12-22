@@ -3,10 +3,12 @@ title: "Multi-agent travel assistant"
 description: "A chat assistant for HeyBobo that plans trips in plain language. A LangGraph router sends each message to flight, hotel and itinerary agents that run in parallel."
 kind: Work
 period: "2025 – 2026"
-org: "InsightBridge (HeyBobo)"
+org: "HeyBobo.ai (formerly InsightBridge)"
 role: "Software Engineer: graph design, flight recommendation agent, backend"
 order: 1
 featured: true
+card_image: /assets/img/projects/travel-assistant.svg
+card_alt: "Diagram: a router sends each message to flight, hotel and planner agents, then merges one reply"
 stack: [Python, LangGraph, Gemini, FastAPI, SerpAPI, MongoDB, React]
 highlights:
   - value: "3"

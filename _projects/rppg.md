@@ -5,7 +5,9 @@ kind: Personal
 period: "2026"
 role: "Built on open-source rPPG research code; adapted, tuned and extended it"
 order: 5
-featured: true
+featured: false
+card_image: /assets/img/projects/rppg.svg
+card_alt: "Diagram: webcam video to skin mask, colour signal, FFT and heart rate"
 stack: [Python, PyTorch, OpenCV, MediaPipe, NumPy, SciPy, CUDA]
 highlights:
   - value: "~30 FPS"

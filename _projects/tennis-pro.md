@@ -6,6 +6,9 @@ period: "2026"
 role: "Personal project, built with AI assistance"
 order: 1.5
 featured: true
+image: /assets/img/projects/tennis-pro-social.jpg
+card_image: /assets/img/projects/tennis-pro-card.webp
+card_alt: "Tennis Pro home page with rankings and tour stats"
 stack: [C#, ASP.NET Core 10, EF Core, SQLite, React, Vite, xUnit, Docker, Render, GitHub Actions]
 links:
   - label: "Live demo"
@@ -14,6 +17,7 @@ links:
     url: "https://tennis-pro-api.onrender.com/swagger"
   - label: "Source"
     url: "https://github.com/adityakad/tennis-pro"
+demo_note: true
 highlights:
   - value: "6,700+"
     label: real tour matches, 2025–26
@@ -72,6 +76,8 @@ a production service: real data, documented endpoints, tests and a repeatable de
   "a new match appears straight away".
 - A **multi-stage Docker image** that runs as a non-root user.
 - **One Render Blueprint** creates both services.
+
+{% include shot.html src="tennis-pro-h2h.webp" w=1520 h=1164 alt="Tennis Pro head-to-head page showing Sinner against Alcaraz, split by surface" caption="The head-to-head page, split by surface." %}
 
 ## From push to production
 
