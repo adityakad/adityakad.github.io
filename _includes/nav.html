@@ -1,19 +1,13 @@
+{%- assign home = '/' | relative_url -%}
 <header class="nav">
-  <div class="container nav__inner">
-    <a class="nav__brand" href="{{ '/' | relative_url }}">
-      <span class="prompt">~/</span>aditya<span class="cursor" aria-hidden="true">_</span>
-    </a>
-    <button class="nav__snow" type="button" aria-pressed="false" aria-label="Christmas snow" title="Christmas snow">{% include icon.html name="snow" %}</button>
-    <button class="nav__toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
-      <span></span><span></span>
-    </button>
-    <nav id="nav-links" class="nav__links" aria-label="Main">
-      {%- assign home = '/' | relative_url -%}
-      <a href="{{ home }}#work">work</a>
-      <a href="{{ home }}#experience">experience</a>
-      <a href="{{ '/projects/' | relative_url }}"{% if page.url == '/projects/' or page.collection == 'projects' %} aria-current="page"{% endif %}>projects</a>
-      <a href="{{ home }}#skills">skills</a>
-      <a href="{{ home }}#contact" class="nav__cta">contact</a>
-    </nav>
-  </div>
+  <a class="nav__brand" href="{{ home }}">Aditya Kadlimatti</a>
+  <button class="nav__where" type="button" data-where aria-haspopup="dialog"><i aria-hidden="true"></i>Where to?</button>
+  <nav id="nav-links" class="nav__links" aria-label="Main">
+    <a href="{{ '/projects/' | relative_url }}"{% if page.url == '/projects/' or page.collection == 'projects' %} aria-current="page"{% endif %}>Projects</a>
+    <a href="{{ home }}#experience">Experience</a>
+    <a href="{{ home }}#skills">Skills</a>
+    <a href="{{ home }}#contact">Contact</a>
+  </nav>
+  <button class="nav__snow" type="button" aria-pressed="false" aria-label="Christmas snow" title="Christmas snow">{% include icon.html name="snow" %}</button>
+  <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu"><span></span><span></span></button>
 </header>

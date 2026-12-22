@@ -6,9 +6,7 @@ period: "2025"
 org: "HeyBobo.ai (formerly InsightBridge), Dishoom product"
 role: "Software Engineer: model design, feature engineering, API"
 order: 4
-featured: false
-card_image: /assets/img/projects/price-prediction.svg
-card_alt: "Diagram: three models each suggest a price, combined by confidence"
+image: /assets/img/city/price-prediction-social.jpg
 stack: [Python, Prophet, scikit-learn, pandas, FastAPI, Pydantic, MongoDB]
 highlights:
   - value: "3"

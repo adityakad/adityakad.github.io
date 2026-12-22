@@ -1,0 +1,95 @@
+# The home page is a drive round a small Bengaluru. One entry per project, keyed by file name in _projects/.
+# The buildings themselves are drawn in assets/js/city.js, in the same order as `order` in each project.
+#
+# color/shade: the sign's paint and its drop shadow. ink: "dark" for dark lettering on pale paint.
+# why: what the building is doing, and how that matches the project.
+# uses: names from _data/skills.yml that this project proves.
+
+travel-assistant:
+  name: Travel assistant
+  sub: Plans a whole trip in one chat
+  place: The airport
+  color: "#0b7f86"
+  shade: "#05484d"
+  line: Tell it where you want to go. A router wakes the agents it needs, and asks when a detail is missing.
+  why: Three planes fly together. They're the flight, hotel and planner agents, all working at once.
+  words: ai agents agent multi-agent langgraph llm chatbot trip travel flights hotels airport plane work
+  uses: [Python, LangGraph, Google Gemini, FastAPI, SerpAPI, MongoDB, React]
+
+pitwall:
+  name: PitWall
+  sub: The F1 rulebook, answered
+  place: The race track
+  color: "#d3213c"
+  shade: "#720b1c"
+  line: Ask about the 2026 Formula 1 rules and get the exact article quoted back. If the rules don't cover it, it says so.
+  why: Every lap passes under the lights. Every answer passes a check that its quote is really in the rulebook.
+  words: rag retrieval search f1 formula racing race rules llm ai try live demo play personal evals
+  uses: [Python, FastAPI, Google Gemini, Docker, GitHub Actions]
+
+tennis-pro:
+  name: Tennis Pro
+  sub: Both tours, every result
+  place: The tennis court
+  color: "#0b7a4b"
+  shade: "#04432a"
+  line: Rankings, player profiles, results and head-to-heads on real ATP and WTA data.
+  why: The website serves a request, the API returns it. The rally never ends.
+  words: full stack fullstack csharp dotnet asp.net api react sport tennis stats try live demo play personal tests
+  uses: [React, REST APIs, Docker, GitHub Actions]
+
+visual-search:
+  name: Product search
+  sub: Shop with a photo
+  place: The department store
+  color: "#c54315"
+  shade: "#74230a"
+  line: Search a fashion catalogue with a picture, or describe what you mean in your own words.
+  why: The camera photographs one thing. Everything like it steps forward.
+  words: image similarity vector embeddings clip faiss search machine learning ml vision shopping fashion shop work
+  uses: [Python, PyTorch, CLIP, ResNet50, FAISS, SentenceTransformers, FastAPI, Flask]
+
+price-prediction:
+  name: Price prediction
+  sub: Buy now, or wait?
+  place: Price street
+  color: "#ffc61a"
+  shade: "#c07c00"
+  ink: dark
+  line: Suggests a fair price for a product by combining three models, each weighted by how sure it is.
+  why: The green towers are past prices. The last three are the models, voting on what comes next.
+  words: forecasting forecast time series machine learning ml prophet price pricing money data science work
+  uses: [Python, Prophet, FastAPI, Pydantic, MongoDB]
+
+commandos:
+  name: CommandOS
+  sub: An AI executive team
+  place: The head office
+  color: "#5b2f96"
+  shade: "#2d1254"
+  line: A CEO agent consults three others, checks the plan against company policy, then writes the tickets.
+  why: The crowned tower sends work over three bridges and waits for the answers to come back.
+  words: ai agents agent multi-agent langgraph llm business office crm zoho automation work
+  uses: [Python, LangGraph, Google Gemini, OpenAI GPT-4o, FastAPI, MongoDB, Zoho CRM API, Docker]
+
+rppg:
+  name: Heart-rate monitor
+  sub: Your pulse, from a webcam
+  place: The hospital
+  color: "#cf2b6d"
+  shade: "#700f38"
+  line: Finds your heartbeat in tiny colour changes in your skin. No strap, no sensor, just an ordinary camera.
+  why: The heart on the roof and the line on the wall both beat at 72.
+  words: computer vision health medical webcam camera signal processing deep learning machine learning ml heart pulse personal
+  uses: [Python, PyTorch, MediaPipe]
+
+dots-to-dialogue:
+  name: Braille to speech
+  sub: Photo in, voice out
+  place: The library
+  color: "#3a2a8c"
+  shade: "#170d4a"
+  line: Reads Braille from a photo and says it out loud. Published research, with 97.28% of characters read correctly.
+  why: The windows spell hello in Braille, then the horn says it.
+  words: accessibility blind braille ocr computer vision research paper published cnn machine learning ml text to speech personal
+  uses: [Python, TensorFlow]

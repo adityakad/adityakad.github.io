@@ -6,9 +6,7 @@ period: "2025"
 org: "HeyBobo.ai (formerly InsightBridge), Dishoom product"
 role: "Software Engineer: model evaluation, indexing pipeline, search APIs"
 order: 3
-featured: true
-card_image: /assets/img/projects/visual-search.svg
-card_alt: "Diagram: photos and text queries are encoded, searched and returned as matching products"
+image: /assets/img/city/visual-search-social.jpg
 stack: [Python, PyTorch, CLIP, ResNet50, FAISS, SentenceTransformers (MPNet), TF-IDF, FastAPI, Flask]
 highlights:
   - value: "2"

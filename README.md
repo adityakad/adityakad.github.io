@@ -2,48 +2,34 @@
 
 Source for my portfolio: **https://adityakad.github.io**
 
-A hand-built Jekyll site (no theme) with a dark developer look, project case studies, and a contact
-form. Hosted on GitHub Pages.
+The home page is a drive round a small Bengaluru: scroll, and an auto-rickshaw takes you past one
+building per project, from breakfast to night. Hand-built with Jekyll and three.js, no theme, no 3D
+models: every building is drawn in code. Hosted on GitHub Pages.
 
 ## Structure
 
 | Path | What it is |
 |---|---|
-| `index.html` | Home: hero, selected work, experience, skills, about, contact |
-| `projects.html` | All projects, filterable by work / personal |
-| `_projects/*.md` | One case study per file; front matter drives the cards |
-| `_data/experience.yml` | Experience timeline |
-| `_data/skills.yml` | Skill groups |
-| `_config.yml` | Name, links, Formspree ID, résumé path, availability line |
+| `index.html` | Home: the drive, experience, skills, about, contact |
+| `assets/js/city.js` | The city: road, buildings, traffic, daylight, camera |
+| `assets/js/ride.js` | Turns page scroll into driving; signs, meter, route, keyboard |
+| `assets/js/main.js` | Menu, "Where to?" search, skills, diagrams, filters, contact form |
+| `assets/js/festive.js` | December snow |
 | `assets/css/main.css` | All styles |
-| `assets/js/main.js` | Nav, typing effect, reveal, filters, contact form |
+| `_data/city.yml` | Each project's sign: name, colours, wording, search words, skills it proves |
+| `_projects/*.md` | One case study per file |
+| `_data/flows.yml`, `_includes/flows/` | Animated diagrams in the case studies |
+| `_data/experience.yml`, `_data/skills.yml` | Work history and skills |
+| `assets/img/city/` | Still pictures of the city, used on other pages and as the fallback |
+
+Visitors who prefer reduced motion, save data or have no WebGL 2 get the same stops as pictures.
 
 ### Adding a project
 
-Create `_projects/my-project.md`:
-
-```yaml
----
-title: My project
-description: One or two sentences for the card, page intro and link preview.
-kind: Personal        # or Work
-period: 2026
-role: What I did
-order: 7              # position in lists
-featured: true        # show on the home page
-stack: [Python, FastAPI]
-links:
-  - label: Live demo
-    url: https://example.com
-  - label: Source
-    url: https://github.com/adityakad/my-project
-highlights:           # optional big numbers
-  - value: "99%"
-    label: uptime
----
-
-Markdown case study here.
-```
+1. Write `_projects/my-project.md`. Copy the front matter from an existing one; `order` sets its place on the road.
+2. Add its sign to `_data/city.yml`, under the same name as the file.
+3. Draw its building in `assets/js/city.js`. The places are numbered in the same order.
+4. Add a 1600x900 still of it to `assets/img/city/`, plus a 480x300 one ending in `-s`.
 
 ## Run locally
 

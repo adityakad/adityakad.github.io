@@ -6,9 +6,7 @@ period: "2025 – 2026"
 org: "HeyBobo.ai (formerly InsightBridge)"
 role: "Software Engineer: graph design, flight recommendation agent, backend"
 order: 1
-featured: true
-card_image: /assets/img/projects/travel-assistant.svg
-card_alt: "Diagram: a router sends each message to flight, hotel and planner agents, then merges one reply"
+image: /assets/img/city/travel-assistant-social.jpg
 stack: [Python, LangGraph, Gemini, FastAPI, SerpAPI, MongoDB, React]
 highlights:
   - value: "3"

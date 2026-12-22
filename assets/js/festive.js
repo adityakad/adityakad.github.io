@@ -1,4 +1,4 @@
-/* Christmas snow: one canvas behind the page, switched by the snowflake button in the nav. */
+/* Christmas snow, switched by the snowflake button. On the home page it falls inside the 3D city (see city.js). */
 (function () {
   "use strict";
 
@@ -43,7 +43,7 @@
     var dt = Math.min((now - last) / 1000, 0.05);
     last = now;
     ctx.clearRect(0, 0, width, height);
-    ctx.fillStyle = "#e8f3ff";
+    ctx.fillStyle = "#a9cbe8";
     for (var i = 0; i < flakes.length; i++) {
       var f = flakes[i];
       f.y += f.speed * dt;
@@ -82,7 +82,8 @@
     root.classList.toggle("festive", on);
     btn.setAttribute("aria-pressed", String(on));
     btn.title = on ? "Turn off Christmas snow" : "Turn on Christmas snow";
-    if (on) start(); else stop();
+    window.dispatchEvent(new CustomEvent("festive", { detail: on }));
+    if (on && !root.classList.contains("live")) start(); else stop();
   }
 
   btn.addEventListener("click", function () {
@@ -94,7 +95,7 @@
   // Don't use battery while the tab is in the background
   document.addEventListener("visibilitychange", function () {
     if (document.hidden) { cancelAnimationFrame(frame); frame = 0; }
-    else if (root.classList.contains("festive")) start();
+    else if (root.classList.contains("festive") && !root.classList.contains("live")) start();
   });
 
   apply(root.classList.contains("festive"));

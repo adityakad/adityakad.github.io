@@ -5,10 +5,7 @@ kind: Personal
 period: "2026"
 role: "Personal project, built with AI assistance"
 order: 1.5
-featured: true
 image: /assets/img/projects/tennis-pro-social.jpg
-card_image: /assets/img/projects/tennis-pro-card.webp
-card_alt: "Tennis Pro home page with rankings and tour stats"
 stack: [C#, ASP.NET Core 10, EF Core, SQLite, React, Vite, xUnit, Docker, Render, GitHub Actions]
 links:
   - label: "Live demo"

@@ -1,57 +1,46 @@
 ---
 layout: default
 ---
-<article class="case container container--narrow">
-  <a class="back mono" href="{{ '/projects/' | relative_url }}">{% include icon.html name="back" %} all projects</a>
-
-  <header class="case__header">
-    <p class="eyebrow mono"><span class="tag tag--{{ page.kind | downcase }}">{{ page.kind }}</span> {{ page.period }}</p>
-    <h1>{{ page.title }}</h1>
-    <p class="lead">{{ page.description }}</p>
+{%- assign slug = page.url | split: "/" | last -%}
+{%- assign c = site.data.city[slug] -%}
+{%- assign sorted = site.projects | sort: "order" -%}
+{%- for p in sorted -%}{%- if p.url == page.url -%}{%- assign i = forloop.index0 | plus: 1 | modulo: sorted.size -%}{%- assign next = sorted[i] -%}{%- endif -%}{%- endfor -%}
+{%- assign next_slug = next.url | split: "/" | last %}
+<article class="case{% if c.ink == 'dark' %} case--dark{% endif %}" style="--c:{{ c.color }};--shade:{{ c.shade }}">
+  <div class="case__view"><img src="{{ '/assets/img/city/' | append: slug | append: '.webp' | relative_url }}" alt="{{ c.place }} in the city on the home page. {{ c.why | escape }}" width="1600" height="900" fetchpriority="high" style="view-transition-name:p-{{ slug }}"></div>
+  <div class="wrap case__in">
+    <header class="board case__sign{% if c.ink == 'dark' %} board--dark{% endif %}">
+      <div class="board__top"><h1>{{ page.title }}</h1></div>
+      <div class="board__body">
+        <p class="board__line">{{ page.description }}</p>
+        {% if page.links %}
+        <div class="board__links">
+          {% for l in page.links %}<a class="btn {% if forloop.first %}btn--paint{% else %}btn--line{% endif %}" href="{{ l.url }}" target="_blank" rel="noopener">{{ l.label }} {% include icon.html name="external" %}</a>{% endfor %}
+        </div>
+        {% if page.demo_note %}<p class="demo-note">Free hosting: if nobody has used the demo recently, the first load can take up to a minute.</p>{% endif %}
+        {% endif %}
+      </div>
+    </header>
 
     <dl class="facts">
-      {% if page.role %}<div><dt>role</dt><dd>{{ page.role }}</dd></div>{% endif %}
-      {% if page.org %}<div><dt>where</dt><dd>{{ page.org }}</dd></div>{% endif %}
-      <div><dt>stack</dt><dd><ul class="chips">{% for t in page.stack %}<li>{{ t }}</li>{% endfor %}</ul></dd></div>
+      {% if page.role %}<div><dt>My part</dt><dd>{{ page.role }}</dd></div>{% endif %}
+      <div><dt>When{% if page.org %} and where{% endif %}</dt><dd>{{ page.period }}{% if page.org %}, {{ page.org }}{% endif %}</dd></div>
+      <div class="facts__wide"><dt>Built with</dt><dd>{{ page.stack | join: ", " }}</dd></div>
     </dl>
 
-    {% if page.links %}
-    <div class="actions">
-      {% for l in page.links %}
-      <a class="btn {% if forloop.first %}btn--primary{% endif %}" href="{{ l.url }}" target="_blank" rel="noopener">{{ l.label }} {% include icon.html name="external" %}</a>
-      {% endfor %}
-    </div>
-    {% if page.demo_note %}<p class="demo-note mono">Free hosting: if nobody has used the demo recently, the first load can take up to a minute.</p>{% endif %}
+    {% if page.highlights %}
+    <section class="highlights" aria-label="Highlights">
+      {% for h in page.highlights %}<div><span class="highlight__value">{{ h.value }}</span><span class="highlight__label">{{ h.label }}</span></div>{% endfor %}
+    </section>
     {% endif %}
-  </header>
 
-  {% if page.highlights %}
-  <section class="highlights" aria-label="Highlights">
-    {% for h in page.highlights %}
-    <div class="highlight">
-      <span class="highlight__value">{{ h.value }}</span>
-      <span class="highlight__label">{{ h.label }}</span>
+    <div class="prose">
+      {{ content }}
     </div>
-    {% endfor %}
-  </section>
-  {% endif %}
-
-  <div class="prose">
-    {{ content }}
   </div>
 
-  {%- assign sorted = site.projects | sort: "order" -%}
-  {%- for p in sorted -%}
-    {%- if p.url == page.url -%}
-      {%- assign i = forloop.index0 | plus: 1 -%}
-      {%- if i >= sorted.size %}{% assign i = 0 %}{% endif -%}
-      {%- assign next = sorted[i] -%}
-    {%- endif -%}
-  {%- endfor -%}
-  {% if next and next.url != page.url %}
   <a class="next" href="{{ next.url | relative_url }}">
-    <span class="mono muted small">next project</span>
-    <span class="next__title">{{ next.title }} {% include icon.html name="arrow" %}</span>
+    <img src="{{ '/assets/img/city/' | append: next_slug | append: '.webp' | relative_url }}" alt="" width="1600" height="900" loading="lazy">
+    <span class="next__sign"><span><small>Next stop</small>{{ site.data.city[next_slug].name }}</span>{% include icon.html name="arrow" %}</span>
   </a>
-  {% endif %}
 </article>

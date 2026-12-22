@@ -4,10 +4,18 @@ title: Page not found
 permalink: /404.html
 sitemap: false
 ---
-<section class="section container section--first notfound">
-  <pre class="mono"><span class="accent">$</span> cd {{ page.url }}
-bash: cd: no such file or directory</pre>
-  <h1>404</h1>
-  <p class="lead">That page doesn't exist, or it moved when the site was rebuilt.</p>
-  <a class="btn btn--primary" href="{{ '/' | relative_url }}">Back home {% include icon.html name="arrow" %}</a>
+<section class="lost">
+  <img src="{{ '/assets/img/city/lost.webp' | relative_url }}" alt="A cow standing by the side of the road" width="1600" height="900">
+  <div class="wrap">
+    <div class="board" style="--c:#d3213c;--shade:#720b1c">
+      <div class="board__top"><h1>No road goes here</h1></div>
+      <div class="board__body">
+        <p class="board__line">Just a cow. The page you wanted has moved, or was never built.</p>
+        <div class="board__links">
+          <a class="btn btn--paint" href="{{ '/' | relative_url }}">Back to town {% include icon.html name="arrow" %}</a>
+          <button class="btn btn--line" type="button" data-where>Where to?</button>
+        </div>
+      </div>
+    </div>
+  </div>
 </section>

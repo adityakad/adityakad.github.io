@@ -1,0 +1,25 @@
+{%- assign stops = site.projects | sort: "order" -%}
+{%- assign home = '/' | relative_url -%}
+<dialog class="where" id="where" aria-label="Where to?">
+  <form class="where__box" method="dialog" autocomplete="off">
+    <div class="where__trip">
+      <p>You're here</p>
+      <input id="where-q" type="text" role="combobox" aria-expanded="true" aria-controls="where-list" aria-autocomplete="list" aria-label="Where to?" placeholder="Where to? Try AI agents, or tennis" spellcheck="false" enterkeyhint="go">
+    </div>
+    <ul class="where__list" id="where-list" role="listbox" aria-label="Places"></ul>
+    <p class="where__none" hidden>No road goes there yet. Try "machine learning", "something I can try" or "résumé".</p>
+    <button class="where__close" type="button" aria-label="Close">Close</button>
+  </form>
+</dialog>
+<script type="application/json" id="where-data">[
+{%- for p in stops %}{% assign slug = p.url | split: "/" | last %}{% assign c = site.data.city[slug] -%}
+{"t":{{ c.name | jsonify }},"s":{{ c.sub | jsonify }},"u":{{ home | append: "#stop-" | append: slug | jsonify }},"c":{{ c.color | jsonify }},"w":{{ c.words | append: " " | append: p.title | append: " " | append: c.place | append: " " | append: p.stack | jsonify }}},
+{%- endfor %}
+{"t":"Contact","s":"Send me a postcard","u":{{ home | append: "#contact" | jsonify }},"c":"#0b7a4b","w":"contact hire hiring email mail message talk hello reach job role interview available"},
+{"t":"Résumé","s":"One page, PDF","u":{{ site.resume | relative_url | jsonify }},"c":"#1c1433","b":1,"w":"resume résumé cv pdf download hire hiring"},
+{"t":"Experience","s":"Where I've worked and studied","u":{{ home | append: "#experience" | jsonify }},"c":"#5b2f96","w":"experience work history jobs career heybobo insightbridge education college degree university intern"},
+{"t":"Skills","s":"Pick a tool, see where I used it","u":{{ home | append: "#skills" | jsonify }},"c":"#e0a400","w":"skills tools stack tech python docker mongodb react"},
+{"t":"About me","s":"The driver's details","u":{{ home | append: "#about" | jsonify }},"c":"#cf2b6d","w":"about me who aditya bio person hobbies chess valorant tennis photo"},
+{"t":"All projects","s":"The plain list","u":{{ "/projects/" | relative_url | jsonify }},"c":"#1c1433","w":"projects list all everything portfolio case studies"},
+{"t":"GitHub","s":"The code","u":"https://github.com/{{ site.author.github }}","c":"#1c1433","b":1,"w":"github code source repo repositories open source"}
+]</script>

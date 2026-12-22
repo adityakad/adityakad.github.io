@@ -3,33 +3,40 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0b0d10">
+  <meta name="theme-color" content="{% if page.live %}#6fc3e8{% else %}#fffdf8{% endif %}">
   {% seo %}
   <link rel="icon" href="{{ '/assets/img/favicon.svg' | relative_url }}" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Anek+Kannada:wdth,wght@75..125,100..800&family=Anek+Latin:wdth,wght@75..125,100..800&display=swap" rel="stylesheet">
   <script>
-    /* Christmas theme: 1 Dec to 6 Jan. Set before first paint so nothing flashes. */
     (function () {
+      var root = document.documentElement, calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      root.classList.add("js");
+      {% if page.live %}/* The moving city needs WebGL 2. Everyone else gets the same stops as pictures. */
+      if (!calm && window.WebGL2RenderingContext && !(navigator.connection && navigator.connection.saveData)) root.classList.add("live");{% endif %}
+      /* Snow from 1 Dec to 6 Jan. Set before first paint so nothing flashes. */
       var d = new Date(), m = d.getMonth(), on;
       if (!(m === 11 || (m === 0 && d.getDate() <= 6))) return;
       try { on = localStorage.getItem("festive"); } catch (e) {}
-      if (on === null || on === undefined) on = matchMedia("(prefers-reduced-motion: reduce)").matches ? "off" : "on";
-      document.documentElement.classList.add("season");
-      if (on === "on") document.documentElement.classList.add("festive");
+      if (on === null || on === undefined) on = calm ? "off" : "on";
+      root.classList.add("season");
+      if (on === "on") root.classList.add("festive");
     })();
   </script>
   <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
+  {% if page.live %}<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.172.0/build/three.module.min.js"}}</script>{% endif %}
 </head>
-<body>
+<body{% if page.live %} class="home"{% endif %}>
   <a class="skip-link" href="#main">Skip to content</a>
   {% include nav.html %}
   <main id="main">
     {{ content }}
   </main>
   {% include footer.html %}
+  {% include whereto.html %}
   <script src="{{ '/assets/js/festive.js' | relative_url }}" defer></script>
   <script src="{{ '/assets/js/main.js' | relative_url }}" defer></script>
+  {% if page.live %}<script type="module" src="{{ '/assets/js/ride.js' | relative_url }}"></script>{% endif %}
 </body>
 </html>

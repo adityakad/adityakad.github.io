@@ -5,9 +5,7 @@ kind: Personal
 period: "2024 – 2025"
 role: "College project: preprocessing pipeline and CNN classifier"
 order: 6
-featured: false
-card_image: /assets/img/projects/dots-to-dialogue.svg
-card_alt: "Diagram: a Braille photo is cleaned up, split into cells, classified and spoken aloud"
+image: /assets/img/city/dots-to-dialogue-social.jpg
 stack: [Python, TensorFlow, CNN, OpenCV, gTTS]
 highlights:
   - value: "97.28%"

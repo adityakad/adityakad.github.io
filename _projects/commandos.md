@@ -6,9 +6,7 @@ period: "2025 – 2026"
 org: "HeyBobo.ai (formerly InsightBridge)"
 role: "Contributor on a company project"
 order: 4.5
-featured: false
-card_image: /assets/img/projects/commandos.svg
-card_alt: "Diagram: a CEO agent consults CSO, CFO and COO agents, then a policy check, then tickets"
+image: /assets/img/city/commandos-social.jpg
 stack: [Python, LangGraph, Gemini 2.5 Flash, GPT-4o-mini, FastAPI, MongoDB, Zoho CRM API, Docker]
 highlights:
   - value: "3"

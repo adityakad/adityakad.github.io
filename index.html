@@ -1,138 +1,180 @@
 ---
 layout: default
+live: true
+image: /assets/img/city/social.jpg
 ---
-<section class="hero container">
-  <div class="hero__text">
-    {% if site.availability != "" %}
-    <p class="status mono"><span class="status__dot" aria-hidden="true"></span>{{ site.availability }}</p>
-    {% endif %}
-    <h1 class="hero__title">
-      <span class="hero__hello mono">$ whoami</span>
-      {{ site.author.name }}
-    </h1>
-    <p class="hero__role mono"><span class="accent">&gt;</span> <span class="typed" data-words='["Software Engineer (AI)","building LangGraph agents","shipping FastAPI services","turning models into products"]'>{{ site.tagline }}</span></p>
-    <p class="hero__bio">
-      I build AI agents and the backend systems around them: LangGraph workflows that route,
-      plan and ask follow-up questions when details are missing, the FastAPI services that
-      serve them, and the search and ML pipelines underneath. Based in {{ site.author.location }}.
-    </p>
-    <div class="actions">
-      <a class="btn btn--primary" href="#work">See my work {% include icon.html name="arrow" %}</a>
-      {% if site.resume != "" %}
-      <a class="btn" href="{{ site.resume | relative_url }}" target="_blank">{% include icon.html name="file" %} Résumé</a>
-      {% endif %}
-      <a class="btn btn--ghost" href="#contact">Get in touch</a>
-    </div>
-    {% include social.html %}
+{%- assign stops = site.projects | sort: "order" -%}
+<section class="ride" id="ride" data-sky="day" aria-label="A drive through my projects">
+  <div class="hud-rail"><div class="hud">
+    <a class="meter" href="#contact" aria-label="For hire: get in touch">
+      <span class="meter__flag">For hire</span>
+      <span class="meter__cell"><span class="led" data-led="time">07:00</span><small>time</small></span>
+      <span class="meter__cell"><span class="led" data-led="km">0.0</span><small>km</small></span>
+      <span class="meter__cell"><span class="led" data-led="fare">36</span><small>₹ fare</small></span>
+    </a>
+    <nav class="route" aria-label="Stops on this drive">
+      <ol>
+        <li><a href="#start" data-go="0"><span>Start</span></a></li>
+        {%- for p in stops %}{% assign slug = p.url | split: "/" | last %}{% assign c = site.data.city[slug] %}
+        <li><a href="#stop-{{ slug }}" data-go="{{ forloop.index }}" style="--c:{{ c.color }}"><span>{{ c.name }}</span></a></li>
+        {%- endfor %}
+        <li><a href="#for-hire" data-go="{{ stops.size | plus: 1 }}"><span>For hire</span></a></li>
+      </ol>
+      <i class="route__auto" aria-hidden="true"><svg viewBox="0 0 40 30"><path d="M3 21V11q0-8 8-8h15q5 0 6 5l2 5 3 2v7H3z" fill="#ffc61a"/><path d="M3 14h34v8H3z" fill="#0b7a4b"/><path d="M12 6h8v8h-8zM23 6h3q3 0 4 4l1 4h-8z" fill="#d8f1fa"/><circle cx="10" cy="24" r="4.6" fill="#1c1433"/><circle cx="31" cy="24" r="4.6" fill="#1c1433"/><circle cx="10" cy="24" r="1.8" fill="#fff"/><circle cx="31" cy="24" r="1.8" fill="#fff"/></svg></i>
+    </nav>
+    <button class="hud__auto" type="button" aria-pressed="false">Drive for me</button>
+  </div></div>
+  <div class="ride__stage">
+    <picture class="ride__poster">
+      <source media="(max-aspect-ratio: 4/5)" srcset="{{ '/assets/img/city/start-tall.webp' | relative_url }}">
+      <img src="{{ '/assets/img/city/start.webp' | relative_url }}" alt="" width="1600" height="900" fetchpriority="high">
+    </picture>
+    <canvas class="ride__city" aria-hidden="true"></canvas>
+    <span class="ride__tag" aria-hidden="true"></span>
   </div>
 
-  <div class="hero__card terminal" aria-hidden="true">
-    <div class="terminal__bar"><span></span><span></span><span></span><em>aditya.json</em></div>
-<pre class="terminal__body"><code>{
-  <span class="k">"name"</span>: <span class="s">"Aditya Kadlimatti"</span>,
-  <span class="k">"role"</span>: <span class="s">"Software Engineer (AI)"</span>,
-  <span class="k">"focus"</span>: [<span class="s">"agents"</span>, <span class="s">"backend"</span>, <span class="s">"search"</span>],
-  <span class="k">"stack"</span>: [<span class="s">"Python"</span>, <span class="s">"LangGraph"</span>,
-            <span class="s">"FastAPI"</span>, <span class="s">"MongoDB"</span>],
-  <span class="k">"shipped"</span>: <span class="n">12</span>, <span class="c">// microservices</span>
-  <span class="k">"location"</span>: <span class="s">"Bengaluru"</span>
-}</code></pre>
-    <img class="hero__avatar" src="{{ '/assets/img/avatar.jpg' | relative_url }}" alt="" width="96" height="96">
-    <span class="hero__hat festive-only"><svg viewBox="0 0 64 48"><path d="M8 36C12 16 26 4 44 6c8 1 13 8 14 18-6-7-10-8-13-6 5 5 8 11 9 18z" fill="#d6303a"/><path d="M8 36C12 16 26 4 44 6 30 10 22 20 22 36z" fill="#b3202c"/><rect x="3" y="33" width="55" height="11" rx="5.5" fill="#f4f7fb"/><circle cx="58" cy="26" r="5.5" fill="#f4f7fb"/></svg></span>
-  </div>
-</section>
-
-<section id="work" class="section container">
-  <header class="section__head">
-    <h2><span class="mono accent">01.</span> Selected work</h2>
-    <a class="link mono" href="{{ '/projects/' | relative_url }}">all projects {% include icon.html name="arrow" %}</a>
-  </header>
-  <div class="grid grid--wide">
-    {%- assign featured = site.projects | where: "featured", true | sort: "order" -%}
-    {%- for project in featured -%}
-      {% include project-card.html project=project %}
-    {%- endfor -%}
-  </div>
-</section>
-
-<section id="experience" class="section container">
-  <header class="section__head">
-    <h2><span class="mono accent">02.</span> Experience</h2>
-  </header>
-  <ol class="timeline">
-    {%- for job in site.data.experience -%}
-    <li class="timeline__item">
-      <div class="timeline__meta mono">{{ job.period }}</div>
-      <div class="timeline__body">
-        <h3>{{ job.role }} <span class="muted">· {{ job.org }}</span></h3>
-        <ul>
-          {%- for pt in job.points %}<li>{{ pt }}</li>{% endfor -%}
-        </ul>
-        {% if job.stack.size > 0 %}
-        <ul class="chips">{% for t in job.stack %}<li>{{ t }}</li>{% endfor %}</ul>
-        {% endif %}
+  <div class="ride__stops">
+    <section class="stop stop--start" id="start" data-stop="0">
+      <div class="hello">
+        <h1>Aditya Kadlimatti builds AI agents, and the backends behind them.</h1>
+        <p>Every building on this road is something I've made. Scroll to drive.</p>
+        <div class="actions">
+          <a class="btn btn--sun" href="#stop-{{ stops[0].url | split: '/' | last }}" data-go="1">Hop in {% include icon.html name="arrow" %}</a>
+          <a class="btn btn--plain" href="{{ '/projects/' | relative_url }}">Just show me the list</a>
+        </div>
       </div>
-    </li>
-    {%- endfor -%}
-  </ol>
-</section>
+    </section>
 
-<section id="skills" class="section container">
-  <header class="section__head">
-    <h2><span class="mono accent">03.</span> Skills</h2>
-  </header>
-  <div class="skills">
-    {%- for g in site.data.skills -%}
-    <div class="skills__group">
-      <h3 class="mono">{{ g.group }}</h3>
-      <ul class="chips chips--lg">{% for s in g.items %}<li>{{ s }}</li>{% endfor %}</ul>
-    </div>
-    {%- endfor -%}
+    {%- for p in stops -%}
+    {%- assign slug = p.url | split: "/" | last -%}
+    {%- assign c = site.data.city[slug] -%}
+    {%- assign demo = p.links | where: "label", "Live demo" | first -%}
+    {%- assign source = p.links | where: "label", "Source" | first %}
+    <section class="stop" id="stop-{{ slug }}" data-stop="{{ forloop.index }}" data-place="{{ c.place }}" aria-labelledby="t-{{ slug }}">
+      <img class="stop__still" src="{{ '/assets/img/city/' | append: slug | append: '.webp' | relative_url }}" alt="" width="1600" height="900" loading="lazy">
+      <article class="board{% if c.ink == 'dark' %} board--dark{% endif %}" style="--c:{{ c.color }};--shade:{{ c.shade }}">
+        <header class="board__top">
+          <h2 id="t-{{ slug }}">{{ c.name }}</h2>
+          <p>{{ c.sub }}</p>
+        </header>
+        <div class="board__body">
+          <p class="board__line">{{ c.line }}</p>
+          <p class="board__why">{{ c.why }}</p>
+          <p class="board__meta">{% if p.kind == "Work" %}Built at HeyBobo.ai{% else %}{% if slug == "dots-to-dialogue" %}College research{% else %}My own project{% endif %}{% endif %} with {{ p.stack | slice: 0, 4 | join: ", " }}</p>
+          <div class="board__links">
+            <a class="btn btn--paint" href="{{ p.url | relative_url }}">How it works<span class="visually-hidden">: {{ c.name }}</span> {% include icon.html name="arrow" %}</a>
+            {% if demo %}<a class="btn btn--line" href="{{ demo.url }}" target="_blank" rel="noopener">Try it<span class="visually-hidden">: {{ c.name }} live demo</span></a>{% endif %}
+            {% if source %}<a class="btn btn--line" href="{{ source.url }}" target="_blank" rel="noopener">Code<span class="visually-hidden">: {{ c.name }}</span></a>{% endif %}
+          </div>
+        </div>
+      </article>
+    </section>
+    {%- endfor %}
+
+    <section class="stop stop--end" id="for-hire" data-stop="{{ stops.size | plus: 1 }}">
+      <div class="hello">
+        <h2>For hire. The auto, and me.</h2>
+        <p>I'm open to software engineering roles. The meter says <b data-fare>₹162</b>, but this ride's on me.</p>
+        <div class="actions">
+          <a class="btn btn--sun" href="#contact">Send me a postcard {% include icon.html name="arrow" %}</a>
+          <a class="btn btn--plain" href="{{ site.resume | relative_url }}" target="_blank">Résumé</a>
+          <a class="btn btn--plain" href="#start" data-go="0">Go round again</a>
+        </div>
+      </div>
+    </section>
   </div>
 </section>
 
-<section id="about" class="section container">
-  <header class="section__head">
-    <h2><span class="mono accent">04.</span> About</h2>
-  </header>
-  <div class="about">
-    <div class="prose">
-      <p>
-        I graduated in Computer Science from Bangalore Institute of Technology in 2025 and spent the
-        best part of a year at HeyBobo.ai (formerly InsightBridge) building AI products end to end, from
-        the agent graph and its prompts down to the database schema and the Docker image it ships in.
-      </p>
-      <p>
-        I care about AI systems that hold up outside a demo: validation and repair loops instead of
-        trusting the first answer, caching so the same question doesn't cost twice, and asking when a detail
-        is missing instead of guessing.
-      </p>
-      <p>Off the keyboard you'll find me on a tennis court, over a chessboard, or playing Valorant.</p>
-    </div>
+<section id="experience" class="line">
+  <div class="wrap line__grid">
+    <header class="line__head">
+      <h2>The line so far</h2>
+      <p>Where I've worked and studied, latest stop first.</p>
+    </header>
+    <div class="stations"><ol>
+      <li class="station station--next">
+        <h3>Next stop: your team?</h3>
+        <p><a href="#contact">Get on board</a></p>
+      </li>
+      {%- for job in site.data.experience %}
+      <li class="station">
+        <p class="station__when">{{ job.period }}</p>
+        <h3>{{ job.role }}</h3>
+        <p class="station__where">{{ job.org }}, {{ job.location }}</p>
+        <ul>{%- for pt in job.points %}<li>{{ pt }}</li>{% endfor -%}</ul>
+      </li>
+      {%- endfor %}
+    </ol><i class="stations__train" aria-hidden="true"></i></div>
   </div>
 </section>
 
-<section id="contact" class="section container">
-  <header class="section__head">
-    <h2><span class="mono accent">05.</span> Contact</h2>
-  </header>
-  <div class="contact">
-    <div class="contact__intro">
-      <p class="lead">Have a role, a project or a question? Send a message and I'll reply within a couple of days.</p>
-      <button class="copy mono" type="button" data-copy="{{ site.author.email }}">
-        {% include icon.html name="mail" %} <span>{{ site.author.email }}</span> <em class="copy__hint">click to copy</em>
-      </button>
+<section id="skills" class="tools">
+  <div class="wrap">
+    <header class="tools__head">
+      <h2>Pick a tool, see where I used it</h2>
+      <p class="tools__say" role="status" aria-live="polite">Underlined tools light up the buildings they helped make.</p>
+    </header>
+    <div class="tools__grid">
+      <dl class="tools__list">
+        {%- for g in site.data.skills %}
+        <div>
+          <dt>{{ g.group }}</dt>
+          <dd>
+            {%- for s in g.items -%}
+            {%- assign used = false -%}
+            {%- for pair in site.data.city %}{% if pair[1].uses contains s %}{% assign used = true %}{% endif %}{% endfor -%}
+            {%- if used %}<button type="button" data-tool="{{ s }}" aria-pressed="false">{{ s }}</button>{% else %}<span>{{ s }}</span>{% endif -%}
+            {%- unless forloop.last %} {% endunless -%}
+            {%- endfor -%}
+          </dd>
+        </div>
+        {%- endfor %}
+      </dl>
+      <ul class="tools__town">
+        {%- for p in stops %}{% assign slug = p.url | split: "/" | last %}{% assign c = site.data.city[slug] %}
+        <li data-uses="{{ c.uses | join: '|' | escape }}"><a href="{{ p.url | relative_url }}"><img src="{{ '/assets/img/city/' | append: slug | append: '-s.webp' | relative_url }}" alt="" width="480" height="300" loading="lazy"><span>{{ c.name }}</span></a></li>
+        {%- endfor %}
+      </ul>
+    </div>
+
+  </div>
+  <div class="wrap">
+    <article class="permit" id="about" aria-labelledby="permit-t">
+      <header><h2 id="permit-t">Driver's details</h2><p>Every auto in Bengaluru has one of these behind the seat.</p></header>
+      <img src="{{ '/assets/img/avatar.jpg' | relative_url }}" alt="Aditya Kadlimatti" width="320" height="320" loading="lazy">
+      <dl>
+        <div><dt>Name</dt><dd>{{ site.author.name }}</dd></div>
+        <div><dt>Drives</dt><dd>AI agents, search and the backends under them, from the first prompt to the Docker image.</dd></div>
+        <div><dt>Licence</dt><dd>B.Tech in Computer Science, Bangalore Institute of Technology, 2025</dd></div>
+        <div><dt>Rules</dt><dd>Check the answer before giving it. Never pay twice for the same question. If a detail is missing, ask.</dd></div>
+        <div><dt>Off duty</dt><dd>On a tennis court, over a chessboard, or playing Valorant.</dd></div>
+      </dl>
+    </article>
+  </div>
+</section>
+
+<section id="contact" class="post">
+  <div class="wrap">
+    <header class="post__head">
+      <h2>Send me a postcard</h2>
+      <p>A role, a project or a question. I reply within a couple of days.</p>
+    </header>
+    <form class="card" action="https://formspree.io/f/{{ site.formspree_id }}" method="POST" data-email="{{ site.author.email }}">
+      <label class="card__note">Your message<textarea name="message" rows="7" required></textarea></label>
+      <div class="card__side">
+        <div class="card__stamp" aria-hidden="true"><img src="{{ '/assets/img/city/start-s.webp' | relative_url }}" alt="" width="480" height="300" loading="lazy"><span>ಬೆಂಗಳೂರು</span></div>
+        <div class="card__mark" aria-hidden="true"><svg viewBox="0 0 160 160"><defs><path id="mk" d="M80 80m-52 0a52 52 0 1 1 104 0a52 52 0 1 1-104 0"/></defs><g fill="none" stroke="currentColor" stroke-width="3"><circle cx="80" cy="80" r="74"/><circle cx="80" cy="80" r="42"/></g><text font-size="19" font-weight="700" fill="currentColor"><textPath href="#mk" textLength="318">BENGALURU · SENT · BENGALURU · SENT ·</textPath></text><text x="80" y="88" text-anchor="middle" font-size="22" font-weight="800" fill="currentColor" data-today></text></svg></div>
+        <label>From<input name="name" type="text" autocomplete="name" required></label>
+        <label>Your email<input name="email" type="email" autocomplete="email" required></label>
+        <p class="card__to">To Aditya, Bengaluru, where it's <span data-clock>now</span></p>
+        <input type="text" name="_gotcha" class="visually-hidden" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="btn btn--sun" type="submit">Post it {% include icon.html name="arrow" %}</button>
+      </div>
+      <p class="card__status" role="status" aria-live="polite"></p>
+    </form>
+    <div class="post__else">
+      <button class="copy" type="button" data-copy="{{ site.author.email }}">{% include icon.html name="mail" %}<span>{{ site.author.email }}</span><em class="copy__hint">copy</em></button>
       {% include social.html %}
     </div>
-    <form class="form" action="https://formspree.io/f/{{ site.formspree_id }}" method="POST" data-email="{{ site.author.email }}">
-      <div class="form__row">
-        <label>Name<input name="name" type="text" autocomplete="name" required></label>
-        <label>Email<input name="email" type="email" autocomplete="email" required></label>
-      </div>
-      <label>Message<textarea name="message" rows="5" required></textarea></label>
-      <input type="text" name="_gotcha" class="visually-hidden" tabindex="-1" autocomplete="off">
-      <button class="btn btn--primary" type="submit">Send message {% include icon.html name="arrow" %}</button>
-      <p class="form__status mono" role="status" aria-live="polite"></p>
-    </form>
   </div>
 </section>
