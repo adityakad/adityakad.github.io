@@ -1,0 +1,34 @@
+<section class="play" id="try" aria-labelledby="try-t">
+  <div class="wrap play__head">
+    <h2 id="try-t">Change your mind</h2>
+    <p>Here's a trip, already planned. Ask for something different and watch who has to get out of bed to fix it.</p>
+  </div>
+
+  <div class="gate" data-travel>
+    <div class="gate__stage">
+      <canvas class="gate__apron" aria-hidden="true"></canvas>
+      <canvas class="gate__board" role="img" aria-label="Departures board showing the trip"></canvas>
+    </div>
+    <div class="desk">
+      <div class="desk__talk">
+        <p class="desk__you" hidden></p>
+        <p class="desk__reply" role="status">Three agents planned this and went back to sleep. What should change?</p>
+        <div class="desk__tries" role="group" aria-label="Things to try"><button type="button">Leave a day later</button><button type="button">Find a cheaper hotel</button><button type="button">It'll rain on day 2</button><button type="button">Only nonstop flights</button><button type="button">Change the date</button><button type="button">Make it 4 days</button><button type="button">Go to Goa instead</button></div>
+        <form class="desk__ask"><label class="visually-hidden" for="ask">Change something about the trip</label><input id="ask" type="text" maxlength="90" placeholder="Say it your own way" autocomplete="off" enterkeyhint="send"><button class="btn btn--sun" type="submit">Send</button></form>
+      </div>
+      <div class="desk__know">
+        <small>What it remembers</small>
+        <p class="desk__facts"></p>
+        <button type="button" data-reset hidden>Start over</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap steps steps--read">
+    <figure><div class="fig fig--route"></div><figcaption><h3>1. Read the message</h3><p>The router picks out the words that matter and wakes only the agents they affect. If a detail is missing, it asks.</p></figcaption></figure>
+    <figure><div class="fig fig--score"></div><figcaption><h3>2. Score the flights</h3><p>Price, time, stops and carbon each earn points. <span data-taste></span></p></figcaption></figure>
+    <figure><div class="fig fig--time"></div><figcaption><h3>3. Work side by side</h3><p>Agents that are awake run at the same time, so you wait for the slowest one, not for all of them.</p></figcaption></figure>
+  </div>
+  <p class="wrap play__note">Everything here is made up: the flights, hotels, prices and times. This page's router matches words. The real one used Gemini and live search results.</p>
+</section>
+<script type="module" src="{{ '/assets/js/travel.js' | relative_url }}"></script>

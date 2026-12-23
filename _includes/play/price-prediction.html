@@ -1,0 +1,36 @@
+<section class="play" id="try" aria-labelledby="try-t">
+  <div class="wrap play__head">
+    <h2 id="try-t">Build a price, get a verdict</h2>
+    <p>Each green tower is one day's price. Drag across them to redraw the past, and three models build what they think comes next.</p>
+  </div>
+
+  <div class="street" data-price>
+    <canvas class="street__sky" tabindex="0" role="group" aria-label="A skyline of daily prices. Left and right arrows pick a day, up and down change its price."></canvas>
+    <div class="scale">
+      <div class="scale__say">
+        <small data-small>The three of them say</small>
+        <p class="scale__big" aria-live="polite">&nbsp;</p>
+        <p class="scale__why">&nbsp;</p>
+        <div class="scale__links">
+          <button class="btn btn--ink" type="button" data-check aria-pressed="false">Test them on last week</button>
+          <a class="btn btn--line" href="{{ '/#stop-price-prediction' | relative_url }}" data-visit>Build it on the home page</a>
+        </div>
+      </div>
+      <figure class="scale__beam">
+        <canvas aria-hidden="true"></canvas>
+        <figcaption><span style="--k:#e8488a">Calendar</span><span style="--k:#fffdf8">Forest</span><span style="--k:#2f8fd0">Shopkeeper</span> Heavier means surer. The beam balances at the final price.</figcaption>
+      </figure>
+      <div class="scale__set" role="group" aria-label="Start from an example">
+        <span>Or start with</span>
+        <button type="button" data-set="weekend">weekend sales</button><button type="button" data-set="slide">a slow slide</button><button type="button" data-set="wild">wild swings</button><button type="button" data-set="fresh">a brand new product</button><button type="button" data-set="none">an empty street</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap steps steps--read">
+    <figure><canvas data-plot="week"></canvas><figcaption><h3>1. The calendar</h3><p>Splits the price into a bending trend and a weekly wave, the way Prophet does. <span data-week></span></p></figcaption></figure>
+    <figure><canvas data-plot="path"></canvas><figcaption><h3>2. The forest</h3><p>Forty small decision trees that each learned what tends to follow a day like today. <span data-forest></span></p></figcaption></figure>
+    <figure><canvas data-plot="vote"></canvas><figcaption><h3>3. The weights</h3><p>The shopkeeper just follows rules. <span data-mood></span> <span data-tilt></span></p></figcaption></figure>
+  </div>
+</section>
+<script type="module" src="{{ '/assets/js/price.js' | relative_url }}"></script>

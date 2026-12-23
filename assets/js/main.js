@@ -5,6 +5,16 @@
   var $ = function (q, el) { return (el || document).querySelector(q); };
   var $$ = function (q, el) { return Array.prototype.slice.call((el || document).querySelectorAll(q)); };
 
+  /* ---------- arriving at a link like #try: land on it at once ----------
+     A gliding scroll gets cut short when a demo resizes itself while loading, and leaves you stuck halfway. */
+  var spot = !body.classList.contains("home") && location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  if (spot) {
+    var moved = false, stay = function () { moved = true; }, land = function () { if (!moved) spot.scrollIntoView(); };
+    ["wheel", "touchstart", "pointerdown", "keydown"].forEach(function (n) { window.addEventListener(n, stay, { once: true, passive: true }); });
+    root.style.scrollBehavior = "auto"; land();
+    window.addEventListener("load", function () { land(); setTimeout(function () { land(); root.style.scrollBehavior = ""; }, 350); });
+  }
+
   /* ---------- menu ---------- */
   var toggle = $(".nav__toggle"), links = $("#nav-links");
   function menu(open) {

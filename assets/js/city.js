@@ -1,6 +1,7 @@
 /* A toy Bengaluru. One ring road, nine places: the ADITYA sign, then one building per project.
    Everything is built from code at load time: no models, no textures except painted signs. */
 import * as THREE from "three";
+import { DOTS } from "./braille-core.js";
 
 const TAU = Math.PI * 2;
 const PLACES = 9;
@@ -548,10 +549,11 @@ export function createCity(canvas, options = {}) {
     ticks.push((t, dt) => { const T = 3.6, n = Math.floor(t / T), f = t - n * T, want = [0, 2, 1, 3][n % 4]; flash.material.opacity = f < 0.28 ? (1 - f / 0.28) * 0.95 : 0; items.forEach((o) => { const hit = o.kind === want && f > 0.18 && f < T - 0.35; o.on = damp(o.on, hit ? 1 : 0, 9, dt); o.m.position.z = -1.3 + o.on * 1.5; o.m.scale.setScalar(1 + o.on * 0.5); o.m.rotation.y = o.on * Math.sin(t * 2.2) * 0.7; o.halo.material.opacity = o.on * 0.95; }); glassG.rotation.z = Math.sin(t * 0.9) * 0.07; });
   }
 
-  // 5. price prediction: a street of towers that is really a price chart; three models vote on the last ones
+  // 5. price prediction: a street of towers that is really a price chart; three models vote on the last ones.
+  // options.street holds the visitor's own prices, if they drew some on the price page: ten past, three guesses, each 0 to 10
   {
     const g = plot(5, "#e8d6a8", 32), near = close(5);
-    const hist = [6.6, 7.4, 6.9, 8.4, 9.3, 8.6, 7.6, 6.2, 5.6, 6.1], xs = (i) => -13 + i * 2.05;
+    const own = options.street?.map((v) => 1.4 + v * 0.84), hist = own?.slice(0, 10) || [6.6, 7.4, 6.9, 8.4, 9.3, 8.6, 7.6, 6.2, 5.6, 6.1], xs = (i) => -13 + i * 2.05;
     hist.forEach((h, i) => { const c = ["#2fa39a", "#46b5a4"][i % 2]; solid.box(1.75, h, 3.4, xs(i), 0.3, -4.6, c); solid.box(1.95, 0.25, 3.6, xs(i), 0.3 + h, -4.6, C.white); for (let y = 0.9; y < h - 0.5; y += 1.15) for (const s of [-0.42, 0.42]) win(0.5, 0.65, 0.12, xs(i) + s, y, -2.88); });
     const votes = [C.pink, C.yellow, C.blue].map((c, i) => { const m = mesh((k) => { k.box(1.75, 1, 3.4, 0, 0, 0, c); }); m.position.set(xs(10 + i) + 0.35, 0.3, -4.6); g.add(m); const cap = mesh((k) => k.box(1.95, 0.25, 3.6, 0, 0, 0, C.white)); g.add(cap); return { m, cap }; });
     const coinFace = paint(128, 128, (c) => { c.fillStyle = "#ffcf33"; c.fillRect(0, 0, 128, 128); c.strokeStyle = "#c98a0a"; c.lineWidth = 8; c.beginPath(); c.arc(64, 64, 52, 0, TAU); c.stroke(); c.fillStyle = "#8a5a00"; c.font = `800 82px ${FONT}`; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText("₹", 64, 70); });
@@ -559,7 +561,7 @@ export function createCity(canvas, options = {}) {
     for (let i = 0; i < 5; i++) { const x = -11 + i * 5.2, z = 3.4 + (i % 2) * 1.4, c = [C.red, C.green, C.pink, C.blue, C.orange][i]; solid.box(2.6, 0.9, 1.3, x, 0.3, z, C.wood); for (let j = 0; j < 8; j++) solid.ball(0.26, x - 1 + (j % 4) * 0.65, 1.32, z - 0.3 + Math.floor(j / 4) * 0.55, [["#f58a3c", "#ffc61a"], ["#7cc470", "#e0314b"], ["#ffc61a", "#fff1d6"], ["#e0314b", "#f58a3c"], ["#7cc470", "#ffc61a"]][i][j % 2], { d: 0 }); solid.cyl(0.06, 0.06, 2.6, x, 0.3, z, C.ink, { seg: 5 }); solid.cyl(0.05, 1.9, 0.9, x, 2.7, z, c, { seg: 8 }); person(solid, x + 1.8, z + 0.6); }
     tree(-15, 5, 1.1, 0); tree(15, 6, 1.2, 1); tree(15.4, -1, 1.2, 5);
     const T = 9; let hs = [5, 5, 5];
-    const goal = [7.2, 8.1, 7.7];
+    const goal = own?.slice(10) || [7.2, 8.1, 7.7];
     ticks.push((t, dt) => {
       const f = (t % T) / T, vote = f > 0.62 && f < 0.97; votes.forEach((v, i) => { const h = vote ? goal[i] : 6.6 + Math.sin(t * (1.7 + i * 0.6) + i * 2) * 2.4; hs[i] = damp(hs[i], h, 6, dt); v.m.scale.y = hs[i]; v.cap.position.set(v.m.position.x, 0.3 + hs[i], -4.6); });
       const s = clamp(f / 0.82, 0, 1) * 12, i = Math.min(11, Math.floor(s)), k = s - i, top = (n) => (n < 10 ? hist[n] : hs[n - 10]) + 1.72, px = (n) => (n < 10 ? xs(n) : xs(n) + 0.35);
@@ -608,15 +610,16 @@ export function createCity(canvas, options = {}) {
     });
   }
 
-  // 8. Braille to speech: a library whose windows spell "hello"
+  // 8. Braille to speech: a library whose windows spell "hello", or whatever the visitor wrote on the Braille page
   {
     const g = plot(8, "#d9cfe4", 31), near = close(8);
     const stone = "#f6e2c4", trim = "#fff6e6"; for (let i = 0; i < 3; i++) solid.box(24 - i, 0.3, 9.6 - i * 0.9, 0, 0.3 + i * 0.3, -3.6, "#e2d3bb");
     solid.box(21, 3.6, 6, 0, 1.2, -4.8, stone); lit.box(18.6, 2.5, 0.12, 0, 1.4, -1.8, C.glass); for (let i = 0; i < 9; i++) solid.cyl(0.32, 0.38, 3.3, -9.6 + i * 2.4, 1.2, -0.9, trim, { seg: 10 });
     solid.box(22, 0.7, 7.6, 0, 4.7, -4.2, trim); solid.box(21, 7.2, 6, 0, 5.4, -4.8, "#8a5cc4"); solid.box(22, 0.6, 7, 0, 12.6, -4.8, trim); solid.slab([[-7, 0], [7, 0], [0, 2.4]], 5.6, 0, 13.2, -4.8, stone); solid.cyl(0.8, 0.8, 0.2, 0, 13.95, -1.95, C.yellow, { seg: 14, rx: Math.PI / 2 });
-    const cells = ["125", "15", "123", "123", "135"], off = new THREE.Color("#5b3a8c"), on = new THREE.Color("#ffe27a"), dots = [], glyphs = [];
-    cells.forEach((cell, n) => { const cx = -8.2 + n * 4.1; solid.box(3.2, 6.5, 0.2, cx, 5.75, -1.72, "#64409a"); { const m = new THREE.Mesh(new THREE.PlaneGeometry(1.9, 1.9), new THREE.MeshBasicMaterial({ map: paint(128, 128, (c) => { c.fillStyle = "#fff"; c.font = `800 128px ${FONT}`; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText("hello"[n], 64, 66); }), color: "#ffe27a", transparent: true, opacity: 0, depthWrite: false })); m.position.set(cx, 6.75, -1.55); g.add(m); glyphs.push(m); } for (let d = 1; d <= 6; d++) dots.push({ n, lit: cell.includes(String(d)), x: cx + (d > 3 ? 0.72 : -0.72), y: 11.45 - ((d - 1) % 3) * 1.45, v: 0 }); });
+    const off = new THREE.Color("#5b3a8c"), on = new THREE.Color("#ffe27a"), dots = [], glyphs = [];
+    [0, 1, 2, 3, 4].forEach((n) => { const cx = -8.2 + n * 4.1; solid.box(3.2, 6.5, 0.2, cx, 5.75, -1.72, "#64409a"); { const m = new THREE.Mesh(new THREE.PlaneGeometry(1.9, 1.9), new THREE.MeshBasicMaterial({ color: "#ffe27a", transparent: true, opacity: 0, depthWrite: false })); m.position.set(cx, 6.75, -1.55); g.add(m); glyphs.push(m); } for (let d = 1; d <= 6; d++) dots.push({ n, d: String(d), lit: false, x: cx + (d > 3 ? 0.72 : -0.72), y: 11.45 - ((d - 1) % 3) * 1.45, v: 0 }); });
     const lamp = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.6, 0.6, 0.22, 18).rotateX(Math.PI / 2), new THREE.MeshBasicMaterial(), dots.length); lamp.frustumCulled = false; dots.forEach((d, i) => { lamp.setMatrixAt(i, _m.makeTranslation(d.x, d.y, -1.55)); lamp.setColorAt(i, off); }); g.add(lamp);
+    let shown = ""; const spell = (word) => { shown = word; const at = Math.floor((5 - word.length) / 2); glyphs.forEach((m, n) => { m.material.map?.dispose(); m.material.map = paint(128, 128, (c) => { c.fillStyle = "#fff"; c.font = `800 128px ${FONT}`; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText(word[n - at] || "", 64, 66); }); m.material.needsUpdate = true; }); dots.forEach((d) => { d.lit = (DOTS[word[d.n - at]] || "").includes(d.d); }); }; spell("hello");
     // gramophone horn on the steps: the "speech" half
     solid.box(2, 1.2, 2, 9.6, 0.3, 4.2, C.wood); glow.cyl(1.5, 0.2, 2.1, 9.6, 2.1, 4.7, "#ffb81a", { seg: 12, rx: 1.1 }); solid.cyl(0.14, 0.14, 1.2, 9.6, 1.4, 3.9, C.yellow, { seg: 6 });
     const rings = [0, 1, 2].map(() => { const m = new THREE.Mesh(new THREE.TorusGeometry(1, 0.05, 6, 28), new THREE.MeshBasicMaterial({ color: "#ffe27a", transparent: true })); g.add(m); return m; });
@@ -624,7 +627,7 @@ export function createCity(canvas, options = {}) {
     solid.box(3.4, 0.22, 4.2, -13, 1.45, 4.2, C.white, { rz: 0.22 }); solid.box(3.4, 0.22, 4.2, -9.75, 1.45, 4.2, C.white, { rz: -0.22 }); solid.box(3.5, 0.2, 4.4, -13, 1.2, 4.2, C.pink, { rz: 0.22 }); solid.box(3.5, 0.2, 4.4, -9.75, 1.2, 4.2, C.pink, { rz: -0.22 }); solid.box(1.6, 0.8, 2, -11.4, 0.3, 4.2, "#e2d3bb"); for (let i = 0; i < 6; i++) { solid.box(2.4, 0.05, 0.14, -13, 1.68, 2.8 + i * 0.5, "#b8a9c9", { rz: 0.22 }); solid.box(2.4, 0.05, 0.14, -9.75, 1.68, 2.8 + i * 0.5, "#b8a9c9", { rz: -0.22 }); }
     for (const [x, z, k] of [[-14, -5, 0], [14.2, -4, 1], [4.6, 6.6, 1], [-5, 7.4, 0]]) tree(x, z, 1.15, k); person(solid, 1.8, 4); person(solid, 0.6, 4.4); person(solid, -2.2, 3.4);
     const col = new THREE.Color();
-    ticks.push((t, dt, _, night) => { const T = 7.5, f = t % T; dots.forEach((d, i) => { const want = d.lit && f > 0.4 + d.n * 0.8 && f < T - 0.5 ? 1 : 0; d.v = damp(d.v, want, 10, dt); col.copy(off).lerp(on, d.v); lamp.setColorAt(i, col); }); lamp.instanceColor.needsUpdate = true; glyphs.forEach((m, n) => { m.material.opacity = damp(m.material.opacity, f > 0.75 + n * 0.8 && f < T - 0.5 ? 1 : 0, 10, dt); }); rings.forEach((m, i) => { const talk = f > 4.6 && f < T - 0.3, k = mod(t * 0.9 + i / 3, 1); m.visible = talk; m.position.set(9.6, 3.3 + k * 1.5, 5.8 + k * 3); m.rotation.x = -0.45; m.scale.setScalar(1 + k * 1.7); m.material.opacity = 1 - k; }); });
+    ticks.push((t, dt, _, night) => { if (state.word !== shown) spell(state.word); const T = 7.5, f = t % T; dots.forEach((d, i) => { const want = d.lit && f > 0.4 + d.n * 0.8 && f < T - 0.5 ? 1 : 0; d.v = damp(d.v, want, 10, dt); col.copy(off).lerp(on, d.v); lamp.setColorAt(i, col); }); lamp.instanceColor.needsUpdate = true; glyphs.forEach((m, n) => { m.material.opacity = damp(m.material.opacity, f > 0.75 + n * 0.8 && f < T - 0.5 ? 1 : 0, 10, dt); }); rings.forEach((m, i) => { const talk = f > 4.6 && f < T - 0.3, k = mod(t * 0.9 + i / 3, 1); m.visible = talk; m.position.set(9.6, 3.3 + k * 1.5, 5.8 + k * 3); m.rotation.x = -0.45; m.scale.setScalar(1 + k * 1.7); m.material.opacity = 1 - k; }); });
   }
   stand();
 
@@ -720,7 +723,7 @@ export function createCity(canvas, options = {}) {
   const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
 
   /* ----- state ----- */
-  const state = { p: 0, v: 0, target: 0, face: 1, way: 1, dock: 0, head: 0, bpm: 72, spin: 0, look: 0, lookTo: 0, tilt: 0, tiltTo: 0, time: 0, w: 1, h: 1, card: 0.34, hop: 0, hopV: 0, lift: 0 };
+  const state = { p: 0, v: 0, target: 0, face: 1, way: 1, dock: 0, head: 0, bpm: 72, word: "hello", spin: 0, look: 0, lookTo: 0, tilt: 0, tiltTo: 0, time: 0, w: 1, h: 1, card: 0.34, hop: 0, hopV: 0, lift: 0 };
   const eye = new THREE.Vector3(), aimAt = new THREE.Vector3();
 
   function size(w, h, ratio) { state.w = w; state.h = h; renderer.setPixelRatio(ratio); renderer.setSize(w, h, false); }

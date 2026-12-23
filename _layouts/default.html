@@ -25,6 +25,7 @@
     })();
   </script>
   <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
+  {% if page.play %}<link rel="stylesheet" href="{{ '/assets/css/play.css' | relative_url }}">{% endif %}
   {% if page.live %}<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.172.0/build/three.module.min.js"}}</script>{% endif %}
 </head>
 <body{% if page.live %} class="home"{% endif %}>

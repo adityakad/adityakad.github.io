@@ -6,6 +6,7 @@ period: "2025 – 2026"
 org: "HeyBobo.ai (formerly InsightBridge)"
 role: "Software Engineer: graph design, flight recommendation agent, backend"
 order: 1
+play: "Change a trip"
 image: /assets/img/city/travel-assistant-social.jpg
 stack: [Python, LangGraph, Gemini, FastAPI, SerpAPI, MongoDB, React]
 highlights:
@@ -30,6 +31,12 @@ Every message goes through a LangGraph state machine:
 {% include flow.html id="travel-assistant" %}
 
 Each conversation has a `thread_id`, so the assistant remembers earlier turns between requests.
+
+## The version on this page
+
+The trip at the top runs entirely in your browser, on made-up flights and hotels. Its router matches words
+where the real one asked Gemini. The shape is the same, though: read the message, wake only the agents it
+affects, run them side by side, remember the thread, and ask when a detail is missing.
 
 ## Flight recommendation agent
 

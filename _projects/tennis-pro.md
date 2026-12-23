@@ -14,7 +14,7 @@ links:
     url: "https://tennis-pro-api.onrender.com/swagger"
   - label: "Source"
     url: "https://github.com/adityakad/tennis-pro"
-demo_note: true
+demo_note: "The server naps when nobody visits. The site opens with saved results and switches to live ones when it wakes, within a minute."
 highlights:
   - value: "6,700+"
     label: real tour matches, 2025–26

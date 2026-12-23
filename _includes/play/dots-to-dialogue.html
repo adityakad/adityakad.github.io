@@ -1,0 +1,50 @@
+<section class="play" id="try" aria-labelledby="try-t">
+  <div class="wrap play__head">
+    <h2 id="try-t">Read it by lamplight</h2>
+    <p>Braille has no ink, only shadows. Move the lamp, write your own page, and see if the code can still read it.</p>
+  </div>
+
+  <div class="read" data-braille>
+    <div class="wall">
+      <div class="sheet">
+        <canvas class="sheet__photo" aria-hidden="true"></canvas>
+        <canvas class="sheet__marks" aria-hidden="true"></canvas>
+        <span class="sheet__finger" aria-hidden="true" hidden><b></b></span>
+      </div>
+      <svg class="cord" aria-hidden="true"><path/></svg>
+      <button class="lamp" type="button" aria-label="Lamp. Drag it, or use the arrow keys.">
+        <svg viewBox="0 0 120 92" aria-hidden="true"><path fill="#ffc61a" d="M52 0h16v14H52z"/><path fill="#0b7a4b" d="M44 12h32c24 8 38 30 40 58H4c2-28 16-50 40-58z"/><path fill="#1f9d5d" d="M44 12h14C38 24 28 44 26 70H4c2-28 16-50 40-58z"/><ellipse cx="60" cy="70" rx="56" ry="9" fill="#04432a"/><ellipse cx="60" cy="71" rx="46" ry="6" fill="#fff3bf"/><circle cx="60" cy="74" r="14" fill="#fffbe6"/></svg>
+      </button>
+    </div>
+
+    <div class="deck">
+      <div class="deck__out">
+        <small>The code reads</small>
+        <p class="deck__text" aria-live="polite">&nbsp;</p>
+        <p class="deck__say">Drag the lamp. When it hangs right over a word, its shadows vanish.</p>
+        <div class="deck__links">
+          <button class="btn btn--sun" type="button" data-aloud>Read it aloud</button>
+          <a class="btn btn--glass" href="{{ '/#stop-dots-to-dialogue' | relative_url }}" data-visit>Put it on the library</a>
+        </div>
+      </div>
+      <div class="deck__in">
+        <label class="deck__write">Write something<input type="text" maxlength="30" value="read me by lamplight" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done"></label>
+        <label class="deck__spoil">Spoil the photo<input type="range" min="0" max="100" value="0"></label>
+        <div class="keys" role="group" aria-label="Braille keys. Press the dots of one letter together: F D S for dots 1 2 3, J K L for dots 4 5 6.">
+          <button type="button" data-dot="3">3<kbd>S</kbd></button><button type="button" data-dot="2">2<kbd>D</kbd></button><button type="button" data-dot="1">1<kbd>F</kbd></button>
+          <button type="button" class="keys__space" data-dot="0" aria-label="Space">space</button>
+          <button type="button" data-dot="4">4<kbd>J</kbd></button><button type="button" data-dot="5">5<kbd>K</kbd></button><button type="button" data-dot="6">6<kbd>L</kbd></button>
+          <button type="button" class="keys__back" data-back aria-label="Delete the last letter">&larr;</button>
+        </div>
+        <p class="keys__hint">Or type like a Braille writer: press a letter's dots together. <span data-hint>1 and 2 make b.</span></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap steps steps--read">
+    <figure><canvas data-plot="flat"></canvas><figcaption><h3>1. Even out the light</h3><p>Each pixel is compared with the paper around it, so bright and dark corners look the same.</p></figcaption></figure>
+    <figure><canvas data-plot="dots"></canvas><figcaption><h3>2. Find the bumps</h3><p>A bump is bright on the side that faces the lamp. <span data-lamp>That also gives away where the lamp is.</span></p></figcaption></figure>
+    <figure><canvas data-plot="grid"></canvas><figcaption><h3>3. Fit the grid</h3><p>Straighten the page, lay the Braille grid on top, and ask six yes-or-no questions per letter.</p></figcaption></figure>
+  </div>
+</section>
+<script type="module" src="{{ '/assets/js/braille.js' | relative_url }}"></script>

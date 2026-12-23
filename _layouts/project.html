@@ -18,7 +18,7 @@ layout: default
           {% if page.play %}<a class="btn btn--paint" href="#try">{{ page.play }}</a>{% endif %}
           {% for l in page.links %}<a class="btn {% if forloop.first and page.play == nil %}btn--paint{% else %}btn--line{% endif %}" href="{{ l.url }}" target="_blank" rel="noopener">{{ l.label }} {% include icon.html name="external" %}</a>{% endfor %}
         </div>
-        {% if page.demo_note %}<p class="demo-note">Free hosting: if nobody has used the demo recently, the first load can take up to a minute.</p>{% endif %}
+        {% if page.demo_note %}<p class="demo-note">{% if page.demo_note == true %}Free hosting: if nobody has used the demo recently, the first load can take up to a minute.{% else %}{{ page.demo_note }}{% endif %}</p>{% endif %}
         {% endif %}
       </div>
     </header>

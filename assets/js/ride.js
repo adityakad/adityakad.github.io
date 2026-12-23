@@ -52,7 +52,9 @@ async function start() {
   const now = new Date(), newYear = (now.getMonth() === 11 && now.getDate() === 31) || (now.getMonth() === 0 && now.getDate() <= 2);
   const fonts = document.fonts && Promise.race([Promise.all(['800 50px "Anek Kannada"', '800 50px "Anek Latin"'].map((f) => document.fonts.load(f, "ಬೆ A₹"))), new Promise((r) => setTimeout(r, 2500))]);
   const [{ createCity }] = await Promise.all([import("./city.js"), fonts]);
-  const city = createCity(canvas, { small, festive: root.classList.contains("festive"), newYear });
+  const kept = (k) => { try { return sessionStorage.getItem(k) || ""; } catch (e) { return ""; /* private mode */ } };
+  let street; try { street = JSON.parse(kept("street") || "null"); if (!Array.isArray(street) || street.length !== 13 || !street.every((v) => v >= 0 && v <= 10)) street = undefined; } catch (e) { /* not ours */ }
+  const city = createCity(canvas, { small, festive: root.classList.contains("festive"), newYear, street });
 
   const best = Math.min(devicePixelRatio || 1, small ? 1.6 : 1.75);
   let ratio = best;
@@ -174,14 +176,15 @@ async function start() {
   let timer; new ResizeObserver(() => { clearTimeout(timer); timer = setTimeout(() => { if (stage.clientWidth !== vw || stage.clientHeight !== vh) fit(); else measure(); }, 60); }).observe(stage);
   addEventListener("load", measure);
 
-  /* ---- if you measured your pulse on the heart-rate page, the hospital beats with you ---- */
-  const ward = $("#stop-rppg");
-  function pulse() {
-    let bpm = 0; try { bpm = +sessionStorage.getItem("pulse") || 0; } catch (e) { /* private mode */ }
-    if (!ward || bpm < 40 || bpm > 200) return;
-    city.state.bpm = bpm; $(".board__top p", ward).textContent = `Beating at ${bpm}, same as you`; $(".board__why", ward).textContent = `The heart on the roof and the line on the wall are both beating at your ${bpm}.`;
+  /* ---- the city remembers what you did on the project pages: your pulse, your word in Braille, your prices ---- */
+  const sign = (id, sub, why) => { const el = $(`#stop-${id}`); if (el) { $(".board__top p", el).textContent = sub; $(".board__why", el).textContent = why; } };
+  function remember() {
+    const bpm = +kept("pulse"), word = kept("word");
+    if (bpm >= 40 && bpm <= 200) { city.state.bpm = bpm; sign("rppg", `Beating at ${bpm}, same as you`, `The heart on the roof and the line on the wall are both beating at your ${bpm}.`); }
+    if (/^[a-z]{1,5}$/.test(word)) { city.state.word = word; sign("dots-to-dialogue", `Your word, in lights`, `The windows spell ${word} in Braille, then the horn says it.`); }
+    if (street) sign("price-prediction", "Your prices, in towers", "The green towers are the prices you drew. The last three are the models, voting on what comes next.");
   }
-  pulse(); addEventListener("pageshow", (e) => e.persisted && pulse());
+  remember(); addEventListener("pageshow", (e) => e.persisted && remember());
 
   city.state.target = progress(); city.update(0.016); dress(); city.render();
   run(true);

@@ -19,6 +19,7 @@ models: every building is drawn in code. Hosted on GitHub Pages.
 | `_data/city.yml` | Each project's sign: name, colours, wording, search words, skills it proves |
 | `_projects/*.md` | One case study per file |
 | `_data/flows.yml`, `_includes/flows/` | Animated diagrams in the case studies |
+| `_includes/play/`, `assets/css/play.css` | Playable demos on the project pages. Each has its own script, with the maths kept in a `*-core.js` file |
 | `_data/experience.yml`, `_data/skills.yml` | Work history and skills |
 | `assets/img/city/` | Still pictures of the city, used on other pages and as the fallback |
 
