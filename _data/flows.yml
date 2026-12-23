@@ -80,14 +80,14 @@ tennis-pro-system:
   alt: "A tennis court. Data drops in to the API, then the website and the API rally a ball: a request goes over the net and the answer comes back."
   steps:
     - {kind: result, title: Tennis data, text: "A Python script turns an open dataset into seed files, which the API loads on start."}
-    - {kind: input, title: Website serves, text: "React and Vite, hosted as a static site. It asks the API for data."}
+    - {kind: input, title: Website serves, text: "React, Vite and three.js, hosted as a static site. It asks the API for data."}
     - {kind: decide, title: API returns, text: "ASP.NET Core 10, EF Core and SQLite with an output cache, in Docker."}
 
 tennis-pro-pipeline:
   label: From a push to a live deploy
   steps:
     - {kind: input, icon: git-branch, title: Push to main}
-    - {kind: decide, icon: test-pipe, title: Tests, text: "API tests, plus lint and build for the website."}
+    - {kind: decide, icon: test-pipe, title: Tests, text: "API tests, plus lint, build and a ball-physics check for the website."}
     - {kind: work, icon: package, title: Build the API image}
     - {kind: decide, icon: flame, title: Smoke test, text: Starts the new image and checks that it really works.}
     - {kind: work, icon: cloud-upload, title: Publish to GHCR, text: "The image that passed is the one published, tagged with its commit."}

@@ -1,12 +1,12 @@
 ---
 title: "Tennis Pro"
-description: "Full-stack ATP and WTA stats app: rankings, player profiles, results and head-to-heads on real tour data. ASP.NET Core 10 API with EF Core, Swagger and integration tests, a React frontend, and a pipeline that deploys only when every check passes."
+description: "Real ATP and WTA rankings, results and rivalries, set in a 3D stadium where you can climb the top ten yourself. An ASP.NET Core 10 API with integration tests, a React and three.js frontend, and a pipeline that deploys only when every check passes."
 kind: Personal
 period: "2026"
 role: "Personal project, built with AI assistance"
 order: 1.5
 image: /assets/img/projects/tennis-pro-social.jpg
-stack: [C#, ASP.NET Core 10, EF Core, SQLite, React, Vite, xUnit, Docker, Render, GitHub Actions]
+stack: [C#, ASP.NET Core 10, EF Core, SQLite, React, three.js, Vite, xUnit, Docker, Render, GitHub Actions]
 links:
   - label: "Live demo"
     url: "https://tennis-pro-vluk.onrender.com"
@@ -29,7 +29,23 @@ highlights:
 This started as two separate repos: a small ASP.NET API with hard-coded, out-of-date rankings and a
 React page that listed them. I rebuilt both into one project that answers real questions: who's
 ranked where, how a player does on each surface, and who leads a rivalry. The aim was to run it like
-a production service: real data, documented endpoints, tests and a repeatable deploy.
+a production service: real data, documented endpoints, tests and a repeatable deploy. Then I wanted
+people to enjoy using it, so the whole site became a tennis court.
+
+## The site is the court
+
+{% include clip.html src="tennis-pro-courts.mp4" poster="tennis-pro-courts.webp" w=1120 h=630 alt="The Tennis Pro home page: two rackets rally in a full stadium while the court changes from clay to a floodlit hard court, to grass, and back" caption="Pick clay, hard or grass and the new court spreads out from the ball. The rest of the site changes with it." %}
+
+- **Two tours, net to net:** the men's and women's top tens stand as towers of ranking points on
+  either side of the net.
+- **Rivalries:** every meeting is a shot over the net. It leaves the winner's racket and bounces the
+  way that surface makes a ball bounce.
+- **The four Grand Slams:** scroll through the latest champions, from golden-hour clay to a night
+  session to striped grass.
+- **Take the racket:** win a rally against each of the real top ten, from No. 10 up to No. 1. The
+  winning shot gets a slow-motion line call, measured to the millimetre.
+
+{% include shot.html src="tennis-pro-game.webp" w=1600 h=1000 alt="The game: your racket at the baseline of a clay court as the ball arrives, with the top ten listed beside it" caption="The climb starts at No. 10. Mouse, finger or arrow keys." %}
 
 ## How it fits together
 
@@ -49,9 +65,21 @@ a production service: real data, documented endpoints, tests and a repeatable de
 
   Match create, update and delete sit behind an API key, compared in constant time. With no key
   configured, writes are switched off.
-- **Frontend:** React with every filter kept in the URL, so any view can be shared as a link. It has
-  light and dark themes, keyboard-friendly player search, and a "waking up the server" notice for
-  the free plan's cold starts.
+- **Frontend:** React with every filter kept in the URL, so any view can be shared as a link. Player
+  search works from the keyboard, and saved results show at once while the free server wakes up.
+
+## Making the stadium quick
+
+{% include shot.html src="tennis-pro-towers.webp" w=1600 h=1000 alt="The men's and women's top tens as towers of ranking points facing each other across the net, with Sinner and Sabalenka tallest" caption="Each tower is a player's ranking points. Point at a name and its tower lights up." %}
+
+- **One scene for the whole page.** The camera moves between seats as you scroll, so nothing reloads.
+  More than 6,000 spectators, or 4,000 on a phone, are drawn in a single call.
+- **It never holds up the page.** three.js loads once the page is ready. Without 3D you get a
+  painted court, and with reduced motion you get still pictures.
+- **It looks after slow machines.** If it falls behind, it draws fewer pixels, checks whether that
+  helped, and gives them back if it didn't.
+- **The ball is tested.** A script plays rallies on all three surfaces and fails the build if a shot
+  ever hits the net.
 
 ## Making it production-shaped
 
@@ -65,7 +93,7 @@ a production service: real data, documented endpoints, tests and a repeatable de
 - A **multi-stage Docker image** that runs as a non-root user.
 - **One Render Blueprint** creates both services.
 
-{% include shot.html src="tennis-pro-h2h.webp" w=1520 h=1164 alt="Tennis Pro head-to-head page showing Sinner against Alcaraz, split by surface" caption="The head-to-head page, split by surface." %}
+{% include shot.html src="tennis-pro-h2h.webp" w=1600 h=1000 alt="Tennis Pro head-to-head page: Sinner 3, Alcaraz 4, with each match drawn as a shot over the net and coloured by surface" caption="A rivalry as seven shots over the net, coloured by surface." %}
 
 ## From push to production
 

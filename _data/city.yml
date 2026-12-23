@@ -33,9 +33,9 @@ tennis-pro:
   place: The tennis court
   color: "#0b7a4b"
   shade: "#04432a"
-  line: Rankings, player profiles, results and head-to-heads on real ATP and WTA data.
+  line: Real rankings and rivalries in a 3D stadium. Take the racket and climb the top ten yourself.
   why: The website serves a request, the API returns it. The rally never ends.
-  words: full stack fullstack csharp dotnet asp.net api react sport tennis stats try live demo play personal tests
+  words: full stack fullstack csharp dotnet asp.net api react threejs three.js 3d stadium game sport tennis stats try live demo play personal tests
   uses: [React, REST APIs, Docker, GitHub Actions]
 
 visual-search:

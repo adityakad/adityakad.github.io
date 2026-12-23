@@ -1,0 +1,4 @@
+<figure class="shot">
+  <video class="clip" src="{{ '/assets/img/projects/' | append: include.src | relative_url }}" poster="{{ '/assets/img/projects/' | append: include.poster | relative_url }}" width="{{ include.w }}" height="{{ include.h }}" aria-label="{{ include.alt }}" muted loop playsinline controls preload="none"></video>
+  <figcaption>{{ include.caption }}</figcaption>
+</figure>

@@ -444,7 +444,7 @@ html:not(.live) .stop--end [data-go] { display: none; }
 .prose blockquote { margin: 1.5rem 0; padding: 1rem 1.3rem 0.9rem; border-radius: 14px; background: #f3f0f8; }
 .prose blockquote p:last-child { margin: 0; }
 .shot { margin: 2rem 0; }
-.shot img { width: 100%; height: auto; border-radius: 14px; border: 2px solid var(--rule); }
+.shot img, .shot video { display: block; width: 100%; height: auto; border-radius: 14px; border: 2px solid var(--rule); }
 .shot figcaption { margin-top: 0.6rem; color: var(--ink-2); font-size: 1rem; }
 
 /* ---------- play: the heart-rate mirror ---------- */

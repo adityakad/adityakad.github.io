@@ -15,6 +15,19 @@
     window.addEventListener("load", function () { land(); setTimeout(function () { land(); root.style.scrollBehavior = ""; }, 350); });
   }
 
+  /* ---------- clips play while you can see them, unless you stop them or asked for less motion ---------- */
+  var saving = navigator.connection && navigator.connection.saveData;
+  if (!calm && !saving && window.IntersectionObserver) $$("video.clip").forEach(function (v) {
+    var seen = false, stopped = false, ours = false;
+    v.addEventListener("pause", function () { if (!ours && !document.hidden) stopped = true; ours = false; });
+    v.addEventListener("play", function () { stopped = false; });
+    new IntersectionObserver(function (en) {
+      seen = en[en.length - 1].isIntersecting;
+      if (!seen && !v.paused) { ours = true; v.pause(); }
+      else if (seen && !stopped) { var p = v.play(); if (p) p.catch(function () {}); }
+    }, { threshold: 0.4 }).observe(v);
+  });
+
   /* ---------- menu ---------- */
   var toggle = $(".nav__toggle"), links = $("#nav-links");
   function menu(open) {
