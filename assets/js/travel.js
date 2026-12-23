@@ -80,7 +80,7 @@ function yard(t) {
 /* ---------- moving ---------- */
 let seen = false, going = false; const wake = () => { if (seen && !going) { going = true; requestAnimationFrame(frame); } };
 function frame(t) { if (!seen) { going = false; return; } yard(t); if (turning) turning = paint(t); if (calm && !turning && !flying) { going = false; return; } requestAnimationFrame(frame); }
-new IntersectionObserver(([e]) => { seen = e.isIntersecting; wake(); }, { rootMargin: "60px" }).observe(box);
+new IntersectionObserver((es) => { seen = es[es.length - 1].isIntersecting; wake(); }, { rootMargin: "60px" }).observe(box);
 new ResizeObserver(() => { size(); yard(performance.now()); wake(); }).observe(box);
 
 /* ---------- a message comes in ---------- */

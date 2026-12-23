@@ -112,7 +112,7 @@ function frame(t) {
   draw(); balance(calm ? 1 : dt); if (!still) awake = Math.max(awake, t + 900);
   if (seen && (t < awake || held || !calm)) requestAnimationFrame(frame); else going = false;
 }
-new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) wake(); }, { rootMargin: "60px" }).observe(box);
+new IntersectionObserver((es) => { seen = es[es.length - 1].isIntersecting; if (seen) wake(); }, { rootMargin: "60px" }).observe(box);
 new ResizeObserver(() => { size(); wake(); }).observe(sky); new ResizeObserver(wake).observe(beam);
 
 /* ---------- redrawing the past ---------- */

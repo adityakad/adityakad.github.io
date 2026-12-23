@@ -106,7 +106,7 @@ lampEl.addEventListener("keydown", (e) => { const d = { ArrowLeft: [-1, 0], Arro
 /* ---------- what the reader saw ---------- */
 function prep(c) { const d = Math.min(2, devicePixelRatio || 1), w = c.clientWidth, h = c.clientHeight; if (c.width !== Math.round(w * d)) { c.width = Math.round(w * d); c.height = Math.round(h * d); } const x = c.getContext("2d"); x.setTransform(d, 0, 0, d, 0, 0); x.clearRect(0, 0, w, h); return [x, w, h]; }
 const buf = document.createElement("canvas"), bx = buf.getContext("2d");
-let shown = false; new IntersectionObserver(([e]) => { shown = e.isIntersecting; if (!shown) return; if (r) steps(); else { paint(); look(); } }, { rootMargin: "200px" }).observe($(".steps--read") || plots.flat);
+let shown = false; new IntersectionObserver((es) => { shown = es[es.length - 1].isIntersecting; if (!shown) return; if (r) steps(); else { paint(); look(); } }, { rootMargin: "200px" }).observe($(".steps--read") || plots.flat);
 function steps() {
   if (!r?.flat || !shown) return; const { w, h, flat, map } = r, img = bx.createImageData(buf.width = w, buf.height = h);
   /* the part of the page with writing on it */
@@ -134,7 +134,7 @@ function frame(t) {
   if (stale && !reading && !busy && t - looked > Math.max(touched ? 110 : 300, spent * 5)) { looked = t; stale = false; look(); }
 }
 if (calm) lamp = { x: 0.13, y: 0.27 };
-new IntersectionObserver(([e]) => { const was = seen; seen = e.isIntersecting; if (seen && !was) requestAnimationFrame(frame); if (!seen && reading) readOut(); }, { rootMargin: "80px" }).observe(box);
+new IntersectionObserver((es) => { const was = seen; seen = es[es.length - 1].isIntersecting; if (seen && !was) requestAnimationFrame(frame); if (!seen && reading) readOut(); }, { rootMargin: "80px" }).observe(box);
 const refit = () => { const was = touched; fit(); write(text); touched = was; }; new ResizeObserver(refit).observe(sheet); refit();
 new ResizeObserver(() => { touched && (dirty = true); }).observe(wall);
 addEventListener("pagehide", () => window.speechSynthesis?.cancel());
