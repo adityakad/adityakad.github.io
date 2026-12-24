@@ -6,15 +6,15 @@
 # uses: names from _data/skills.yml that this project proves.
 
 travel-assistant:
-  name: Travel assistant
-  sub: Plans a whole trip in one chat
+  name: Detour
+  sub: Change your mind, keep your trip
   place: The airport
   color: "#0b7f86"
   shade: "#05484d"
-  line: Tell it where you want to go. A router wakes the agents it needs, and asks when a detail is missing.
+  line: A trip planner that expects you to change your mind. Only the parts your change affects are redone.
   why: Three planes fly together. They're the flight, hotel and planner agents, all working at once.
-  words: ai agents agent multi-agent langgraph llm chatbot trip travel flights hotels airport plane work
-  uses: [Python, LangGraph, Google Gemini, FastAPI, SerpAPI, MongoDB, React]
+  words: detour ai agents agent multi-agent langgraph llm chatbot trip travel assistant planner flights hotels airport plane personal work evals tests try play
+  uses: [Python, LangGraph, Google Gemini, FastAPI, Pydantic, JavaScript, GitHub Actions, SerpAPI, MongoDB]
 
 pitwall:
   name: PitWall

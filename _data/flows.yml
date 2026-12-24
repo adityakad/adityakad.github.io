@@ -8,14 +8,14 @@
 
 travel-assistant:
   art: true
-  label: How a message becomes one reply
-  alt: "A flight map. A plane flies from your message to the router and the detail check, splits into three planes for flights, hotels and the planner, and they land together at one reply."
+  label: What happens when you change your mind
+  alt: "Five cards describe a trip: where, when, how many days, stops and likes. A message turns over one card. Lines light up from that card to the agents that depend on it, out of flights, stay and days. Those are redone and the others are kept."
   steps:
-    - {kind: input, title: Your message, text: 'For example, "find me a hotel in Manali".'}
-    - {kind: decide, title: Router, text: "An LLM works out which agents are needed, so a hotel question doesn't waste time on flights."}
-    - {kind: decide, title: Check the details, text: 'Pulls out dates, travellers and budget, and asks if something is missing. After "actually, make it Goa", only the affected agents run again.'}
-    - {kind: work, title: Three agents at once, text: "Flights, hotels and the planner all work at the same time."}
-    - {kind: result, title: One reply, text: Everything merged into a single answer.}
+    - {kind: input, title: You change something, text: 'Three examples take turns, starting with "Only direct flights".'}
+    - {kind: decide, title: Read, text: "Gemini works out which details changed. That's all it decides."}
+    - {kind: decide, title: Compare, text: "Each agent's last answer remembers the details it used. Code checks which are now different."}
+    - {kind: work, title: Wake only those agents, text: They work at the same time. The rest stay asleep.}
+    - {kind: result, title: Redone or kept, text: The reply says which parts are new and which were left alone.}
 
 pitwall:
   art: true

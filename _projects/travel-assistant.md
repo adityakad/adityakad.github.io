@@ -1,60 +1,76 @@
 ---
-title: "Multi-agent travel assistant"
-description: "A chat assistant for HeyBobo that plans trips in plain language. A LangGraph router sends each message to flight, hotel and itinerary agents that run in parallel."
-kind: Work
-period: "2025 – 2026"
-org: "HeyBobo.ai (formerly InsightBridge)"
-role: "Software Engineer: graph design, flight recommendation agent, backend"
+title: "Detour"
+description: "A trip planner that expects you to change your mind. Three AI agents find flights, a place to stay and things to do. When you change something, only the parts it affects are redone."
+kind: Personal
+period: "2026"
+role: "Personal project, built with AI assistance. It grew out of a travel assistant I built at work."
 order: 1
 play: "Change a trip"
 image: /assets/img/city/travel-assistant-social.jpg
-stack: [Python, LangGraph, Gemini, FastAPI, SerpAPI, MongoDB, React]
+stack: [Python, LangGraph, Gemini, FastAPI, Pydantic, JavaScript, pytest, GitHub Actions]
 highlights:
+  - value: "37 of 40"
+    label: new conversations understood first try
   - value: "3"
-    label: agents running in parallel
-  - value: "Top 5"
-    label: ranked flight options
-  - value: "1"
-    label: process, no inter-service HTTP
+    label: agents, woken only when needed
+  - value: "498"
+    label: automatic checks
 ---
 
 ## The problem
 
-Planning a trip means jumping between flight search, hotel search and a notes app, then starting
-over when a date changes. HeyBobo wanted one conversation that handles all of it and remembers
-what you said three messages ago.
+Trip planners are good at the first answer and bad at the second message. An earlier version of this one was
+asked for Goa, then "actually let's go to Jaipur". It came back with flights to Jaipur and a day plan for Goa.
+
+The cause was a list of special cases: *if the date changed, search flights again*. Any case nobody had
+thought of left something out of date on the screen.
 
 ## How it works
 
-Every message goes through a LangGraph state machine:
-
 {% include flow.html id="travel-assistant" %}
 
-Each conversation has a `thread_id`, so the assistant remembers earlier turns between requests.
+Detour has no such list. Every result keeps a note of the details it was made for, and after each message the
+new trip is compared with those notes. If a detail is different, that agent works again. If not, its answer
+stays. The whole idea is one file of about 60 lines.
 
-## The version on this page
+{% include shot.html src="detour-board.webp" w=1600 h=1000 alt="Detour after a change of plan: a split-flap board marks the stay as redone, and the flights and days as kept" caption="After \"hotels under 2200 a night\". The board says what was redone and what was kept." %}
 
-The trip at the top runs entirely in your browser, on made-up flights and hotels. Its router matches words
-where the real one asked Gemini. The shape is the same, though: read the message, wake only the agents it
-affects, run them side by side, remember the thread, and ask when a detail is missing.
+- **AI reads, code decides.** Gemini turns a message into trip details, and never chooses which agents run.
+  Without a key, or when Gemini is slow, built-in rules read the message instead.
+- **The days follow the flights.** Land at 22:40 and nothing is planned for that evening.
+- **No accidental bookings.** Booking needs a plain "yes", and the AI isn't allowed to guess one. If anything
+  has changed since the question, it asks again.
 
-## Flight recommendation agent
+## How well does it understand people?
 
-I built the flight agent first as a standalone LangGraph service, then folded it into the assistant:
+It was scored on conversations with known right answers. One wrong detail anywhere fails the whole
+conversation. Each set was new, and scored once before any fixes based on it:
 
-- **Gemini parses natural language** ("cheapest morning flight to Singapore next Friday")
-  into a structured search.
-- **SerpAPI** fetches live Google Flights results, with HTTP timeouts so a slow upstream
-  can't hang the graph.
-- **Multi-factor scoring** ranks options on price, duration, number of layovers and carbon
-  emissions, and the agent explains its top 5 picks.
-- **Caching** stores recommendations so repeat and near-repeat queries return instantly.
-  The planner caches its results in MongoDB, with a file fallback.
+| First try | Built-in rules | Gemini |
+|---|---|---|
+| Set 2 | 38 of 54 | 43 of 54 |
+| Set 3 | 27 of 40 | **37 of 40** |
 
-## Engineering decisions
+Set 1 only tested the rules, which got 28 of 49. After set 2 I found that Gemini nearly always had the details right, but
+in 27 of 100 opening messages it left out *what* the visitor wanted, so no agent woke up. Now the rules fill
+in anything it leaves blank.
 
-The first version split flights, hotels and planning into separate microservices. I consolidated them
-into **a single FastAPI process** where each capability is a Python module called directly by its graph
-node. That removed a layer of HTTP calls, made local development one command, and made the parallel
-fan-out a LangGraph feature instead of a networking problem. I also moved legacy modules into an
-archive, removed dead code, and added a MongoDB-backed CRUD sub-module so users can save plans.
+Forty conversations is a small test, and they came from this project, so real travellers may score it lower.
+
+## What's real
+
+- **Real:** 13 cities, with their sights, neighbourhoods, distances and time zones.
+- **Made up:** the airlines, flights, hotels and prices. I set the price levels by comparing with real searches.
+- **Pretend:** the bookings. No money moves.
+
+The trip at the top of this page is a smaller version that runs in your browser and matches words instead of
+using Gemini.
+
+## Where it began
+
+At HeyBobo.ai I built a travel assistant in LangGraph that used live Google Flights results through SerpAPI and
+kept saved plans in MongoDB. It ranked flights on price, time, stops and carbon. It started as separate
+services for flights, hotels and planning, and I merged them into one FastAPI process so the agents could
+run side by side without calling each other over HTTP.
+
+Detour keeps that shape. The code is new, written from scratch around the one thing the first version got wrong.
