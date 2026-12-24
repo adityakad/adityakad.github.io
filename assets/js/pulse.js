@@ -42,7 +42,7 @@ const sctx = stencil.getContext("2d", { willReadFrequently: true });
 let driverPhase = 0, driverAt = 0;
 const throb = (x) => { x -= Math.floor(x); return Math.exp(-((x - 0.25) ** 2) / 0.012) + 0.45 * Math.exp(-((x - 0.55) ** 2) / 0.02) - 0.35; };
 function driver(t, still) {
-  const dt = clamp(t - driverAt, 0, 0.1); driverAt = t; driverPhase += (dt * +knob.value) / 60;
+  const dt = clamp(t - driverAt, 0, 2); driverAt = t; driverPhase += (dt * +knob.value) / 60;
   const ox = still ? 0 : Math.sin(t * 0.9) * 2.4 + Math.sin(t * 2.3), oy = still ? 0 : Math.sin(t * 1.3) * 1.6, light = still ? 1 : 1 + 0.02 * Math.sin(t * 0.7) + 0.008 * Math.sin(t * 2.9);
   fctx.setTransform(1, 0, 0, 1, 0, 0); fctx.drawImage(base, 0, 0); fctx.setTransform(1, 0, 0, 1, ox, oy); fctx.drawImage(only, 0, 0); features(fctx, !still && t % 4.3 < 0.14); fctx.setTransform(1, 0, 0, 1, 0, 0);
   if (still) return;
@@ -55,7 +55,9 @@ function driver(t, still) {
 }
 driver(0, true);
 
-/* ---------- finding skin: learn its colour from the middle of the oval, then average every pixel like it ---------- */
+/* ---------- finding skin: learn its colour from the middle of the oval, then average every pixel like it.
+   Five patches, each with its own average: two of forehead, two of cheek, one of chin. A hand, a shadow or a
+   smile then only spoils one of them ---------- */
 const W = 240, H = 180, eye = document.createElement("canvas"); eye.width = W; eye.height = H;
 const ectx = eye.getContext("2d", { willReadFrequently: true }), bctx = blush.getContext("2d"), tint = bctx.createImageData(W, H);
 for (let i = 0; i < tint.data.length; i += 4) { tint.data[i] = 255; tint.data[i + 1] = 24; tint.data[i + 2] = 48; }
@@ -71,29 +73,30 @@ function look(source, sw, sh) {
     for (let j = -0.35; j <= 0.36; j += 0.07) for (let i = -0.45; i <= 0.46; i += 0.09) { const o = (Math.round(spot.y + j * ry) * W + Math.round(spot.x + i * rx)) * 4, l = 0.299 * d[o] + 0.587 * d[o + 1] + 0.114 * d[o + 2] + 1; y.push(l); u.push((d[o] - l) / l); v.push((d[o + 2] - l) / l); }
     const n = [mid(y), mid(u), mid(v)]; spot.c = spot.c ? spot.c.map((a, i) => a + (n[i] - a) * 0.25) : n;
   }
-  const [ly, lu, lv] = spot.c, t = tint.data, paint = spot.n++ % 3 === 0; let sum = 0, R = 0, G = 0, B = 0, sx = 0, sy = 0, sw2 = 0, area = 0;
+  const [ly, lu, lv] = spot.c, t = tint.data, paint = spot.n++ % 3 === 0, five = [0, 1, 2, 3, 4].map(() => [0, 0, 0, 0, 0]); let sum = 0, sx = 0, sy = 0, sw2 = 0, area = 0;
   if (paint) for (let i = 3; i < t.length; i += 4) t[i] = 0;
   const y0 = Math.max(0, Math.floor(spot.y - ry * 1.3)), y1 = Math.min(H - 1, Math.ceil(spot.y + ry * 1.3)), x0 = Math.max(0, Math.floor(spot.x - rx * 1.3)), x1 = Math.min(W - 1, Math.ceil(spot.x + rx * 1.3));
   for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) {
     const e = ((x - spot.x) / rx) ** 2 + ((y - spot.y) / ry) ** 2; if (e > 1.69) continue;
     const o = (y * W + x) * 4, r = d[o], g = d[o + 1], b = d[o + 2], l = 0.299 * r + 0.587 * g + 0.114 * b + 1; if (e < 1) area++;
+    const up = (y - spot.y) / ry, right = x > spot.x ? 1 : 0, patch = five[up > 0.45 ? 4 : (up < -0.2 ? 0 : 2) + right]; if (e < 1) patch[4]++;
     if (r > 251 || g > 251 || l < ly * 0.45 || l > ly * 1.8) continue;
     const q = (((r - l) / l - lu) / 0.12) ** 2 + (((b - l) / l - lv) / 0.15) ** 2; if (q > 2.2) continue;
     const w = q < 1 ? 1 : (2.2 - q) / 1.2; sx += x * w; sy += y * w; sw2 += w; if (paint) t[o + 3] = 255 * w * clamp((1.69 - e) / 0.7, 0, 1);
-    if (e < 1) { const c = w * Math.min(1, (1 - e) * 5); R += r * c; G += g * c; B += b * c; sum += c; }
+    if (e < 1) { const c = w * Math.min(1, (1 - e) * 5); patch[0] += r * c; patch[1] += g * c; patch[2] += b * c; patch[3] += c; sum += c; }
   }
   if (paint) bctx.putImageData(tint, 0, 0);
   if (sw2 > 200) { spot.x = clamp(spot.x + (sx / sw2 - spot.x) * 0.05, W * 0.34, W * 0.66); spot.y = clamp(spot.y + (sy / sw2 - spot.y) * 0.05, H * 0.36, H * 0.62); }
   oval.style.transform = `translate(${((spot.x / W - 0.5) * 100).toFixed(2)}%, ${((spot.y / H - 0.49) * 100).toFixed(2)}%)`;
-  return { ok: sum / area > 0.42 && ly > 28, dark: ly <= 45, rgb: sum ? [R / sum, G / sum, B / sum] : null };
+  return { ok: sum / area > 0.42 && ly > 28, dark: ly <= 45, patches: five.map(([r, g, b, s, all]) => (s > 0.35 * all && s > 40 ? [r / s, g / s, b / s] : null)), place: sw2 ? [sx / sw2 / (2 * rx), sy / sw2 / (2 * rx)] : [0, 0] };
 }
 
 /* ---------- running it ---------- */
 const reader = new Reader();
-let told = 0, mode = "", stream = null, frame = 0, offset = 0, out = null, readAt = 0, tryAt = 0, phase = 0, before = 0, lost = 0, stage = "", steadyFor = 0, showBlush = !calm, session = 0;
+let pace = 0.25, told = 0, mode = "", stream = null, frame = 0, offset = 0, out = null, readAt = 0, phase = 0, before = 0, lost = 0, stage = "", steadyFor = 0, showBlush = !calm, session = 0;
 const tell = (t) => { if (say.textContent !== t) say.textContent = t; };
 function sample(source, w, h, t) {
-  seen = look(source, w, h); if (seen.ok && seen.rgb) { reader.push(t, ...seen.rgb); lost = 0; } else if (++lost === 20) reader.reset();
+  seen = look(source, w, h); if (seen.ok) { reader.push(t, seen.patches, seen.place); lost = 0; } else if (++lost === 20) reader.reset();
 }
 function onVideo(now, meta) {
   if (mode !== "camera") return;
@@ -107,7 +110,8 @@ function tick(ms) {
   const t = ms / 1000, dt = clamp(t - before, 0, 0.1); before = t;
   if (mode === "practice" && t - driverAt > 0.03) { driver(t); offset = 0; sample(face, FW, FH, t); }
   if (mode === "camera" && !video.requestVideoFrameCallback && video.currentTime !== last) { last = video.currentTime; onVideo(ms); }
-  if (mode && t - readAt > 0.2) { readAt = t; const count = t - tryAt > 0.5; if (count) tryAt = t; out = reader.read(count); sync(t); talk(); plot(); }
+  // four readings a second, or fewer on a slow phone, so the page stays smooth
+  if (mode && t - readAt > pace) { readAt = t; const from = performance.now(); out = reader.read(); pace = clamp((performance.now() - from) * 0.012, 0.25, 0.5); sync(t); talk(); plot(); }
   // the beat runs on smoothly between readings
   const bpm = mode && reader.locked ? reader.bpm : 0; phase += (dt * (bpm || (mode ? 0 : 72))) / 60;
   const b = bpm || !mode ? Math.max(0, throb(phase + 0.25)) : 0;
@@ -126,14 +130,14 @@ function talk() {
   const s = !seen || !seen.ok ? "lost" : out.stage; steadyFor = s === "locked" ? steadyFor + 1 : 0;
   oval.classList.toggle("is-on", !!seen && seen.ok); const lit = s === "locked" || s === "searching" ? Math.max(1, Math.round((out.level || 0) * 5)) : 0; bars.forEach((el, i) => el.classList.toggle("is-on", i < lit));
   const n = reader.locked && s === "locked" ? String(Math.round(reader.bpm)).padStart(3, " ") : "---"; led(num, n);
-  cab.dataset.stage = s; if (s !== stage) { stage = s; tryAt = performance.now() / 1000; flag.textContent = { lost: "Waiting", gathering: "Reading", searching: "Reading", locked: "Got it" }[s]; }
+  cab.dataset.stage = s; if (s !== stage) { stage = s; flag.textContent = { lost: "Waiting", gathering: "Reading", searching: "Reading", locked: "Got it" }[s]; }
   if (s === "lost") tell(seen && seen.dark ? "It's too dark to see your skin. Face a window or a lamp." : "Put your face in the oval, about an arm's length away.");
   else if (s === "gathering") { const left = Math.ceil((reader.first - out.have) / 2) * 2; tell(left > 0 ? `Hold still. About ${left} more seconds.` : "Hold still."); }
   else if (s === "searching") tell(out.have > 13 ? "No clear beat yet. Keep still and put more light on the face. I won't guess." : "Checking that the beat is steady.");
   else if (steadyFor === 1 || (steadyFor % 8 === 1 && Math.abs(reader.bpm - told) > 1.4)) { const v = told = Math.round(reader.bpm); tell(mode === "practice" ? `The code says ${v}. The driver's real pulse is ${knob.value}.` : `Your heart is beating about ${v} times a minute.`); }
   if (s === "locked") { btn.visit.hidden = false; try { sessionStorage.setItem("pulse", Math.round(reader.bpm)); } catch (e) { /* private mode */ } }
 }
-function reset() { reader.reset(); spot = null; seen = null; out = null; steadyFor = 0; stage = ""; lost = 0; readAt = tryAt = 0; btn.visit.hidden = true; led(num, "---"); bars.forEach((el) => el.classList.remove("is-on")); }
+function reset() { reader.reset(); spot = null; seen = null; out = null; steadyFor = 0; stage = ""; lost = 0; readAt = 0; btn.visit.hidden = true; led(num, "---"); bars.forEach((el) => el.classList.remove("is-on")); }
 function show(m) {
   mode = m; reset(); cab.dataset.mode = m; cab.dataset.stage = ""; video.hidden = m !== "camera"; face.hidden = m === "camera"; oval.style.transform = ""; oval.classList.remove("is-on");
   btn.camera.hidden = m === "camera"; btn.practice.hidden = !!m; btn.stop.hidden = !m; btn.blush.hidden = !m || calm; dial.hidden = m !== "practice"; btn.camera.classList.toggle("btn--sun", !m); btn.camera.classList.toggle("btn--glass", !!m);
@@ -204,8 +208,8 @@ function plot(o = out) {
 }
 /* before anyone presses anything, show what a reading looks like */
 function example() {
-  const r = new Reader(); let a = 0; for (let i = 0; i < 430; i++) { const t = i / 30, p = 0.006 * throb(t * 1.2), m = 0.012 * Math.sin(t * 0.8) + 0.006 * Math.sin(t * 2.1 + 1); a = a * 0.9 + (Math.random() - 0.5) * 0.0016; r.push(t + 0.001, 170 * (1 + 0.42 * p + m + a), 120 * (1 + p + m * 0.94 + a), 95 * (1 + 0.62 * p + m * 0.9 + a)); }
-  plot(r.read(true));
+  const r = new Reader(); let a = 0; for (let i = 0; i < 430; i++) { const t = i / 30, p = 0.006 * throb(t * 1.2), m = 0.012 * Math.sin(t * 0.8) + 0.006 * Math.sin(t * 2.1 + 1); a = a * 0.9 + (Math.random() - 0.5) * 0.0016; r.push(t + 0.001, [[170 * (1 + 0.42 * p + m + a), 120 * (1 + p + m * 0.94 + a), 95 * (1 + 0.62 * p + m * 0.9 + a)]]); }
+  plot(r.read());
 }
 (document.fonts ? document.fonts.ready : Promise.resolve()).then(example); let again; addEventListener("resize", () => { clearTimeout(again); again = setTimeout(() => (out ? plot() : example()), 150); });
 

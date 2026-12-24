@@ -33,12 +33,12 @@ rppg:
   label: From webcam video to heart rate
   alt: "A face on a webcam with its forehead and cheeks highlighted, three noisy colour signals passing through a filter to become one clean wave, a frequency chart with one tall bar, and a beating heart."
   steps:
-    - {kind: input, title: Webcam, text: Frames are captured in their own process.}
-    - {kind: work, title: Skin mask, text: "A LinkNet model picks out skin, so hair and background don't add noise. MediaPipe face detection is the lighter option."}
-    - {kind: work, title: Colour signal, text: "Averages the red, green and blue of the skin in every frame."}
-    - {kind: work, title: Band-pass filter, text: "Keeps only 0.7 to 4 Hz, the range of a human pulse."}
-    - {kind: work, title: FFT, text: Finds the strongest frequency left in the signal.}
-    - {kind: result, title: Heart rate, text: "That frequency, in beats per minute."}
+    - {kind: input, title: Webcam, text: "Every frame carries the exact moment it was taken."}
+    - {kind: work, title: Find the skin, text: "MediaPipe finds the face. Five patches on the forehead, cheeks and chin follow it."}
+    - {kind: work, title: Colour signal, text: "The average red, green and blue of each patch, 30 times a second."}
+    - {kind: work, title: Cancel the light, text: "Two methods mix the colours so light and movement cancel out and blood stays."}
+    - {kind: work, title: Weigh the evidence, text: "An FFT shows how strong each speed is. A tracker decides whether it's a real pulse."}
+    - {kind: result, title: Heart rate, text: "Beats a minute, or 'not sure yet'."}
 
 dots-to-dialogue:
   art: true

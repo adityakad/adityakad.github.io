@@ -80,8 +80,8 @@ rppg:
   shade: "#700f38"
   line: Finds your heartbeat in tiny colour changes in your skin. No strap, no sensor, just an ordinary camera.
   why: The heart on the roof and the line on the wall both beat at 72.
-  words: computer vision health medical webcam camera signal processing deep learning machine learning ml heart pulse personal
-  uses: [Python, PyTorch, MediaPipe]
+  words: computer vision health medical webcam camera signal processing algorithm testing heart pulse try live demo personal
+  uses: [Python, MediaPipe, JavaScript]
 
 dots-to-dialogue:
   name: Braille to speech
