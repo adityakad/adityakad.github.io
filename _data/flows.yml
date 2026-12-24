@@ -63,6 +63,17 @@ commandos:
     - {kind: decide, title: Policy check, text: "Compares the verdict with the company's rules: pass, warn or block."}
     - {kind: result, title: Tickets, text: "Decisions can become tickets, so they turn into work someone owns."}
 
+rung:
+  art: true
+  label: What happens when a gift is clicked 200 times
+  alt: "A crowd of clicks flies from a gift towards a ledger. Every one carries the same key, so the first writes a line and the rest bounce off. The new line moves the score from 20 to 35, and an audit adds the ledger up again and agrees."
+  steps:
+    - {kind: input, title: 200 clicks, text: "The same gift, 20 clicks at once."}
+    - {kind: decide, title: One key, text: 'Every click asks for the same thing: "you, streak gift, day 1". That becomes the key.'}
+    - {kind: decide, title: One line, text: "The database lets each key in once. The first click writes a line, and the other 199 bounce off."}
+    - {kind: work, title: Count it, text: "The new line adds its points to the total in the same step, so the two can't drift apart."}
+    - {kind: result, title: Check the books, text: An audit adds up every line again. The answer has to match the score.}
+
 visual-search:
   art: true
   label: How a photo finds similar products

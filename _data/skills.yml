@@ -5,7 +5,7 @@
 - group: Backend
   items: [Python, FastAPI, Flask, Django, Pydantic, REST APIs, Async processing]
 - group: Data & cloud
-  items: [MongoDB, MySQL, Redis, Docker, Google Cloud, GitHub Actions]
+  items: [MongoDB, MySQL, SQLite, Redis, Docker, Google Cloud, GitHub Actions]
 - group: Frontend
   items: [JavaScript, TypeScript, React, HTML, CSS]
 - group: Integrations

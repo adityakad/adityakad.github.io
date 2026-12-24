@@ -38,6 +38,17 @@ tennis-pro:
   words: full stack fullstack csharp dotnet asp.net api react threejs three.js 3d stadium game sport tennis stats try live demo play personal tests
   uses: [React, REST APIs, Docker, GitHub Actions]
 
+rung:
+  name: Rung
+  sub: Snakes, ladders and habits
+  place: The playground
+  color: "#d1105a"
+  shade: "#6d062e"
+  line: A habit game you play against 2,999 simulated people. Climb the ladder, dodge the snake, then try to cheat.
+  why: They climb the ladder, and the snake eats them at the top. It's never short of volunteers.
+  words: rung habit habits game games gamification streak streaks league leaderboard points bingo snakes ladders backend database sql sqlite concurrency race condition ledger cheat security simulation try live demo play personal tests
+  uses: [Python, FastAPI, SQLite, Pydantic, JavaScript, GitHub Actions]
+
 visual-search:
   name: Product search
   sub: Shop with a photo
