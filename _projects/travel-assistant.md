@@ -7,6 +7,12 @@ role: "Personal project, built with AI assistance. It grew out of a travel assis
 order: 1
 play: "Change a trip"
 image: /assets/img/city/travel-assistant-social.jpg
+links:
+  - label: "Live demo"
+    url: "https://detour-cqyb.onrender.com"
+  - label: "Source"
+    url: "https://github.com/adityakad/detour"
+demo_note: true
 stack: [Python, LangGraph, Gemini, FastAPI, Pydantic, JavaScript, pytest, GitHub Actions]
 highlights:
   - value: "37 of 40"
