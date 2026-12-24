@@ -6,6 +6,12 @@ period: "2026"
 role: "Personal project, built with AI assistance. It began as a game I worked on with a team at HeyBobo.ai. This version is new code."
 order: 1.7
 image: /assets/img/city/rung-social.jpg
+links:
+  - label: "Live demo"
+    url: "https://rung-xvi0.onrender.com"
+  - label: "Source"
+    url: "https://github.com/adityakad/rung"
+demo_note: true
 stack: [Python, FastAPI, SQLite, JavaScript, Canvas, pytest, GitHub Actions]
 highlights:
   - value: "1 of 200"
@@ -30,18 +36,19 @@ The live version has a button for each of these. It attacks the old logic and a 
 | What you do | Team version | Rung |
 |---|---|---|
 | Claim one 7-day streak 70 times | 2,450 points | **245** |
-| Click a 15-point gift 200 times, 20 at once | about 300 points | **15** |
+| Click a 15-point gift 200 times, 20 at once | 200 to 300 points | **15** |
 | End the week twice | 2,400 of 3,000 players wrongly dropped | **nobody** |
 
 The old side is a small rewrite of the original's steps, not its code. In the first two, both versions get the
-same 2 ms pause for every trip to the database, as if it were on another machine.
+same 2 ms pause for every trip to the database, as if it were on another machine. How much the clicking pays
+varies from run to run.
 
 ## How it works
 
 {% include flow.html id="rung" %}
 
 The old version read your points, added 15 and wrote them back. Twenty clicks could all read before any of them
-wrote, so all twenty got paid. Rung never edits points. Each payment is a new line in a ledger, and its key says
+wrote, so all twenty could get paid. Rung never edits points. Each payment is a new line in a ledger, and its key says
 *who, for what, and which one*. A second line with the same key can't exist, so 200 clicks end up the same as one.
 
 - **The database keeps the rules too.** It refuses to change or delete a line, to pay for any day but today, or
