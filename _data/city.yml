@@ -49,6 +49,17 @@ rung:
   words: rung habit habits game games gamification streak streaks league leaderboard points bingo snakes ladders backend database sql sqlite concurrency race condition ledger cheat security simulation try live demo play personal tests
   uses: [Python, FastAPI, SQLite, Pydantic, JavaScript, GitHub Actions]
 
+rummage:
+  name: Rummage
+  sub: Finds it, typos and all
+  place: The X-ray scanner
+  color: "#1f57c8"
+  shade: "#0c2a6b"
+  line: Search 20,167 real products with a typo, a photo or a drawing. Everything's an X-ray until you find it.
+  why: Someone types a word wrong. The scanner knows what they meant, and out it jumps.
+  words: rummage search semantic vector embeddings clip onnx bm25 typo spelling spell correction machine learning ml vision image photo drawing shop shopping amazon webgl evals tests try live demo play personal
+  uses: [Python, CLIP, FastAPI, JavaScript, GitHub Actions]
+
 visual-search:
   name: Product search
   sub: Shop with a photo

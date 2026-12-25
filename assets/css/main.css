@@ -562,6 +562,61 @@ html:not(.live) .stop--end [data-go] { display: none; }
 .flow__legend .is-on .flow__num { background: var(--k); color: #1c1433; }
 @media (max-width: 640px) { .flow { padding: 1.15rem; } .flow .flow__step { padding-left: 54px; } .flow--art { padding: 0; } .flow .flow__legend { display: block; padding: 0.5rem; } .art__n { transform: scale(1.25); } }
 
+/* ---------- Rummage's judges: a white light table, like the app ---------- */
+.judges { --navy: #14306e; --u: 1.45px; position: relative; margin: 1.75rem 0; padding: 1.5rem 1.5rem 1.35rem; border-radius: 18px; border: 2px solid #cfdcf2; background: #f6faff; color: var(--navy); overflow: hidden; }
+.judges .judges__q { min-height: 1.1em; margin: 0; font-size: clamp(1.7rem, 5vw, 2.6rem); font-weight: 600; line-height: 1.1; letter-spacing: -0.01em; }
+.judges.is-live .judges__q::after { content: ""; display: inline-block; width: 2px; height: 0.95em; margin-left: 3px; vertical-align: -0.12em; background: #d96a00; }
+.judges .judges__read { min-height: 1.55em; margin: 0.15rem 0 0.35rem; color: #45598c; }
+.judges__pick { display: flex; flex-wrap: wrap; gap: 0 1.25rem; }
+.judges__pick[hidden] { display: none; }
+.judges__pick button { min-height: 44px; padding: 0; border: 0; background: none; color: var(--navy); font: inherit; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; cursor: pointer; }
+.judges__pick button:hover { text-decoration-thickness: 2px; }
+.judges__pick [aria-pressed="true"] { font-weight: 700; text-decoration: none; cursor: default; }
+.judges .judges__table { position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0 0.75rem; margin: 0.5rem 0 0; padding: 0; list-style: none; --tall: calc(var(--u) * 137 + 132px); }
+.judges__table::before { content: ""; position: absolute; inset: 0 0 auto; height: var(--tall); border-bottom: 3px solid var(--navy); background: linear-gradient(#e3ebf8 1px, transparent 1px) 0 100% / 100% calc(var(--u) * 25); }
+.judges .judges__table > li { display: flex; flex-direction: column; align-items: center; margin: 0; padding: 0; text-align: center; }
+.judges__stand { position: relative; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; width: 100%; height: var(--tall); }
+.judges .judges__table > li::before { content: none; }
+.judges__thing, .judges__pile { position: relative; display: block; flex: none; width: 100%; max-width: 128px; }
+.judges__thing { aspect-ratio: 1; }
+.judges__thing i { position: absolute; inset: 0; background: var(--pic) calc(var(--c) * 25%) 100% / 500% 200% no-repeat; }
+.judges__thing i + i { background-position-y: 0; clip-path: inset(0 100% 0 0); transition: clip-path 0.35s linear; filter: drop-shadow(4px 2px 0 #bfe3ff); }
+.is-best .judges__thing i + i { clip-path: inset(-10px -10px -10px -10px); transition-delay: calc(0.15s + var(--c) * 0.14s); }
+.is-best .judges__thing i:first-child { opacity: 0; transition: opacity 0.1s calc(0.5s + var(--c) * 0.14s); }
+.judges__pile i { display: block; height: calc(var(--m) * var(--u)); opacity: 0.86; transition: height 0.55s cubic-bezier(0.3, 1.45, 0.5, 1) calc(var(--c) * 0.04s); }
+.judges__pile .is-words { background: #f7993b repeating-linear-gradient(transparent 0 6px, rgb(120 44 5 / 0.3) 6px 8px); }
+.judges__pile .is-meaning { background: #58ba6b radial-gradient(circle at 50% 50%, transparent 5px, rgb(8 61 38 / 0.3) 5px 7px, transparent 7px) 50% 0 / 16px 16px; }
+.judges__pile .is-look { background: #3f7be0 repeating-linear-gradient(45deg, transparent 0 5px, rgb(5 18 79 / 0.3) 5px 7px); }
+.judges__name { padding-top: 0.6rem; width: calc(100% + 0.6rem); line-height: 1.2; }
+.judges__sum { font-weight: 600; font-size: 1.25rem; color: #45598c; font-variant-numeric: tabular-nums; }
+.is-best .judges__name { font-weight: 700; }
+.is-best .judges__sum { color: var(--navy); font-weight: 800; }
+.judges__table::after { content: ""; position: absolute; z-index: 2; top: -8px; bottom: 60px; left: 0; width: 3px; background: #19a5ff; box-shadow: -14px 0 22px 8px rgb(25 165 255 / 0.22); opacity: 0; pointer-events: none; }
+.is-scan .judges__table::after { animation: judges-scan 0.95s linear; }
+@keyframes judges-scan { 0% { left: 0; opacity: 1; } 96% { opacity: 1; } 100% { left: 100%; opacity: 0; } }
+.judges__bench { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.6rem; margin-top: 1rem; }
+.judges__bench button { --j: #f7993b; position: relative; min-height: 64px; padding: 0.6rem 0.8rem 0.5rem; border: 2px solid var(--j); border-radius: 12px; background: #fff; color: var(--navy); font: inherit; font-size: 1rem; line-height: 1.25; text-align: left; cursor: pointer; transition: transform 0.25s var(--spring), background 0.2s, opacity 0.2s; }
+.judges__bench .is-meaning { --j: #58ba6b; } .judges__bench .is-look { --j: #3f7be0; }
+.judges__bench button[aria-pressed="true"] { background: color-mix(in srgb, var(--j) 20%, #fff); }
+.judges__bench button[aria-pressed="false"] { border-style: dashed; transform: translateY(5px); }
+.judges__bench button[aria-pressed="false"] strong { text-decoration: line-through; }
+.judges__bench button:disabled { cursor: default; opacity: 1; }
+.judges__bench strong { display: block; font-size: 1.15rem; }
+.judges__bench span { display: block; }
+.judges figcaption { min-height: 1.6em; margin-top: 0.9rem; color: var(--navy); font-size: 1.15rem; text-align: left; }
+.judges :focus-visible { outline: 3px solid #d96a00; outline-offset: 2px; }
+@media (max-width: 640px) {
+  .judges { --u: 1.2px; padding: 1.1rem 0.9rem 1rem; }
+  .judges .judges__table { gap: 0 0.35rem; --tall: calc(var(--u) * 137 + 74px); }
+  .judges__name { display: grid; place-items: center; min-height: calc(2.4em + 0.6rem); width: calc(100% + 0.3rem); font-size: 0.875rem; font-stretch: 88%; }
+  .judges__table::after { bottom: 80px; }
+  .judges__bench { grid-template-columns: minmax(0, 1fr); gap: 0.5rem; }
+  .judges__bench button { min-height: 48px; }
+  .judges figcaption { min-height: 3.2em; }
+  .judges__bench strong { display: inline; margin-right: 0.4rem; } .judges__bench span { display: inline; }
+}
+@media (prefers-reduced-motion: reduce) { .judges *, .judges *::after { transition: none !important; animation: none !important; } }
+
 /* ---------- small screens: menu ---------- */
 @media (max-width: 860px) {
   .nav { gap: 0.4rem; }

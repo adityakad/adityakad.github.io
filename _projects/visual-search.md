@@ -44,3 +44,9 @@ differently. We needed search that works on **what a product looks like** and **
 
 The same project included **spell correction** for search queries (SymSpell with a fashion
 vocabulary), so typos like "addidas snekers" still find results.
+
+## What came next
+
+The mix of meaning, spelling and keywords was never tested against real searches. So I later built
+[Rummage]({{ '/projects/rummage/' | relative_url }}) on my own, with new code, public data, and an exam that shows
+which mix works best.

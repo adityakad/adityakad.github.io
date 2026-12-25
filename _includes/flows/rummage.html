@@ -1,0 +1,27 @@
+{%- comment -%} The three judges, with real marks from Rummage. Works without a script: it just shows the final answer. assets/js/judges.js adds the rest. {%- endcomment -%}
+{%- assign shows = site.data.judges -%}
+{%- assign first = shows[0] -%}
+{::nomarkdown}
+<figure class="judges" data-judges="{{ '/assets/img/projects/rummage-table-' | relative_url }}" aria-label="Five real products stand on piles of marks from three judges. The tallest pile wins.">
+<div class="judges__ask">
+<p class="judges__q" data-q aria-hidden="true">{{ first.typed }}</p>
+<p class="judges__read" data-read>{% if first.read %}Looked for “{{ first.read }}”{% endif %}</p>
+<div class="judges__pick" role="group" aria-label="Search for something else" hidden>
+{%- for s in shows -%}<button type="button" data-show="{{ forloop.index0 }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}">{{ s.typed }}</button>{%- endfor -%}
+</div>
+</div>
+<ol class="judges__table" role="list" style="--pic:url('{{ '/assets/img/projects/rummage-table-1.webp' | relative_url }}')">
+{%- for t in first.things -%}
+<li{% if t.name == first.wins %} class="is-best"{% endif %} style="--c:{{ forloop.index0 }}"><span class="judges__stand" aria-hidden="true"><span class="judges__thing"><i></i><i></i></span><span class="judges__pile"><i class="is-look" style="--m:{{ t.marks[2] }}"></i><i class="is-meaning" style="--m:{{ t.marks[1] }}"></i><i class="is-words" style="--m:{{ t.marks[0] }}"></i></span></span><span class="judges__name">{{ t.name }}</span><b class="judges__sum">{{ t.marks[0] | plus: t.marks[1] | plus: t.marks[2] | round }}</b></li>
+{%- endfor -%}
+</ol>
+<div class="judges__bench" role="group" aria-label="The judges. Press one to send it out, and again to call it back.">
+<button type="button" class="is-words" data-judge="0" aria-pressed="true" disabled><strong>Words</strong><span>Does it say the same words?</span></button>
+<button type="button" class="is-meaning" data-judge="1" aria-pressed="true" disabled><strong>Meaning</strong><span>Does it mean the same thing?</span></button>
+<button type="button" class="is-look" data-judge="2" aria-pressed="true" disabled><strong>Look</strong><span>Does its photo look right?</span></button>
+</div>
+<figcaption data-say>All three together pick the <strong>{{ first.wins }}</strong>.</figcaption>
+<script type="application/json" data-shows>{{ shows | jsonify }}</script>
+</figure>
+<script type="module" src="{{ '/assets/js/judges.js' | relative_url }}"></script>
+{:/nomarkdown}

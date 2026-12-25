@@ -1,0 +1,35 @@
+# Real searches and real marks from Rummage, for the diagram on its page (_includes/flows/rummage.html).
+#
+# marks: what each judge gave, already counted by its weight: words (up to 60), meaning (65), look (15).
+# The five products include the real winner, out of all 20,167, for every combination of judges.
+# note: shown when only that judge is left. Pictures: assets/img/projects/rummage-table-N.webp, real ones on top, X-rays below.
+
+- typed: surge peotector
+  read: surge protector
+  wins: power strip
+  things:
+    - {name: battery backup, marks: [60.0, 48.3, 8.1]}
+    - {name: plug adapter, marks: [50.1, 65.0, 4.9]}
+    - {name: power strip, marks: [53.3, 60.7, 14.9]}
+    - {name: wall outlet, marks: [54.3, 65.0, 9.3]}
+    - {name: fish oil, marks: [0.0, 1.5, 15.0]}
+  note: {look: "That happens, so it counts the least."}
+
+- typed: gift for a coffee lover
+  wins: coffee beans
+  things:
+    - {name: candle holders, marks: [30.3, 15.4, 5.8]}
+    - {name: tin of coffee, marks: [18.7, 65.0, 1.5]}
+    - {name: coffee beans, marks: [18.7, 56.6, 12.7]}
+    - {name: coffee maker, marks: [17.8, 45.4, 12.9]}
+    - {name: espresso machine, marks: [10.8, 38.2, 15.0]}
+
+- typed: keep my feet warm
+  wins: grey socks
+  things:
+    - {name: toy phone set, marks: [25.8, 5.1, 0.0]}
+    - {name: plain socks, marks: [10.2, 65.0, 12.8]}
+    - {name: grey socks, marks: [10.2, 64.9, 13.6]}
+    - {name: warm insoles, marks: [14.6, 64.8, 0.8]}
+    - {name: striped socks, marks: [10.2, 60.5, 15.0]}
+  note: {words: "The name has “my” in it twice."}

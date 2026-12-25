@@ -1,10 +1,10 @@
-/* A toy Bengaluru. One ring road, ten places: the ADITYA sign, then one building per project.
+/* A toy Bengaluru. One ring road, eleven places: the ADITYA sign, then one building per project.
    Everything is built from code at load time: no models, no textures except painted signs. */
 import * as THREE from "three";
 import { DOTS } from "./braille-core.js";
 
 const TAU = Math.PI * 2;
-const PLACES = 10;
+const PLACES = 11;
 const lerp = (a, b, t) => a + (b - a) * t;
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const smooth = (a, b, v) => { const t = clamp((v - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
@@ -99,7 +99,7 @@ class Kit {
 const ROAD = (() => {
   const N = 1440, xs = [], zs = [], len = [0];
   for (let i = 0; i <= N; i++) {
-    const a = (i / N) * TAU, r = 58 + 3 * Math.sin(3 * a + 0.6) + 2 * Math.sin(2 * a + 2);
+    const a = (i / N) * TAU, r = 64 + 3 * Math.sin(3 * a + 0.6) + 2 * Math.sin(2 * a + 2);
     xs.push(Math.cos(a) * r); zs.push(Math.sin(a) * r);
     if (i) len.push(len[i - 1] + Math.hypot(xs[i] - xs[i - 1], zs[i] - zs[i - 1]));
   }
@@ -152,12 +152,12 @@ const DAY = [
   [0.0, "#6fc3e8", "#ffdcc4", "#ffe2b8", 2.7, "#dff0ff", "#e6b89a", 1.75, 0, 62, 250, 0.62, 7.0],
   [1.0, "#5bbdea", "#ffe6cf", "#fff0d2", 2.9, "#e2f3ff", "#cfc09a", 1.75, 0, 70, 280, 0.75, 8.5],
   [2.5, "#3aa9e6", "#cfeef5", "#fff8e6", 3.0, "#e6f6ff", "#b9cf9a", 1.8, 0, 80, 300, 0.95, 11.5],
-  [5.0, "#48b0e4", "#e2f2e6", "#fff4d6", 3.0, "#e8f5ff", "#c9cf9a", 1.7, 0, 80, 300, 0.85, 14.0],
-  [6.2, "#6cb7dc", "#ffe2a0", "#ffd98a", 3.0, "#ffeccb", "#d8a878", 1.6, 0.04, 70, 270, 0.55, 16.5],
-  [7.2, "#5d7fc4", "#ffb072", "#ffae62", 2.8, "#ffd3b8", "#b0708a", 1.45, 0.3, 62, 250, 0.42, 18.0],
-  [8.0, "#5a4fa0", "#f77f7a", "#ff8f6a", 2.2, "#e8a8c4", "#74508a", 1.35, 0.7, 60, 240, 0.4, 18.75],
-  [9.0, "#2a2064", "#9a5298", "#b9a4ff", 1.6, "#9a8ce0", "#553c7c", 1.6, 1, 60, 240, 0.7, 19.75],
-  [10.0, "#150f3c", "#4c378c", "#aab0ff", 1.5, "#8482da", "#443470", 1.55, 1, 60, 240, 0.7, 21.5]
+  [6.0, "#48b0e4", "#e2f2e6", "#fff4d6", 3.0, "#e8f5ff", "#c9cf9a", 1.7, 0, 80, 300, 0.85, 14.0],
+  [7.2, "#6cb7dc", "#ffe2a0", "#ffd98a", 3.0, "#ffeccb", "#d8a878", 1.6, 0.04, 70, 270, 0.55, 16.5],
+  [8.2, "#5d7fc4", "#ffb072", "#ffae62", 2.8, "#ffd3b8", "#b0708a", 1.45, 0.3, 62, 250, 0.42, 18.0],
+  [9.0, "#5a4fa0", "#f77f7a", "#ff8f6a", 2.2, "#e8a8c4", "#74508a", 1.35, 0.7, 60, 240, 0.4, 18.75],
+  [10.0, "#2a2064", "#9a5298", "#b9a4ff", 1.6, "#9a8ce0", "#553c7c", 1.6, 1, 60, 240, 0.7, 19.75],
+  [11.0, "#150f3c", "#4c378c", "#aab0ff", 1.5, "#8482da", "#443470", 1.55, 1, 60, 240, 0.7, 21.5]
 ].map((k) => ({ at: k[0], c: [k[1], k[2], k[3], k[5], k[6]].map((h) => new THREE.Color(h)), n: [k[4], k[7], k[8], k[9], k[10], k[11], k[12]] }));
 
 function dayAt(p) {
@@ -174,6 +174,7 @@ const SHOTS = [
   { h: 2.0, w: 31, tall: 17, el: 0.52, yaw: 0.16, out: 14 },
   { h: 2.2, w: 31, tall: 17, el: 0.47, yaw: -0.2, out: 14 },
   { h: 7.6, w: 31, tall: 23, el: 0.2, yaw: 0.14, out: 13 },
+  { h: 6.9, w: 33, tall: 21, el: 0.17, yaw: -0.12, out: 13 },
   { h: 7.7, w: 27, tall: 24, el: 0.22, yaw: 0.2, out: 13 },
   { h: 5.4, w: 31, tall: 18, el: 0.25, yaw: -0.24, out: 13 },
   { h: 9.8, w: 29, tall: 28, el: 0.22, yaw: 0.26, out: 13 },
@@ -407,7 +408,7 @@ export function createCity(canvas, options = {}) {
   pools.forEach((a, i) => poolMesh.setMatrixAt(i, new THREE.Matrix4().setPosition(a.x, 0.36, a.z)));
   poolMesh.frustumCulled = false; scene.add(poolMesh);
 
-  /* ----- the ten places ----- */
+  /* ----- the eleven places ----- */
   const OFF = 18; // how far a plot's centre sits from the road
   const places = [];
   const group = (i) => { const g = new THREE.Group(); g.applyMatrix4(frameAt(i / PLACES, OFF)); scene.add(g); return g; };
@@ -579,9 +580,65 @@ export function createCity(canvas, options = {}) {
     });
   }
 
-  // 5. visual search: photograph one thing, and everything like it steps forward
+  // 5. Rummage: a giant airport scanner. Closed parcels ride in, the screen shows what's inside, and the one you asked for jumps out
   {
-    const g = plot(5, "#f0cdb8", 30), near = close(5);
+    const g = plot(5, "#cfdcf0", 31, 21), near = close(5), BELT = 2.15, Z = -3.6, navy = "#14306e", frame = "#2f6fe0";
+    solid.box(28.6, 1.4, 4.2, 0, 0.3, Z, "#eef2fa"); solid.box(28.8, 0.42, 3.4, 0, 1.7, Z, C.ink); for (let i = 0; i < 14; i++) solid.box(0.5, 0.9, 0.1, -13 + i * 2, 0.5, Z + 2.12, i % 2 ? "#f58a1f" : navy);
+    for (const [s, c, top] of [[-1, "#f58a1f", "#ffb35c"], [1, "#2fa84f", "#63c97d"]]) { // where parcels arrive and leave
+      solid.box(3.2, 6.4, 5.6, s * 13.9, 0.3, Z - 0.2, c); solid.box(3.6, 0.5, 6, s * 13.9, 6.7, Z - 0.2, top); solid.box(0.12, 4.35, 3.3, s * 12.26, BELT, Z, C.ink); lit.box(1.9, 1.5, 0.12, s * 13.9, 3.9, Z + 2.62, C.glass); awning(s * 13.9, 3.5, Z + 3.1, 2.6, 0.9, C.white, c);
+    }
+    for (const s of [-1, 1]) { // two towers, thick enough to hide a parcel while it changes into its X-ray
+      solid.box(3.3, 8.7, 6, s * 6.5, 0.3, Z - 0.2, frame); solid.box(0.12, 4.5, 3.4, s * 8.16, BELT, Z, C.ink); for (let i = 0; i < 5; i++) solid.box(0.08, 3.8 - (i % 2) * 0.3, 0.56, s * 8.24, BELT + 0.55 + (i % 2) * 0.3, Z - 1.3 + i * 0.65, "#8fb4f2");
+      solid.box(1.7, 0.34, 0.1, s * 6.5, 6.9, Z + 2.84, C.white); for (let i = 0; i < 3; i++) solid.box(1.7, 0.16, 0.1, s * 6.5, 5.9 - i * 0.42, Z + 2.84, navy); glow.ball(0.32, s * 6.5, 4.1, Z + 2.8, s < 0 ? "#ff9d3c" : "#5fe08a", { d: 1 });
+    }
+    solid.box(16.3, 1.5, 6.2, 0, 8.2, Z - 0.2, navy); solid.box(16.7, 0.35, 6.6, 0, 9.7, Z - 0.2, C.white); solid.box(9.7, 6.2, 0.3, 0, 2, Z - 3, navy); glow.box(9.6, 5.75, 0.1, 0, 2.35, Z - 2.8, "#f6faff");
+    for (let i = 0; i < 4; i++) glow.box(9.6, 0.03, 0.04, 0, 3.3 + i * 1.2, Z - 2.73, "#d5e2f6"); for (let i = 0; i < 7; i++) glow.box(0.03, 5.75, 0.04, -4.2 + i * 1.4, 2.35, Z - 2.73, "#d5e2f6");
+    // the board on the roof types what someone asked for, slip and all, then puts it right
+    const asks = [["lapm", "lamp"], ["gutiar", "guitar"], ["dukc", "duck"]], face = paint(720, 176, () => {}), pen = face.image.getContext("2d");
+    const write = (text, state) => { pen.fillStyle = "#f6faff"; pen.fillRect(0, 0, 720, 176); pen.font = `800 128px ${FONT}`; pen.textBaseline = "middle"; pen.fillStyle = state === 1 ? "#d96a00" : navy; pen.fillText(text, 186, 100); const w = pen.measureText(text).width; if (state === 1) { pen.fillRect(180, 92, w + 12, 11); } else if (!state) pen.fillRect(194 + w, 36, 9, 104); pen.strokeStyle = navy; pen.lineWidth = 17; pen.beginPath(); pen.arc(88, 78, 38, 0, TAU); pen.stroke(); pen.lineCap = "round"; pen.beginPath(); pen.moveTo(117, 107); pen.lineTo(144, 136); pen.stroke(); face.needsUpdate = true; };
+    solid.box(12.2, 3.4, 0.6, 0, 10.7, Z + 1, navy); for (const s of [-1, 1]) solid.box(0.5, 1, 0.5, s * 4, 10, Z + 1, C.ink); const board = new THREE.Mesh(new THREE.PlaneGeometry(11.6, 2.84), new THREE.MeshBasicMaterial({ map: face })); board.position.set(0, 12.4, Z + 1.32); g.add(board);
+    // everything is drawn twice: in its own colours, and in the scanner's orange, green and blue
+    const RAY = { soft: "#f58a1f", hard: "#2358cc", mid: "#2fa84f" }, ringOf = (k, c, x, y, z, s, o) => k.add(unit("ring", () => new THREE.TorusGeometry(1, 0.17, 8, 26)), c, x, y, z, s, s, s, o);
+    const lamp = (k, c) => { k.cyl(0.62, 0.72, 0.18, 0, 0, 0, c("hard", C.ink), { seg: 14 }); k.cyl(0.09, 0.09, 1.5, 0, 0.15, 0, c("hard", C.ink), { seg: 8 }); k.ball(0.28, 0, 1.72, 0, c("mid", "#fff3b0")); k.cyl(0.5, 1.02, 1, 0, 1.4, 0, c("soft", C.red), { seg: 16 }); };
+    const guitar = (k, c) => { k.ball(0.78, 0, 0.72, 0, c("soft", "#c4622d"), { sz: 0.32 }); k.ball(0.58, 0, 1.42, 0, c("soft", "#c4622d"), { sz: 0.36 }); k.ball(0.22, 0, 1.2, 0.2, c("hard", C.ink), { sz: 0.3 }); k.box(0.2, 1.5, 0.14, 0, 1.6, 0.12, c("soft", "#5d3420")); k.box(0.36, 0.4, 0.16, 0, 3, 0.12, c("soft", "#5d3420")); for (const x of [-0.05, 0.05]) k.box(0.03, 2.7, 0.03, x, 0.45, 0.27, c("hard", C.white)); for (const s of [-1, 1]) for (const y of [3.06, 3.24]) k.box(0.14, 0.08, 0.08, s * 0.24, y, 0.12, c("hard", C.white)); };
+    const duck = (k, c) => { k.ball(0.95, 0.12, 0.72, 0, c("mid", C.yellow), { sy: 0.74, sz: 0.8 }); k.ball(0.56, -0.5, 1.68, 0, c("mid", C.yellow)); k.box(0.5, 0.2, 0.46, -1.1, 1.52, 0, c("soft", "#f0701c")); k.slab([[0, 0], [0.7, 0.62], [0.1, 0.5]], 0.5, 0.75, 0.85, 0, c("mid", C.yellow)); for (const s of [-1, 1]) k.ball(0.09, -0.8, 1.84, s * 0.36, c("hard", C.ink), { d: 0 }); };
+    const mug = (k, c) => { k.cyl(0.72, 0.66, 1.5, -0.15, 0.2, 0, c("mid", C.white), { seg: 14 }); ringOf(k, c("mid", C.white), 0.66, 0.95, 0, 0.42); k.box(0.1, 1.7, 0.1, -0.3, 0.8, 0, c("hard", C.ink), { rz: 0.3 }); };
+    const chair = (k, c) => { k.box(1.4, 0.16, 1.2, 0, 1, 0, c("soft", C.wood)); for (const x of [-0.6, 0.6]) { k.box(0.16, 1, 0.16, x, 0, 0.5, c("soft", C.wood)); k.box(0.16, 2.5, 0.16, x, 0, -0.5, c("soft", C.wood)); } for (let i = 0; i < 3; i++) k.box(1.3, 0.2, 0.1, 0, 1.4 + i * 0.4, -0.5, c("soft", C.wood)); for (const x of [-0.6, 0.6]) k.ball(0.09, x, 1.08, 0.5, c("hard", C.ink), { d: 0 }); };
+    const kettle = (k, c) => { k.cyl(0.52, 0.86, 1.4, 0, 0.1, 0, c("hard", C.teal), { seg: 14 }); k.ball(0.16, 0, 1.64, 0, c("mid", C.ink)); k.box(0.24, 1, 0.24, 0.92, 0.7, 0, c("hard", C.teal), { rz: -0.6 }); ringOf(k, c("hard", C.ink), 0, 1.62, 0, 0.44); };
+    const things = [lamp, mug, chair, guitar, kettle, mug, duck, chair, kettle], GAP = 4.7, LOOP = GAP * things.length, W = 3.1, H = 4.05, D = 2.7;
+    const ray = new THREE.MeshBasicMaterial({ vertexColors: true, transparent: true, opacity: 0.74, depthWrite: false, side: THREE.DoubleSide }), faint = new THREE.MeshBasicMaterial({ vertexColors: true, transparent: true, opacity: 0.17, depthWrite: false });
+    const box = (k) => { k.box(W, H, D, 0, 0, 0, "#c99458"); k.box(0.5, H + 0.03, D + 0.03, 0, 0, 0, "#e8c590"); k.box(1.1, 0.7, 0.04, -0.75, 2.5, D / 2, C.white); };
+    const wire = (k) => { for (const x of [-1, 1]) for (const z of [-1, 1]) k.box(0.09, H, 0.09, x * W / 2, 0, z * D / 2, RAY.soft); for (const y of [0, H - 0.09]) for (const s of [-1, 1]) { k.box(W, 0.09, 0.09, 0, y, s * D / 2, RAY.soft); k.box(0.09, 0.09, D, s * W / 2, y, 0, RAY.soft); } };
+    const found = (k) => { const w = W / 2 + 0.3, h = H + 0.5; for (const x of [-1, 1]) for (const y of [0, 1]) { k.box(0.8, 0.17, 0.17, x * (w - 0.4), -0.25 + y * h, D / 2 + 0.2, navy); k.box(0.17, 0.8, 0.17, x * w, -0.25 + y * (h - 0.63), D / 2 + 0.2, navy); } };
+    const p0 = (what) => what === guitar ? 1.08 : what === kettle ? 1.4 : what === duck ? 1.42 : 1.5;
+    const parcels = things.map((what, i) => {
+      const shut = mesh(box), seen = new THREE.Group(), inside = mesh((k) => what(k, (m) => RAY[m]), ray, false); inside.scale.setScalar(p0(what)); inside.position.y = 0.12; inside.rotation.y = -0.35; if (what === guitar) { inside.rotation.z = 0.22; inside.position.x = 0.35; }
+      seen.add(mesh((k) => k.box(W, H, D, 0, 0, 0, RAY.soft), faint, false), mesh(wire, ray, false), inside); g.add(shut, seen);
+      const p = { shut, seen, inside, i }; if (i % 3 === 0) { p.ring = mesh(found, glowMat, false); seen.add(p.ring); p.real = mesh((k) => what(k, (_, own) => own)); g.add(p.real); } return p;
+    });
+    const beam = mesh((k) => { k.box(0.16, 5.7, 0.1, 0, 0, 0, "#19a5ff"); k.box(0.05, 5.7, 0.14, 0, 0, 0, C.white); }, glowMat, false), wash = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 5.7), new THREE.MeshBasicMaterial({ color: "#19a5ff", transparent: true, opacity: 0.16, depthWrite: false })); beam.add(wash); wash.position.set(0, 2.85, -0.05); g.add(beam);
+    const rays = new THREE.Mesh((() => { const s = new THREE.Shape(); for (let i = 0; i < 28; i++) { const a = i / 28 * TAU, r = i % 2 ? 2.7 : 3.5; s[i ? "lineTo" : "moveTo"](Math.cos(a) * r, Math.sin(a) * r); } return new THREE.ShapeGeometry(s); })(), new THREE.MeshBasicMaterial({ color: "#ffd84a" })); g.add(rays);
+    for (const [x, z] of [[-7.6, 4.4], [-6.4, 5.4], [-4.6, 3.9], [5, 4.6], [6.2, 3.8], [7.6, 5.4], [3.4, 6.4]]) person(solid, x, z, 0.3, pick(SHIRTS), 1.1);
+    for (const [x, z, w, h, d, c] of [[-11.2, 5.2, 2.2, 1.7, 1.9, "#c99458"], [-9.3, 6.3, 1.5, 1.2, 1.5, "#dcae74"], [-11.4, 5.1, 1.4, 1.2, 1.3, "#e3bb86"], [11, 6, 2, 1.6, 1.8, "#c99458"], [12.8, 5, 1.4, 2.1, 1.4, "#dcae74"]]) { const y = x === -11.4 ? 2 : 0.3; solid.box(w, h, d, x, y, z, c, { ry: x }); solid.box(w * 0.2, h + 0.02, d + 0.03, x, y, z, "#f0d3a6", { ry: x }); }
+    tree(-14, 7.6, 1.1, 2); tree(14.2, 8, 1.15, 0); tree(-10.2, -9.2, 1.4, 4); tree(9.6, -9.4, 1.5, 3);
+    let clock = 0, shown = "";
+    ticks.push((t, dt) => {
+      clock += dt * lerp(0.7, 1, near()) * 1.75; let ask = "", state = 0, pop = 0;
+      parcels.forEach((p) => {
+        const x = -14.2 + mod(clock + p.i * GAP + 13, LOOP), in3d = x < 14.2, scan = Math.abs(x) < 6.5; p.shut.visible = in3d && !scan; p.seen.visible = in3d && scan; p.shut.position.set(x, BELT, Z); p.seen.position.set(x, BELT, Z);
+        if (!p.real) return;
+        const [typo, word] = asks[p.i / 3], turn = x >= -10.4 && x < 2.2, f = clamp((x + 2.4) / 4.6, 0, 1), up = smooth(0, 0.24, f) * (1 - smooth(0.86, 1, f)); if (turn) { ask = x < -7 ? typo.slice(0, Math.floor((x + 10.4) / 3 * (typo.length + 1))) : x < -5.6 ? typo : word; state = x < -7 ? 0 : x < -5.6 ? 1 : 2; }
+        p.ring.visible = x > -3.6 && x < 0; p.ring.scale.setScalar(1 + Math.max(0, -2.9 - x) * 0.5); p.inside.visible = f < 0.04; p.real.visible = up > 0.01;
+        if (up > 0.01) { const s = lerp(p0(things[p.i]), p0(things[p.i]) * 1.45, up) * (f > 0.5 ? Math.max(0.01, up) : 1), k = smooth(0, 0.3, f); p.real.scale.setScalar(s); p.real.position.set(lerp(-2.4, 0, k), lerp(BELT, 2.2, k) + Math.sin(Math.min(1, f / 0.34) * Math.PI) * 1.2, lerp(Z, 4.2, k)); p.real.rotation.y = -0.35 + smooth(0, 0.7, f) * TAU + Math.sin(t * 2) * 0.1; pop = up; rays.position.set(p.real.position.x, p.real.position.y + 2.5, p.real.position.z - 2.2); }
+      });
+      if (ask + state !== shown) { shown = ask + state; write(ask, state); }
+      rays.visible = pop > 0.02; rays.scale.setScalar(Math.max(0.01, pop)); rays.rotation.z = t * 0.5; beam.position.set(Math.sin(t * 1.5) * 4.4, 2.35, Z + 1.7);
+    });
+  }
+
+  // 6. visual search: photograph one thing, and everything like it steps forward
+  {
+    const g = plot(6, "#f0cdb8", 30), near = close(6);
     solid.box(19, 11.4, 6, 0, 0.3, -5, "#ff8f6b"); solid.box(19.6, 0.5, 6.6, 0, 11.7, -5, C.white); solid.box(19.6, 0.4, 6.6, 0, 3.2, -5, C.white);
     lit.box(7.4, 2.3, 0.14, -5, 0.5, -1.98, C.glass); lit.box(7.4, 2.3, 0.14, 5, 0.5, -1.98, C.glass); solid.box(1.8, 2.5, 0.16, 0, 0.35, -1.98, C.ink); awning(-5, 3, -1.4, 8.4, 1.5, C.white, C.pink); awning(5, 3, -1.4, 8.4, 1.5, C.white, C.pink);
     const shoe = (k) => { k.slab([[-0.75, 0], [0.8, 0], [0.8, 0.28], [0.25, 0.5], [-0.05, 0.9], [-0.7, 0.95]], 0.5, 0, -0.45, 0, C.blue); k.box(1.62, 0.14, 0.56, 0.02, -0.55, 0, C.white); };
@@ -600,10 +657,10 @@ export function createCity(canvas, options = {}) {
     ticks.push((t, dt) => { const T = 3.6, n = Math.floor(t / T), f = t - n * T, want = [0, 2, 1, 3][n % 4]; flash.material.opacity = f < 0.28 ? (1 - f / 0.28) * 0.95 : 0; items.forEach((o) => { const hit = o.kind === want && f > 0.18 && f < T - 0.35; o.on = damp(o.on, hit ? 1 : 0, 9, dt); o.m.position.z = -1.3 + o.on * 1.5; o.m.scale.setScalar(1 + o.on * 0.5); o.m.rotation.y = o.on * Math.sin(t * 2.2) * 0.7; o.halo.material.opacity = o.on * 0.95; }); glassG.rotation.z = Math.sin(t * 0.9) * 0.07; });
   }
 
-  // 6. price prediction: a street of towers that is really a price chart; three models vote on the last ones.
+  // 7. price prediction: a street of towers that is really a price chart; three models vote on the last ones.
   // options.street holds the visitor's own prices, if they drew some on the price page: ten past, three guesses, each 0 to 10
   {
-    const g = plot(6, "#e8d6a8", 32), near = close(6);
+    const g = plot(7, "#e8d6a8", 32), near = close(7);
     const own = options.street?.map((v) => 1.4 + v * 0.84), hist = own?.slice(0, 10) || [6.6, 7.4, 6.9, 8.4, 9.3, 8.6, 7.6, 6.2, 5.6, 6.1], xs = (i) => -13 + i * 2.05;
     hist.forEach((h, i) => { const c = ["#2fa39a", "#46b5a4"][i % 2]; solid.box(1.75, h, 3.4, xs(i), 0.3, -4.6, c); solid.box(1.95, 0.25, 3.6, xs(i), 0.3 + h, -4.6, C.white); for (let y = 0.9; y < h - 0.5; y += 1.15) for (const s of [-0.42, 0.42]) win(0.5, 0.65, 0.12, xs(i) + s, y, -2.88); });
     const votes = [C.pink, C.yellow, C.blue].map((c, i) => { const m = mesh((k) => { k.box(1.75, 1, 3.4, 0, 0, 0, c); }); m.position.set(xs(10 + i) + 0.35, 0.3, -4.6); g.add(m); const cap = mesh((k) => k.box(1.95, 0.25, 3.6, 0, 0, 0, C.white)); g.add(cap); return { m, cap }; });
@@ -620,9 +677,9 @@ export function createCity(canvas, options = {}) {
     });
   }
 
-  // 7. CommandOS: the CEO's tower sends work over three bridges and gets answers back
+  // 8. CommandOS: the CEO's tower sends work over three bridges and gets answers back
   {
-    const g = plot(7, "#cfd6e6", 31), near = close(7);
+    const g = plot(8, "#cfd6e6", 31), near = close(8);
     const tower = (x, z, w, h, c, d = w) => { solid.box(w, h, d, x, 0.3, z, c); solid.box(w + 0.4, 0.4, d + 0.4, x, h + 0.3, z, C.white); const cols = Math.floor(w / 1.15); for (let y = 1.2; y < h - 0.8; y += 1.5) for (let i = 0; i < cols; i++) { const o = (i + 0.5 - cols / 2) * (w / cols); win(0.78, 1, 0.12, x + o, y, z + d / 2); win(0.12, 1, 0.78, x + w / 2, y, z + o * d / w); win(0.12, 1, 0.78, x - w / 2, y, z + o * d / w); } };
     tower(0, -4, 6.4, 18, "#5b3f9e"); solid.box(4, 1.6, 4, 0, 18.7, -4, "#4b338a");
     solid.cyl(1.7, 1.5, 1, 0, 20.3, -4, C.yellow, { seg: 10 }); for (let i = 0; i < 5; i++) { const a = (i / 5) * TAU; solid.cyl(0.02, 0.46, 1.2, Math.cos(a) * 1.35, 21.2, -4 + Math.sin(a) * 1.35, C.yellow, { seg: 6 }); glow.ball(0.2, Math.cos(a) * 1.35, 22.5, -4 + Math.sin(a) * 1.35, C.pink, { d: 1 }); }
@@ -636,10 +693,10 @@ export function createCity(canvas, options = {}) {
     ticks.push((t) => balls.forEach((o) => { const T = 4.4, f = mod(t + o.j * 0.32 - o.i * 0.12, T) / T, a = hub[o.i], b = top[o.i], k = f < 0.36 ? smooth(0, 0.36, f) : f < 0.52 ? 1 : f < 0.88 ? 1 - smooth(0.52, 0.88, f) : 0; o.m.visible = (f > 0.01 && f < 0.36) || (f > 0.52 && f < 0.88); o.m.position.set(lerp(a[0], b[0], k), a[2] + 0.75 + Math.sin(k * Math.PI) * 0.5, lerp(a[1], b[1], k)); }));
   }
 
-  // 8. heart-rate monitor: a hospital whose heart beats at 72, or at your own pulse once you have measured it
+  // 9. heart-rate monitor: a hospital whose heart beats at 72, or at your own pulse once you have measured it
   {
     let ph = 0;
-    const g = plot(8, "#dfe6ea", 30), near = close(8);
+    const g = plot(9, "#dfe6ea", 30), near = close(9);
     solid.box(18, 8.4, 6.4, -1, 0.3, -4.6, C.white); solid.box(18.6, 0.5, 7, -1, 8.7, -4.6, C.red); solid.box(6.4, 5, 5.6, 10.8, 0.3, -4.4, "#f6cfd6"); solid.box(6.8, 0.4, 6, 10.8, 5.3, -4.4, C.white);
     for (let i = 0; i < 9; i++) { win(1.2, 1.2, 0.14, -9 + i * 2, 3.35, -1.36); if (Math.abs(i - 4) > 0.5) win(1.2, 1.5, 0.14, -9 + i * 2, 0.9, -1.36); } for (let i = 0; i < 3; i++) for (let j = 0; j < 2; j++) win(1.2, 1.1, 0.14, 9 + i * 1.8, 1 + j * 2, -1.56);
     solid.box(2.6, 2.5, 0.2, -1, 0.35, -1.3, C.ink); solid.box(4.6, 0.3, 2.6, -1, 3, -0.2, C.red); for (const s of [-1, 1]) solid.cyl(0.12, 0.12, 2.7, -1 + s * 2, 0.3, 0.9, C.white, { seg: 8 });
@@ -661,9 +718,9 @@ export function createCity(canvas, options = {}) {
     });
   }
 
-  // 9. Braille to speech: a library whose windows spell "hello", or whatever the visitor wrote on the Braille page
+  // 10. Braille to speech: a library whose windows spell "hello", or whatever the visitor wrote on the Braille page
   {
-    const g = plot(9, "#d9cfe4", 31), near = close(9);
+    const g = plot(10, "#d9cfe4", 31), near = close(10);
     const stone = "#f6e2c4", trim = "#fff6e6"; for (let i = 0; i < 3; i++) solid.box(24 - i, 0.3, 9.6 - i * 0.9, 0, 0.3 + i * 0.3, -3.6, "#e2d3bb");
     solid.box(21, 3.6, 6, 0, 1.2, -4.8, stone); lit.box(18.6, 2.5, 0.12, 0, 1.4, -1.8, C.glass); for (let i = 0; i < 9; i++) solid.cyl(0.32, 0.38, 3.3, -9.6 + i * 2.4, 1.2, -0.9, trim, { seg: 10 });
     solid.box(22, 0.7, 7.6, 0, 4.7, -4.2, trim); solid.box(21, 7.2, 6, 0, 5.4, -4.8, "#8a5cc4"); solid.box(22, 0.6, 7, 0, 12.6, -4.8, trim); solid.slab([[-7, 0], [7, 0], [0, 2.4]], 5.6, 0, 13.2, -4.8, stone); solid.cyl(0.8, 0.8, 0.2, 0, 13.95, -1.95, C.yellow, { seg: 14, rx: Math.PI / 2 });
@@ -769,7 +826,7 @@ export function createCity(canvas, options = {}) {
   addKit(ground, solidMat, false, true); addKit(solid, solidMat, true, true); addKit(lit, windowMat, false, true); addKit(dark, solidMat, false, true); const glowMesh = addKit(glow, glowMat, false, false);
 
   /* ----- things you can click ----- */
-  const hits = []; for (let i = 0; i < PLACES; i++) { const m = new THREE.Mesh(new THREE.BoxGeometry(27, i === 7 ? 20 : i === 4 ? 15 : 12, 17)); m.applyMatrix4(frameAt(i / PLACES, OFF)); m.translateY(i === 7 ? 10 : i === 4 ? 7.5 : 6); m.userData.stop = i; m.updateMatrixWorld(); hits.push(m); }
+  const hits = []; for (let i = 0; i < PLACES; i++) { const m = new THREE.Mesh(new THREE.BoxGeometry(27, i === 8 ? 20 : i === 4 || i === 5 ? 15 : 12, 17)); m.applyMatrix4(frameAt(i / PLACES, OFF)); m.translateY(i === 8 ? 10 : i === 4 || i === 5 ? 7.5 : 6); m.userData.stop = i; m.updateMatrixWorld(); hits.push(m); }
   const autoHit = new THREE.Mesh(new THREE.BoxGeometry(5, 4, 3.4)); autoHit.userData.auto = true;
   const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
 
