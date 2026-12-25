@@ -29,10 +29,12 @@ then built something to pass it.
 Amazon has published real shoppers' searches, with people's verdicts on which products were right. 634 of its test
 searches have a right answer in this shop. This is how often it's in the first ten:
 
-| | Old recipe | Keywords only | Meaning only | Rummage |
-|---|---|---|---|---|
-| As people typed them | 55% | 58% | 56% | **64%** |
-| With one typo added | 37% | 32% | 33% | **62%** |
+| | As people typed them | With one typo added |
+|---|---|---|
+| Old recipe | 55% | 37% |
+| Keywords only | 58% | 32% |
+| Meaning only | 56% | 33% |
+| **Rummage** | **64%** | **62%** |
 
 The old recipe did worse than plain keywords. I tuned Rummage on separate practice searches and only used the test
 searches to report. The scores are minimums, because a good answer nobody judged counts as a miss.

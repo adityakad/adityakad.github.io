@@ -573,7 +573,7 @@ html:not(.live) .stop--end [data-go] { display: none; }
 .judges__pick button:hover { text-decoration-thickness: 2px; }
 .judges__pick [aria-pressed="true"] { font-weight: 700; text-decoration: none; cursor: default; }
 .judges .judges__table { position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0 0.75rem; margin: 0.5rem 0 0; padding: 0; list-style: none; --tall: calc(var(--u) * 137 + 132px); }
-.judges__table::before { content: ""; position: absolute; inset: 0 0 auto; height: var(--tall); border-bottom: 3px solid var(--navy); background: linear-gradient(#e3ebf8 1px, transparent 1px) 0 100% / 100% calc(var(--u) * 25); }
+.judges__table::before { content: ""; position: absolute; inset: 0 0 auto; height: calc(var(--tall) + 3px); border-bottom: 3px solid var(--navy); background: linear-gradient(#e3ebf8 1px, transparent 1px) 0 100% / 100% calc(var(--u) * 25); }
 .judges .judges__table > li { display: flex; flex-direction: column; align-items: center; margin: 0; padding: 0; text-align: center; }
 .judges__stand { position: relative; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; width: 100%; height: var(--tall); }
 .judges .judges__table > li::before { content: none; }
