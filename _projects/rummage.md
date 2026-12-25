@@ -59,4 +59,5 @@ These are real searches and real marks. Each winner is the best of all 20,167 pr
 - **Weakest at:** drawings. On my own 24 doodles it named the thing first time in about 6 out of 10.
 
 Products and photos come from [Amazon Berkeley Objects](https://amazon-berkeley-objects.s3.amazonaws.com/index.html)
-by Amazon.com, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). I removed the backgrounds and made the X-rays.
+by Amazon.com, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), with credit to Matthieu Guillaumin, Thomas
+Dideriksen, Kenan Deng, Himanshu Arora, Jasmine Collins and Jitendra Malik. I removed the backgrounds and made the X-rays.
