@@ -6,6 +6,11 @@ period: "2026"
 role: "Personal project, built with AI assistance. It follows on from the price prediction I did at HeyBobo.ai, but all of the code and data are new."
 order: 1.9
 image: /assets/img/city/blink-social.jpg
+links:
+  - label: "Live demo"
+    url: "https://adityakad.github.io/blink-prices/"
+  - label: "Source"
+    url: "https://github.com/adityakad/blink-prices"
 stack: [Python, PyTorch, NumPy, pandas, JavaScript, Canvas, GitHub Actions]
 highlights:
   - value: "3.75%"
