@@ -205,10 +205,10 @@ html:not(.live) .stop--end [data-go] { display: none; }
   .meter__cell { padding: 2px 7px 0; border-radius: 8px; }
   .meter small, .meter__cell:nth-child(4) { display: none; }
   .led, .led svg { height: 17px; }
-  .route a { width: 18px; }
-  .route a::before { width: 9px; height: 9px; box-shadow: 0 0 0 3px #2a2340; }
-  .route ol::before { left: 9px; right: 9px; height: 4px; margin-top: -2px; }
-  .route__auto { left: 9px; right: 9px; top: 2px; }
+  .route a { width: 12px; }
+  .route a::before { width: 7px; height: 7px; box-shadow: 0 0 0 2px #2a2340; }
+  .route ol::before { left: 6px; right: 6px; height: 4px; margin-top: -2px; }
+  .route__auto { left: 6px; right: 6px; top: 2px; }
   .route__auto svg { width: 26px; left: calc(var(--p, 0) * 100% - 13px); }
   .route span { display: none; }
   .live .hello { top: calc(var(--nav) + 62px); max-width: none; }

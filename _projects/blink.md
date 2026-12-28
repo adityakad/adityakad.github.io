@@ -61,7 +61,7 @@ shops start their new weekly prices.
 
 ## What to know before trusting it
 
-- **"Wait" is a bet.** Most of the time the price stays the same. It pays off because the drops are big when they come.
+- **"Wait" is a bet.** About half the time the price just stays the same. It pays off because the drops are big when they come.
 - **It was too sure of itself.** In the test, a "75% chance" came true 63% of the time. After a correction it's 69%.
 - **The shop matters.** It saved 8.0% at Save-On-Foods and 0.7% at Galleria, where prices hardly move.
 - **The prices are a snapshot.** They stop on 27 December 2026.
