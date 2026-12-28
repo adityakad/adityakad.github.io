@@ -6,6 +6,12 @@ period: "2026"
 role: "Personal project, built with AI assistance. It follows on from the product search I worked on at HeyBobo.ai, but all of the code and data are new."
 order: 1.8
 image: /assets/img/city/rummage-social.jpg
+links:
+  - label: "Live demo"
+    url: "https://rummage-qriu.onrender.com"
+  - label: "Source"
+    url: "https://github.com/adityakad/rummage"
+demo_note: true
 stack: [Python, ONNX Runtime, CLIP, MiniLM, BM25, FastAPI, JavaScript, WebGL, pytest, GitHub Actions]
 highlights:
   - value: "64%"
