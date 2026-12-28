@@ -1,0 +1,23 @@
+{%- comment -%} A dune cut in half: one layer of sand per trim. Works without a script: it shows every petrol trim. assets/js/layers.js adds the rest. {%- endcomment -%}
+{%- assign d = site.data.layers[0] -%}
+{%- assign n = d.trims | size -%}
+{::nomarkdown}
+<figure class="sand" data-sand aria-label="A dune cut in half. Each layer of sand is one trim, and shows the features that trim adds to the ones below it.">
+<div class="sand__pick" role="group" aria-label="Which line of trims" hidden>
+{%- for l in site.data.layers -%}<button type="button" data-line="{{ forloop.index0 }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}">{{ l.label }}</button>{%- endfor -%}
+</div>
+<div class="sand__trims" role="group" aria-label="Which trim" data-trims hidden></div>
+<figcaption data-say>Each trim keeps everything in the layers below it. Outlined features replace an older version. {{ d.note }}</figcaption>
+<div class="sand__scene">
+<span class="sand__sun" aria-hidden="true"></span>
+<div class="sand__car" data-car aria-hidden="true"><svg viewBox="0 0 132 62" width="132" height="62"><path d="M6 45V27q0-3 3-3l13-2 9-14q2-3 6-3h38q4 0 6 3l13 14 27 4q5 1 5 6v13z" fill="#d13a2c"/><path d="M28 23l7-11q1-2 4-2h13v13zM57 10h17q3 0 5 2l9 11H57z" fill="#2b1a36"/><path d="M118 27h8l1 6h-9z" fill="#fff0c4"/><path d="M4 42h122v5H4z" fill="#241529"/><g fill="#15101a"><circle cx="30" cy="47" r="13"/><circle cx="100" cy="47" r="13"/></g><g fill="#e9dff0"><circle cx="30" cy="47" r="6"/><circle cx="100" cy="47" r="6"/></g></svg></div>
+<ol class="sand__layers" role="list" reversed data-layers>
+{%- for t in d.trims reversed -%}
+<li style="--i:{{ n | minus: forloop.index }}"><div><strong>{{ t.name }}</strong><p>{% for f in t.new %}<span>{{ f }}</span>{% endfor %}{% for f in t.better %}<span class="is-better">{{ f }}</span>{% endfor %}</p></div></li>
+{%- endfor -%}
+</ol>
+</div>
+<script type="application/json" data-lines>{{ site.data.layers | jsonify }}</script>
+</figure>
+<script type="module" src="{{ '/assets/js/layers.js' | relative_url }}"></script>
+{:/nomarkdown}

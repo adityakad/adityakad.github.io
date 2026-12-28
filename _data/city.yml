@@ -71,6 +71,17 @@ blink:
   words: blink price prices tracker buy wait deal sale discount supermarket grocery shopping forecasting forecast time series machine learning ml neural network pytorch data science e-paper canvas evals tests try live demo play personal
   uses: [Python, PyTorch, JavaScript, GitHub Actions]
 
+duneline:
+  name: Duneline
+  sub: Which Duster?
+  place: The sand dune
+  color: "#6a2447"
+  shade: "#2e0b1e"
+  line: An unofficial guide to the 14 variants of the new Renault Duster, on a 3D car that changes with each one.
+  why: The car gains wheels, rails and a sunroof. Then its body turns into contour lines, so you can see inside.
+  words: duneline duster renault car cars suv variants compare price prices bangalore buyer guide 3d threejs three.js webgl shaders glsl blender react typescript vite frontend front end design animation tests try live demo play personal
+  uses: [React, TypeScript, Python, GitHub Actions]
+
 visual-search:
   name: Product search
   sub: Shop with a photo

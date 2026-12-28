@@ -1,0 +1,22 @@
+# The trims as layers of sand, for the diagram on Duneline's page (_includes/flows/duneline.html).
+# From src/data.ts in github.com/adityakad/duneline, which was checked on 24 December 2026. Manual gearbox for petrol. No prices here, on purpose.
+#
+# new: features this trim adds. better: features that replace one from a layer below.
+
+- key: petrol
+  label: Petrol
+  trims:
+    - {name: Authentic, new: [6 airbags, stability control, tyre pressure monitor, LED headlamps, 17-inch steel wheels, 7-inch driver display, manual AC, keyless entry]}
+    - {name: Evolution, new: [10.1-inch touchscreen, wireless CarPlay and Android Auto, 6 speakers, cruise control, rear camera], better: [17-inch alloy wheels]}
+    - {name: Adventure, new: [panoramic sunroof, powered tailgate, push-button start, wireless charger, LED fog lamps, auto-folding mirrors], better: [dual-zone AC]}
+    - {name: Techno Plus, new: [blind-spot warning, front parking sensors, acoustic windshield], better: [18-inch alloy wheels, 10.25-inch driver display]}
+    - {name: Iconic, new: [Level 2 ADAS, 360-degree camera, ventilated front seats, leatherette seats, rain-sensing wipers, Google-enabled touchscreen, ambient lighting]}
+  note: "Anything else is “Not listed”."
+
+- key: hybrid
+  label: Hybrid
+  trims:
+    - {name: Hybrid Evolution, new: [6 airbags, 10.1-inch touchscreen, 7-inch driver display, dual-zone AC, cruise control, 18-inch wheels, rear camera]}
+    - {name: Hybrid Techno, new: [panoramic sunroof, push-button start, connected car features, Full LED headlamps]}
+    - {name: Hybrid Emotion, new: [powered front seats, ventilated front seats, powered tailgate], better: [10.25-inch driver display]}
+  note: "The sources rule out only two things, ADAS and the 360-degree camera, so those say “No”. Anything else is “Not listed”."

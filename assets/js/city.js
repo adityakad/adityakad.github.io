@@ -1,10 +1,10 @@
-/* A toy Bengaluru. One ring road, twelve places: the ADITYA sign, then one building per project.
+/* A toy Bengaluru. One ring road, thirteen places: the ADITYA sign, then one building per project.
    Everything is built from code at load time: no models, no textures except painted signs. */
 import * as THREE from "three";
 import { DOTS } from "./braille-core.js";
 
 const TAU = Math.PI * 2;
-const PLACES = 12;
+const PLACES = 13;
 const lerp = (a, b, t) => a + (b - a) * t;
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const smooth = (a, b, v) => { const t = clamp((v - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
@@ -99,7 +99,7 @@ class Kit {
 const ROAD = (() => {
   const N = 1440, xs = [], zs = [], len = [0];
   for (let i = 0; i <= N; i++) {
-    const a = (i / N) * TAU, r = 70 + 3 * Math.sin(3 * a + 0.6) + 2 * Math.sin(2 * a + 2);
+    const a = (i / N) * TAU, r = 76 + 3 * Math.sin(3 * a + 0.6) + 2 * Math.sin(2 * a + 2);
     xs.push(Math.cos(a) * r); zs.push(Math.sin(a) * r);
     if (i) len.push(len[i - 1] + Math.hypot(xs[i] - xs[i - 1], zs[i] - zs[i - 1]));
   }
@@ -152,12 +152,12 @@ const DAY = [
   [0.0, "#6fc3e8", "#ffdcc4", "#ffe2b8", 2.7, "#dff0ff", "#e6b89a", 1.75, 0, 62, 250, 0.62, 7.0],
   [1.0, "#5bbdea", "#ffe6cf", "#fff0d2", 2.9, "#e2f3ff", "#cfc09a", 1.75, 0, 70, 280, 0.75, 8.5],
   [2.5, "#3aa9e6", "#cfeef5", "#fff8e6", 3.0, "#e6f6ff", "#b9cf9a", 1.8, 0, 80, 300, 0.95, 11.5],
-  [7.0, "#48b0e4", "#e2f2e6", "#fff4d6", 3.0, "#e8f5ff", "#c9cf9a", 1.7, 0, 80, 300, 0.85, 14.0],
-  [8.2, "#6cb7dc", "#ffe2a0", "#ffd98a", 3.0, "#ffeccb", "#d8a878", 1.6, 0.04, 70, 270, 0.55, 16.5],
-  [9.2, "#5d7fc4", "#ffb072", "#ffae62", 2.8, "#ffd3b8", "#b0708a", 1.45, 0.3, 62, 250, 0.42, 18.0],
-  [10.0, "#5a4fa0", "#f77f7a", "#ff8f6a", 2.2, "#e8a8c4", "#74508a", 1.35, 0.7, 60, 240, 0.4, 18.75],
-  [11.0, "#2a2064", "#9a5298", "#b9a4ff", 1.6, "#9a8ce0", "#553c7c", 1.6, 1, 60, 240, 0.7, 19.75],
-  [12.0, "#150f3c", "#4c378c", "#aab0ff", 1.5, "#8482da", "#443470", 1.55, 1, 60, 240, 0.7, 21.5]
+  [8.0, "#48b0e4", "#e2f2e6", "#fff4d6", 3.0, "#e8f5ff", "#c9cf9a", 1.7, 0, 80, 300, 0.85, 14.0],
+  [9.2, "#6cb7dc", "#ffe2a0", "#ffd98a", 3.0, "#ffeccb", "#d8a878", 1.6, 0.04, 70, 270, 0.55, 16.5],
+  [10.2, "#5d7fc4", "#ffb072", "#ffae62", 2.8, "#ffd3b8", "#b0708a", 1.45, 0.3, 62, 250, 0.42, 18.0],
+  [11.0, "#5a4fa0", "#f77f7a", "#ff8f6a", 2.2, "#e8a8c4", "#74508a", 1.35, 0.7, 60, 240, 0.4, 18.75],
+  [12.0, "#2a2064", "#9a5298", "#b9a4ff", 1.6, "#9a8ce0", "#553c7c", 1.6, 1, 60, 240, 0.7, 19.75],
+  [13.0, "#150f3c", "#4c378c", "#aab0ff", 1.5, "#8482da", "#443470", 1.55, 1, 60, 240, 0.7, 21.5]
 ].map((k) => ({ at: k[0], c: [k[1], k[2], k[3], k[5], k[6]].map((h) => new THREE.Color(h)), n: [k[4], k[7], k[8], k[9], k[10], k[11], k[12]] }));
 
 function dayAt(p) {
@@ -176,7 +176,8 @@ const SHOTS = [
   { h: 7.6, w: 31, tall: 23, el: 0.2, yaw: 0.14, out: 13 },
   { h: 6.9, w: 33, tall: 21, el: 0.17, yaw: -0.12, out: 13 },
   { h: 8.2, w: 34, tall: 23, el: 0.15, yaw: 0.14, out: 13 },
-  { h: 7.7, w: 27, tall: 24, el: 0.22, yaw: -0.2, out: 13 },
+  { h: 5.4, w: 33, tall: 19, el: 0.2, yaw: -0.16, out: 13 },
+  { h: 7.7, w: 27, tall: 24, el: 0.22, yaw: 0.2, out: 13 },
   { h: 5.4, w: 31, tall: 18, el: 0.25, yaw: -0.24, out: 13 },
   { h: 9.8, w: 29, tall: 28, el: 0.22, yaw: 0.26, out: 13 },
   { h: 5.4, w: 28, tall: 18, el: 0.24, yaw: -0.2, out: 13 },
@@ -409,7 +410,7 @@ export function createCity(canvas, options = {}) {
   pools.forEach((a, i) => poolMesh.setMatrixAt(i, new THREE.Matrix4().setPosition(a.x, 0.36, a.z)));
   poolMesh.frustumCulled = false; scene.add(poolMesh);
 
-  /* ----- the twelve places ----- */
+  /* ----- the thirteen places ----- */
   const OFF = 18; // how far a plot's centre sits from the road
   const places = [];
   const group = (i) => { const g = new THREE.Group(); g.applyMatrix4(frameAt(i / PLACES, OFF)); scene.add(g); return g; };
@@ -677,9 +678,60 @@ export function createCity(canvas, options = {}) {
     });
   }
 
-  // 7. visual search: photograph one thing, and everything like it steps forward
+  // 7. Duneline: a sand dune in the middle of town, cut like a contour map. The car on it gains parts, then its body thins into contour lines
   {
-    const g = plot(7, "#f0cdb8", 30), near = close(7);
+    const g = plot(7, "#e9b27c", 31, 21), near = close(7), ink = "#1d1226", red = "#b3202c", Z = 1.6;
+    const blob = (rx, rz, wob, seed, n = 40) => Array.from({ length: n }, (_, i) => { const a = i / n * TAU, r = 1 + wob * Math.sin(3 * a + seed) + wob * 0.6 * Math.sin(5 * a + seed * 2); return [Math.cos(a) * rx * r, Math.sin(a) * rz * r]; });
+    const plate = (k, rx, rz, h, x, y, z, c, wob, seed) => k.slab(blob(rx, rz, wob, seed), h, x, y + h / 2, z, c, { rx: -Math.PI / 2 });
+    const SAND = ["#6d2f5b", "#7f365e", "#93405f", "#a84c5e", "#bd5a59", "#cf6b53", "#de7f4f", "#ea9550", "#f3ac59", "#f8c06a", "#fbd07f"];
+    // three dunes in stacked sheets, the tall one leaning like sand in the wind
+    const hue = (f) => { const q = f * (SAND.length - 1), a = Math.min(SAND.length - 2, Math.floor(q)); return "#" + new THREE.Color(SAND[a]).lerp(new THREE.Color(SAND[a + 1]), q - a).getHexString(); };
+    const dune = (rx, rz, x, z, n, h, lean, seed) => { for (let i = 0; i < n; i++) { const f = i / n, s = Math.pow(1 - f, 0.86); plate(solid, rx * s, rz * s * (1 - f * 0.35), h, x + lean * f * f * 1.1 + Math.sin(f * 4 + seed) * 0.5, 0.3 + i * h, z - f * 0.9, hue(f * (n * h > 8 ? 1 : 0.8)), 0.05 * (1 - f * 0.5), seed + f * 1.6); } };
+    dune(13, 5.4, -1.6, -5.2, 20, 0.52, -6.5, 1);
+    dune(8.4, 4.2, 8, -5, 13, 0.5, 4.2, 3);
+    for (let i = 0; i < 6; i++) plate(ground, 13.6 - i * 1.25, 6.9 - i * 0.62, 0.05, 0, 0.3 + i * 0.05, Z + 0.3, ["#e3a673", "#efbd8b"][i % 2], 0.02, 2 + i * 0.3);
+    const sun = new THREE.Mesh(new THREE.CircleGeometry(4.6, 40), new THREE.MeshBasicMaterial({ color: "#ffd678", fog: false })); sun.position.set(5.4, 8.6, -9.4); g.add(sun);
+    // the car, one sheet at a time. `thin` squeezes every sheet towards its middle, which leaves the contour lines
+    const LOW = 0.85, TOP = 6.15, N = 17, T = (TOP - LOW) / N, WX = 4.05, WR = 1.42, car = new THREE.Group(), at = (y, list) => { for (let i = 1; i < list.length; i++) if (y <= list[i][0]) return lerp(list[i - 1][1], list[i][1], clamp((y - list[i - 1][0]) / (list[i][0] - list[i - 1][0]), 0, 1)); return list[list.length - 1][1]; };
+    const nose = (y) => at(y, [[0.8, 6.0], [1.3, 6.5], [2.9, 6.55], [3.55, 6.15], [3.6, 3.1], [5.8, 1.15], [6.2, 0.8]]), tail = (y) => at(y, [[0.8, -6.1], [1.4, -6.45], [3.6, -6.4], [5.8, -5.55], [6.2, -5.2]]), half = (y) => at(y, [[0.8, 2.85], [1.4, 3.05], [3.4, 3.05], [3.65, 2.85], [5.7, 2.45], [6.2, 2.2]]);
+    const pos = [], nor = [], col = [], slim = [], line = [], keep = (k, y, fill) => { pos.push(...k.pos); nor.push(...k.nor); col.push(...k.col); for (let j = 0; j < k.pos.length; j += 3) { const c = lin(fill ? ink : y < 1.5 ? "#c9546a" : "#ff9c68"); line.push(c[0], c[1], c[2]); if (fill) slim.push(3.2, 2.2, 0); else slim.push(k.pos[j], y + (k.pos[j + 1] - y) * 0.2, k.pos[j + 2]); } };
+    for (let i = 0; i < N; i++) { // each sheet is an outline, plus a filling that vanishes when the car opens up
+      const y0 = LOW + i * T, y = y0 + T / 2, rim = new Kit(), fill = new Kit(), w = half(y), a = tail(y), b = nose(y), glass = y > 3.62 && i < N - 2, c = y < 1.5 ? "#2b2430" : glass ? "#352c4a" : red, box = (k, x0, x1, z0, z1, cc = c) => { if (x1 - x0 > 0.04) k.box(x1 - x0, T, z1 - z0, (x0 + x1) / 2, y0, (z0 + z1) / 2, cc); };
+      const cut = Math.abs(y - WR) < 1.8 ? Math.sqrt(1.8 * 1.8 - (y - WR) ** 2) : 0, spans = cut ? [[a, -WX - cut], [-WX + cut, WX - cut], [WX + cut, b]] : [[a, b]];
+      for (const [x0, x1] of spans) for (const s of [-1, 1]) box(rim, x0, x1, s > 0 ? w - 0.34 : -w, s > 0 ? w : 0.34 - w); box(rim, a, a + 0.34, 0.34 - w, w - 0.34); box(rim, b - 0.34, b, 0.34 - w, w - 0.34); box(fill, a + 0.34, b - 0.34, 1.7 - w, w - 1.7, cut ? ink : c); if (!cut) for (const s of [-1, 1]) box(fill, a + 0.34, b - 0.34, s > 0 ? w - 1.7 : 0.34 - w, s > 0 ? w - 0.34 : 1.7 - w);
+      if (cut) for (const [x0, x1] of spans) for (const s of [-1, 1]) box(fill, Math.max(x0, a + 0.34), Math.min(x1, b - 0.34), s > 0 ? w - 1.7 : 0.34 - w, s > 0 ? w - 0.34 : 1.7 - w);
+      if (glass) for (const s of [-1, 1]) for (const x of [a + 0.35, -1.7, b - 0.32]) fill.box(0.42, T, 0.1, x, y0, s * w, red);
+      keep(rim, y, false); keep(fill, y, true);
+    }
+    const geo = new THREE.BufferGeometry(); geo.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); geo.setAttribute("normal", new THREE.Float32BufferAttribute(nor, 3)); geo.setAttribute("color", new THREE.Float32BufferAttribute(col, 3)); geo.morphAttributes.position = [new THREE.Float32BufferAttribute(slim, 3)]; geo.morphAttributes.color = [new THREE.Float32BufferAttribute(line, 3)];
+    const body = new THREE.Mesh(geo, solidMat); body.castShadow = true; body.receiveShadow = true; car.add(body);
+    car.add(mesh((k) => { // what the lines uncover
+      for (const x of [0.2, -3.2]) for (const s of [-1, 1]) { k.box(1.5, 0.5, 1.7, x, 2.2, s * 1.25, "#f3e3cf"); k.box(0.5, 2.1, 1.7, x - 0.85, 2.5, s * 1.25, "#f3e3cf", { rz: 0.16 }); k.box(0.4, 0.55, 0.9, x - 1.15, 4.65, s * 1.25, "#f3e3cf"); }
+      k.box(2.3, 1.5, 2.8, 4.4, 1.7, 0, "#f3a24c"); for (let i = 0; i < 4; i++) k.box(0.28, 0.24, 2.2, 3.6 + i * 0.52, 3.2, 0, "#ffd9a0"); k.box(0.5, 0.7, 4.4, 2.4, 3, 0, ink); k.add(unit("ring", () => new THREE.TorusGeometry(1, 0.17, 8, 26)), "#f3e3cf", 1.8, 3.6, 1.25, 0.6, 0.6, 0.6, { ry: Math.PI / 2 });
+    }));
+    car.add(mesh((k) => { // bumper, lamps' housings, mirrors
+      k.box(0.3, 1.15, 5, 6.5, 1.05, 0, "#8f8a98"); k.box(0.34, 0.75, 4.2, 6.52, 1.22, 0, ink); k.box(0.2, 0.62, 5.6, 6.5, 2.42, 0, ink); for (const s of [-1, 1]) { k.box(0.5, 0.5, 0.75, 2.75, 3.75, s * 3.2, red); k.box(0.16, 0.5, 0.9, -6.5, 2.5, s * 2.4, "#ff5a3c"); }
+    }), mesh((k) => { for (const s of [-1, 1]) { k.box(0.16, 0.16, 1.7, 6.66, 2.86, s * 1.85, C.white); for (let i = 0; i < 3; i++) k.box(0.16, 0.3, 0.36, 6.66, 2.46, s * (1.5 + i * 0.5), "#fff1c9"); } }, glowMat, false));
+    const wheels = [], hub = (fancy) => mesh((k) => { k.cyl(WR, WR, 0.95, 0, -0.475, 0, "#1a1720", { seg: 22 }); k.cyl(0.95, 0.95, 1, 0, -0.5, 0, fancy ? ink : "#77727f", { seg: 18 }); if (fancy) for (let i = 0; i < 5; i++) { const a = i / 5 * TAU; k.box(1, 1.04, 0.26, Math.cos(a) * 0.46, -0.52, -Math.sin(a) * 0.46, "#e9e4ee", { ry: a }); } else for (let i = 0; i < 6; i++) k.cyl(0.13, 0.13, 1.03, Math.cos(i / 6 * TAU) * 0.6, -0.515, Math.sin(i / 6 * TAU) * 0.6, ink, { seg: 8 }); });
+    for (const x of [-WX, WX]) for (const s of [-1, 1]) { const w = new THREE.Group(), plain = hub(false), alloy = hub(true); w.add(plain, alloy); w.rotation.x = Math.PI / 2; w.position.set(x, WR, s * 2.62); car.add(w); wheels.push({ plain, alloy }); }
+    const rails = mesh((k) => { for (const s of [-1, 1]) { k.box(4.8, 0.2, 0.22, -2.4, 0.42, s * 1.95, "#e9e4ee"); for (const x of [-4.6, -0.2]) k.box(0.4, 0.45, 0.22, x, 0, s * 1.95, "#e9e4ee"); } }), sunroof = mesh((k) => k.box(3.9, 0.1, 3, -2.2, 0, 0, C.glass)), fogs = mesh((k) => { for (const s of [-1, 1]) k.box(0.2, 0.34, 0.6, 6.62, 1.4, s * 2.65, "#ffe08a"); }, glowMat, false); car.add(rails, sunroof, fogs);
+    car.position.set(0, 0.6, Z); g.add(car);
+    const dust = Array.from({ length: 9 }, (_, i) => { const m = mesh((k) => k.ball(0.34, 0, 0, 0, "#fbd9ab", { d: 0 }), solidMat, false); g.add(m); return { m, i }; });
+    for (const [x, z] of [[-10.4, 5.6], [-9.1, 6.2], [9.4, 6.3], [10.9, 5.4]]) person(solid, x, z, 0.4, pick(SHIRTS), 1.3);
+    palm(-13.8, 3.4, 1.25); palm(13.6, 1.6, 1.1); tree(14.2, 8.2, 1.05, 4); tree(-14.2, 8.4, 1, 2);
+    let clock = 0; const LOOP = 15, pop = (a) => { const f = clamp((clock - a) / 0.45, 0, 1); return clock > LOOP - 0.6 ? 1 - smooth(LOOP - 0.6, LOOP - 0.15, clock) : f === 1 ? 1 : f * (1 + Math.sin(f * Math.PI) * 0.45); };
+    ticks.push((t, dt) => {
+      clock = mod(clock + dt * lerp(0.6, 1, near()), LOOP); const a = pop(1.4), f = pop(2.6), r = pop(3.8), s = pop(5), open = smooth(6.8, 8, clock) * (1 - smooth(12, 13, clock));
+      for (const w of wheels) { w.alloy.visible = a > 0.02; w.plain.visible = a < 0.6; w.alloy.scale.setScalar(Math.max(0.01, a)); w.alloy.rotation.y = (1 - Math.min(1, a)) * 4; }
+      fogs.visible = f > 0.05; rails.visible = r > 0.02; rails.scale.setScalar(Math.max(0.01, r)); rails.position.y = TOP + (1 - Math.min(1, r)) * 2.5; sunroof.visible = s > 0.02; sunroof.scale.set(Math.max(0.01, s), 1, Math.max(0.01, s)); sunroof.position.y = TOP - 0.02 + (1 - Math.min(1, s)) * 1.6;
+      body.morphTargetInfluences[0] = open; car.rotation.y = -0.98 + Math.sin(t * 0.35) * 0.24;
+      for (const d of dust) { const q = mod(t * 0.16 + d.i / 9, 1); d.m.position.set(lerp(-14, 14, q), 1 + Math.sin(q * 9 + d.i * 2) * 0.8 + d.i % 3 * 1.4, -1.5 + (d.i % 4) * 2.3); d.m.scale.setScalar(Math.sin(q * Math.PI) * (0.5 + (d.i % 3) * 0.3) + 0.01); }
+    });
+  }
+
+  // 8. visual search: photograph one thing, and everything like it steps forward
+  {
+    const g = plot(8, "#f0cdb8", 30), near = close(8);
     solid.box(19, 11.4, 6, 0, 0.3, -5, "#ff8f6b"); solid.box(19.6, 0.5, 6.6, 0, 11.7, -5, C.white); solid.box(19.6, 0.4, 6.6, 0, 3.2, -5, C.white);
     lit.box(7.4, 2.3, 0.14, -5, 0.5, -1.98, C.glass); lit.box(7.4, 2.3, 0.14, 5, 0.5, -1.98, C.glass); solid.box(1.8, 2.5, 0.16, 0, 0.35, -1.98, C.ink); awning(-5, 3, -1.4, 8.4, 1.5, C.white, C.pink); awning(5, 3, -1.4, 8.4, 1.5, C.white, C.pink);
     const shoe = (k) => { k.slab([[-0.75, 0], [0.8, 0], [0.8, 0.28], [0.25, 0.5], [-0.05, 0.9], [-0.7, 0.95]], 0.5, 0, -0.45, 0, C.blue); k.box(1.62, 0.14, 0.56, 0.02, -0.55, 0, C.white); };
@@ -698,10 +750,10 @@ export function createCity(canvas, options = {}) {
     ticks.push((t, dt) => { const T = 3.6, n = Math.floor(t / T), f = t - n * T, want = [0, 2, 1, 3][n % 4]; flash.material.opacity = f < 0.28 ? (1 - f / 0.28) * 0.95 : 0; items.forEach((o) => { const hit = o.kind === want && f > 0.18 && f < T - 0.35; o.on = damp(o.on, hit ? 1 : 0, 9, dt); o.m.position.z = -1.3 + o.on * 1.5; o.m.scale.setScalar(1 + o.on * 0.5); o.m.rotation.y = o.on * Math.sin(t * 2.2) * 0.7; o.halo.material.opacity = o.on * 0.95; }); glassG.rotation.z = Math.sin(t * 0.9) * 0.07; });
   }
 
-  // 8. price prediction: a street of towers that is really a price chart; three models vote on the last ones.
+  // 9. price prediction: a street of towers that is really a price chart; three models vote on the last ones.
   // options.street holds the visitor's own prices, if they drew some on the price page: ten past, three guesses, each 0 to 10
   {
-    const g = plot(8, "#e8d6a8", 32), near = close(8);
+    const g = plot(9, "#e8d6a8", 32), near = close(9);
     const own = options.street?.map((v) => 1.4 + v * 0.84), hist = own?.slice(0, 10) || [6.6, 7.4, 6.9, 8.4, 9.3, 8.6, 7.6, 6.2, 5.6, 6.1], xs = (i) => -13 + i * 2.05;
     hist.forEach((h, i) => { const c = ["#2fa39a", "#46b5a4"][i % 2]; solid.box(1.75, h, 3.4, xs(i), 0.3, -4.6, c); solid.box(1.95, 0.25, 3.6, xs(i), 0.3 + h, -4.6, C.white); for (let y = 0.9; y < h - 0.5; y += 1.15) for (const s of [-0.42, 0.42]) win(0.5, 0.65, 0.12, xs(i) + s, y, -2.88); });
     const votes = [C.pink, C.yellow, C.blue].map((c, i) => { const m = mesh((k) => { k.box(1.75, 1, 3.4, 0, 0, 0, c); }); m.position.set(xs(10 + i) + 0.35, 0.3, -4.6); g.add(m); const cap = mesh((k) => k.box(1.95, 0.25, 3.6, 0, 0, 0, C.white)); g.add(cap); return { m, cap }; });
@@ -718,9 +770,9 @@ export function createCity(canvas, options = {}) {
     });
   }
 
-  // 9. CommandOS: the CEO's tower sends work over three bridges and gets answers back
+  // 10. CommandOS: the CEO's tower sends work over three bridges and gets answers back
   {
-    const g = plot(9, "#cfd6e6", 31), near = close(9);
+    const g = plot(10, "#cfd6e6", 31), near = close(10);
     const tower = (x, z, w, h, c, d = w) => { solid.box(w, h, d, x, 0.3, z, c); solid.box(w + 0.4, 0.4, d + 0.4, x, h + 0.3, z, C.white); const cols = Math.floor(w / 1.15); for (let y = 1.2; y < h - 0.8; y += 1.5) for (let i = 0; i < cols; i++) { const o = (i + 0.5 - cols / 2) * (w / cols); win(0.78, 1, 0.12, x + o, y, z + d / 2); win(0.12, 1, 0.78, x + w / 2, y, z + o * d / w); win(0.12, 1, 0.78, x - w / 2, y, z + o * d / w); } };
     tower(0, -4, 6.4, 18, "#5b3f9e"); solid.box(4, 1.6, 4, 0, 18.7, -4, "#4b338a");
     solid.cyl(1.7, 1.5, 1, 0, 20.3, -4, C.yellow, { seg: 10 }); for (let i = 0; i < 5; i++) { const a = (i / 5) * TAU; solid.cyl(0.02, 0.46, 1.2, Math.cos(a) * 1.35, 21.2, -4 + Math.sin(a) * 1.35, C.yellow, { seg: 6 }); glow.ball(0.2, Math.cos(a) * 1.35, 22.5, -4 + Math.sin(a) * 1.35, C.pink, { d: 1 }); }
@@ -734,10 +786,10 @@ export function createCity(canvas, options = {}) {
     ticks.push((t) => balls.forEach((o) => { const T = 4.4, f = mod(t + o.j * 0.32 - o.i * 0.12, T) / T, a = hub[o.i], b = top[o.i], k = f < 0.36 ? smooth(0, 0.36, f) : f < 0.52 ? 1 : f < 0.88 ? 1 - smooth(0.52, 0.88, f) : 0; o.m.visible = (f > 0.01 && f < 0.36) || (f > 0.52 && f < 0.88); o.m.position.set(lerp(a[0], b[0], k), a[2] + 0.75 + Math.sin(k * Math.PI) * 0.5, lerp(a[1], b[1], k)); }));
   }
 
-  // 10. heart-rate monitor: a hospital whose heart beats at 72, or at your own pulse once you have measured it
+  // 11. heart-rate monitor: a hospital whose heart beats at 72, or at your own pulse once you have measured it
   {
     let ph = 0;
-    const g = plot(10, "#dfe6ea", 30), near = close(10);
+    const g = plot(11, "#dfe6ea", 30), near = close(11);
     solid.box(18, 8.4, 6.4, -1, 0.3, -4.6, C.white); solid.box(18.6, 0.5, 7, -1, 8.7, -4.6, C.red); solid.box(6.4, 5, 5.6, 10.8, 0.3, -4.4, "#f6cfd6"); solid.box(6.8, 0.4, 6, 10.8, 5.3, -4.4, C.white);
     for (let i = 0; i < 9; i++) { win(1.2, 1.2, 0.14, -9 + i * 2, 3.35, -1.36); if (Math.abs(i - 4) > 0.5) win(1.2, 1.5, 0.14, -9 + i * 2, 0.9, -1.36); } for (let i = 0; i < 3; i++) for (let j = 0; j < 2; j++) win(1.2, 1.1, 0.14, 9 + i * 1.8, 1 + j * 2, -1.56);
     solid.box(2.6, 2.5, 0.2, -1, 0.35, -1.3, C.ink); solid.box(4.6, 0.3, 2.6, -1, 3, -0.2, C.red); for (const s of [-1, 1]) solid.cyl(0.12, 0.12, 2.7, -1 + s * 2, 0.3, 0.9, C.white, { seg: 8 });
@@ -759,9 +811,9 @@ export function createCity(canvas, options = {}) {
     });
   }
 
-  // 11. Braille to speech: a library whose windows spell "hello", or whatever the visitor wrote on the Braille page
+  // 12. Braille to speech: a library whose windows spell "hello", or whatever the visitor wrote on the Braille page
   {
-    const g = plot(11, "#d9cfe4", 31), near = close(11);
+    const g = plot(12, "#d9cfe4", 31), near = close(12);
     const stone = "#f6e2c4", trim = "#fff6e6"; for (let i = 0; i < 3; i++) solid.box(24 - i, 0.3, 9.6 - i * 0.9, 0, 0.3 + i * 0.3, -3.6, "#e2d3bb");
     solid.box(21, 3.6, 6, 0, 1.2, -4.8, stone); lit.box(18.6, 2.5, 0.12, 0, 1.4, -1.8, C.glass); for (let i = 0; i < 9; i++) solid.cyl(0.32, 0.38, 3.3, -9.6 + i * 2.4, 1.2, -0.9, trim, { seg: 10 });
     solid.box(22, 0.7, 7.6, 0, 4.7, -4.2, trim); solid.box(21, 7.2, 6, 0, 5.4, -4.8, "#8a5cc4"); solid.box(22, 0.6, 7, 0, 12.6, -4.8, trim); solid.slab([[-7, 0], [7, 0], [0, 2.4]], 5.6, 0, 13.2, -4.8, stone); solid.cyl(0.8, 0.8, 0.2, 0, 13.95, -1.95, C.yellow, { seg: 14, rx: Math.PI / 2 });
@@ -867,7 +919,7 @@ export function createCity(canvas, options = {}) {
   addKit(ground, solidMat, false, true); addKit(solid, solidMat, true, true); addKit(lit, windowMat, false, true); addKit(dark, solidMat, false, true); const glowMesh = addKit(glow, glowMat, false, false);
 
   /* ----- things you can click ----- */
-  const hits = []; for (let i = 0; i < PLACES; i++) { const m = new THREE.Mesh(new THREE.BoxGeometry(27, i === 9 ? 20 : i === 4 || i === 5 || i === 6 ? 15 : 12, 17)); m.applyMatrix4(frameAt(i / PLACES, OFF)); m.translateY(i === 9 ? 10 : i === 4 || i === 5 || i === 6 ? 7.5 : 6); m.userData.stop = i; m.updateMatrixWorld(); hits.push(m); }
+  const hits = []; for (let i = 0; i < PLACES; i++) { const m = new THREE.Mesh(new THREE.BoxGeometry(27, i === 10 ? 20 : i === 4 || i === 5 || i === 6 ? 15 : 12, 17)); m.applyMatrix4(frameAt(i / PLACES, OFF)); m.translateY(i === 10 ? 10 : i === 4 || i === 5 || i === 6 ? 7.5 : 6); m.userData.stop = i; m.updateMatrixWorld(); hits.push(m); }
   const autoHit = new THREE.Mesh(new THREE.BoxGeometry(5, 4, 3.4)); autoHit.userData.auto = true;
   const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
 
