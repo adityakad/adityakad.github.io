@@ -59,3 +59,8 @@ few percent.
   and lowest prices, and a human-readable `suggestion_logic` string saying which models drove
   the answer.
 - **Reproducible:** fixed random seeds, so the same input always gives the same suggestion.
+
+## What came next
+
+Nobody ever checked whether the suggested price came. So I later built [Blink]({{ '/projects/blink/' | relative_url }})
+on my own, with new code and public data. It's tested on 450,261 real buying decisions.

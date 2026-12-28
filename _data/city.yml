@@ -60,6 +60,17 @@ rummage:
   words: rummage search semantic vector embeddings clip onnx bm25 typo spelling spell correction machine learning ml vision image photo drawing shop shopping amazon webgl evals tests try live demo play personal
   uses: [Python, CLIP, FastAPI, JavaScript, GitHub Actions]
 
+blink:
+  name: Blink
+  sub: Wait for Thursday
+  place: The corner shop
+  color: "#c4122f"
+  shade: "#5f0616"
+  line: Pick a supermarket product and find out if a lower price is likely to come. Then go back in time and check.
+  why: They've waited all week. On Thursday the label blinks, the price drops, and off goes the trolley.
+  words: blink price prices tracker buy wait deal sale discount supermarket grocery shopping forecasting forecast time series machine learning ml neural network pytorch data science e-paper canvas evals tests try live demo play personal
+  uses: [Python, PyTorch, JavaScript, GitHub Actions]
+
 visual-search:
   name: Product search
   sub: Shop with a photo

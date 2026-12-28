@@ -1,10 +1,10 @@
-/* A toy Bengaluru. One ring road, eleven places: the ADITYA sign, then one building per project.
+/* A toy Bengaluru. One ring road, twelve places: the ADITYA sign, then one building per project.
    Everything is built from code at load time: no models, no textures except painted signs. */
 import * as THREE from "three";
 import { DOTS } from "./braille-core.js";
 
 const TAU = Math.PI * 2;
-const PLACES = 11;
+const PLACES = 12;
 const lerp = (a, b, t) => a + (b - a) * t;
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const smooth = (a, b, v) => { const t = clamp((v - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
@@ -99,7 +99,7 @@ class Kit {
 const ROAD = (() => {
   const N = 1440, xs = [], zs = [], len = [0];
   for (let i = 0; i <= N; i++) {
-    const a = (i / N) * TAU, r = 64 + 3 * Math.sin(3 * a + 0.6) + 2 * Math.sin(2 * a + 2);
+    const a = (i / N) * TAU, r = 70 + 3 * Math.sin(3 * a + 0.6) + 2 * Math.sin(2 * a + 2);
     xs.push(Math.cos(a) * r); zs.push(Math.sin(a) * r);
     if (i) len.push(len[i - 1] + Math.hypot(xs[i] - xs[i - 1], zs[i] - zs[i - 1]));
   }
@@ -152,12 +152,12 @@ const DAY = [
   [0.0, "#6fc3e8", "#ffdcc4", "#ffe2b8", 2.7, "#dff0ff", "#e6b89a", 1.75, 0, 62, 250, 0.62, 7.0],
   [1.0, "#5bbdea", "#ffe6cf", "#fff0d2", 2.9, "#e2f3ff", "#cfc09a", 1.75, 0, 70, 280, 0.75, 8.5],
   [2.5, "#3aa9e6", "#cfeef5", "#fff8e6", 3.0, "#e6f6ff", "#b9cf9a", 1.8, 0, 80, 300, 0.95, 11.5],
-  [6.0, "#48b0e4", "#e2f2e6", "#fff4d6", 3.0, "#e8f5ff", "#c9cf9a", 1.7, 0, 80, 300, 0.85, 14.0],
-  [7.2, "#6cb7dc", "#ffe2a0", "#ffd98a", 3.0, "#ffeccb", "#d8a878", 1.6, 0.04, 70, 270, 0.55, 16.5],
-  [8.2, "#5d7fc4", "#ffb072", "#ffae62", 2.8, "#ffd3b8", "#b0708a", 1.45, 0.3, 62, 250, 0.42, 18.0],
-  [9.0, "#5a4fa0", "#f77f7a", "#ff8f6a", 2.2, "#e8a8c4", "#74508a", 1.35, 0.7, 60, 240, 0.4, 18.75],
-  [10.0, "#2a2064", "#9a5298", "#b9a4ff", 1.6, "#9a8ce0", "#553c7c", 1.6, 1, 60, 240, 0.7, 19.75],
-  [11.0, "#150f3c", "#4c378c", "#aab0ff", 1.5, "#8482da", "#443470", 1.55, 1, 60, 240, 0.7, 21.5]
+  [7.0, "#48b0e4", "#e2f2e6", "#fff4d6", 3.0, "#e8f5ff", "#c9cf9a", 1.7, 0, 80, 300, 0.85, 14.0],
+  [8.2, "#6cb7dc", "#ffe2a0", "#ffd98a", 3.0, "#ffeccb", "#d8a878", 1.6, 0.04, 70, 270, 0.55, 16.5],
+  [9.2, "#5d7fc4", "#ffb072", "#ffae62", 2.8, "#ffd3b8", "#b0708a", 1.45, 0.3, 62, 250, 0.42, 18.0],
+  [10.0, "#5a4fa0", "#f77f7a", "#ff8f6a", 2.2, "#e8a8c4", "#74508a", 1.35, 0.7, 60, 240, 0.4, 18.75],
+  [11.0, "#2a2064", "#9a5298", "#b9a4ff", 1.6, "#9a8ce0", "#553c7c", 1.6, 1, 60, 240, 0.7, 19.75],
+  [12.0, "#150f3c", "#4c378c", "#aab0ff", 1.5, "#8482da", "#443470", 1.55, 1, 60, 240, 0.7, 21.5]
 ].map((k) => ({ at: k[0], c: [k[1], k[2], k[3], k[5], k[6]].map((h) => new THREE.Color(h)), n: [k[4], k[7], k[8], k[9], k[10], k[11], k[12]] }));
 
 function dayAt(p) {
@@ -175,7 +175,8 @@ const SHOTS = [
   { h: 2.2, w: 31, tall: 17, el: 0.47, yaw: -0.2, out: 14 },
   { h: 7.6, w: 31, tall: 23, el: 0.2, yaw: 0.14, out: 13 },
   { h: 6.9, w: 33, tall: 21, el: 0.17, yaw: -0.12, out: 13 },
-  { h: 7.7, w: 27, tall: 24, el: 0.22, yaw: 0.2, out: 13 },
+  { h: 8.2, w: 34, tall: 23, el: 0.15, yaw: 0.14, out: 13 },
+  { h: 7.7, w: 27, tall: 24, el: 0.22, yaw: -0.2, out: 13 },
   { h: 5.4, w: 31, tall: 18, el: 0.25, yaw: -0.24, out: 13 },
   { h: 9.8, w: 29, tall: 28, el: 0.22, yaw: 0.26, out: 13 },
   { h: 5.4, w: 28, tall: 18, el: 0.24, yaw: -0.2, out: 13 },
@@ -408,7 +409,7 @@ export function createCity(canvas, options = {}) {
   pools.forEach((a, i) => poolMesh.setMatrixAt(i, new THREE.Matrix4().setPosition(a.x, 0.36, a.z)));
   poolMesh.frustumCulled = false; scene.add(poolMesh);
 
-  /* ----- the eleven places ----- */
+  /* ----- the twelve places ----- */
   const OFF = 18; // how far a plot's centre sits from the road
   const places = [];
   const group = (i) => { const g = new THREE.Group(); g.applyMatrix4(frameAt(i / PLACES, OFF)); scene.add(g); return g; };
@@ -636,9 +637,49 @@ export function createCity(canvas, options = {}) {
     });
   }
 
-  // 6. visual search: photograph one thing, and everything like it steps forward
+  // 6. Blink: a shop in black, white and red. The label on the roof goes through the week, and on Thursday the price drops
   {
-    const g = plot(6, "#f0cdb8", 30), near = close(6);
+    const g = plot(6, "#d6d3cb", 31, 21), near = close(6), ink = "#17161c", paper = "#efeee6", red = "#c4122f", grey = "#8d8b86", Z = -4.2;
+    for (let i = 0; i < 15; i++) for (let j = 0; j < 6; j++) if ((i + j) % 2) ground.box(2, 0.03, 2, -14 + i * 2, 0.3, 1.2 + j * 1.6 - 0.4, "#bdbab2");
+    solid.box(25, 9.4, 5, 0, 0.3, Z - 1.4, ink); solid.box(25.6, 0.5, 5.8, 0, 9.7, Z - 1.2, paper); solid.box(24, 8.6, 0.2, 0, 0.8, Z + 1.15, paper);
+    for (const x of [-12.4, 12.4]) solid.box(0.9, 9.4, 4.4, x, 0.3, Z + 1.3, ink);
+    for (const y of [0.3, 4.95]) { solid.box(24.2, 0.55, 3.5, 0, y, Z + 2, y < 1 ? ink : grey); solid.box(24.2, 0.95, 0.16, 0, y - 0.25 + (y < 1 ? 0.25 : 0), Z + 3.82, ink); }
+    // goods: the shapes on Blink's own shelf, five times the size of a person
+    const can = (k, x, y, a, b) => { k.cyl(1.05, 1.05, 2.7, x, y, Z + 2, a, { seg: 18 }); k.cyl(1.08, 1.08, 1.1, x, y + 0.75, Z + 2, b, { seg: 18 }); k.cyl(0.95, 1.05, 0.14, x, y + 2.7, Z + 2, grey, { seg: 18 }); };
+    const bottle = (k, x, y, a, b) => { k.cyl(0.85, 0.85, 2, x, y, Z + 2, a, { seg: 16 }); k.cyl(0.88, 0.88, 1, x, y + 0.5, Z + 2, b, { seg: 16 }); k.cyl(0.32, 0.85, 0.85, x, y + 2, Z + 2, a, { seg: 16 }); k.cyl(0.32, 0.32, 0.4, x, y + 2.85, Z + 2, a, { seg: 12 }); k.cyl(0.38, 0.38, 0.4, x, y + 3.25, Z + 2, red, { seg: 12 }); };
+    const carton = (k, x, y, a, b) => { k.box(1.8, 2.5, 1.7, x, y, Z + 2, a); k.box(1.84, 0.95, 1.74, x, y + 0.7, Z + 2, b); k.slab([[-0.85, 0], [0.85, 0], [0, 0.85]], 1.8, x, y + 2.5, Z + 2, a, { ry: Math.PI / 2 }); k.box(1.8, 0.3, 0.12, x, y + 3.25, Z + 2, b); };
+    const packet = (k, x, y, a, b) => { k.box(2.1, 3.3, 1.3, x, y, Z + 2, a); for (let i = 0; i < 4; i++) k.box(0.27, 0.95, 1.34, x - 0.78 + i * 0.52, y + 0.15, Z + 2, b); k.box(2.14, 0.85, 1.34, x, y + 1.7, Z + 2, b); };
+    const jar = (k, x, y, a, b) => { k.cyl(1, 1, 2, x, y, Z + 2, a, { seg: 16 }); k.cyl(1.03, 1.03, 0.95, x, y + 0.5, Z + 2, b, { seg: 16 }); k.cyl(0.8, 1, 0.3, x, y + 2, Z + 2, a, { seg: 16 }); k.cyl(0.92, 0.92, 0.55, x, y + 2.3, Z + 2, b, { seg: 16 }); };
+    const fruit = (k, x, y) => { for (const [a, b, c] of [[-0.95, 0, red], [0.95, 0, paper], [0, 0, grey], [-0.48, 1.05, paper], [0.5, 1.05, red], [0, 2.05, red]]) { k.ball(0.62, x + a, y + 0.6 + b * 0.92, Z + 2.3, c, { d: 2 }); k.box(0.1, 0.24, 0.1, x + a, y + 1.16 + b * 0.92, Z + 2.3, ink); } };
+    const LOW = [[can, paper, red], [packet, ink, paper], [bottle, paper, ink], [fruit], [carton, paper, red], [jar, paper, ink], [packet, paper, red], [can, ink, paper]], HIGH = [[jar, paper, red], [carton, paper, ink], [can, red, paper], [bottle, ink, paper], [packet, red, paper], [fruit], [bottle, paper, red], [carton, ink, paper]];
+    [LOW, HIGH].forEach((row, r) => row.forEach(([what, a, b], i) => { const x = -10.4 + i * 2.97, y = r ? 5.5 : 0.85; what(solid, x, y, a, b); const ly = r ? 4.78 : 0.4; solid.box(1.9, 0.78, 0.1, x, ly, Z + 3.95, paper); solid.box(0.85, 0.34, 0.06, x - 0.32, ly + 0.32, Z + 4.01, ink); solid.box(1.9, 0.18, 0.06, x, ly, Z + 4.01, (i + r) % 3 ? ink : red); }));
+    // the label on the roof, drawn in dots like e-paper
+    const DAYS = ["Mon", "Tue", "Wed", "Thu"], face = paint(1024, 384, () => {}), pen = face.image.getContext("2d"); face.magFilter = THREE.LinearFilter;
+    const write = (day, flash) => {
+      const off = flash === 1 || flash === 3, bg = off ? ink : paper, fg = off ? paper : ink, sale = day === 3 && flash !== 1; pen.fillStyle = bg; pen.fillRect(0, 0, 1024, 384); if (flash === 2) { face.needsUpdate = true; return; }
+      pen.fillStyle = sale && !off ? red : fg; pen.textBaseline = "alphabetic"; pen.font = `800 330px ${FONT}`; const whole = sale ? "5" : "8"; pen.fillText(whole, 34, 300); const w = pen.measureText(whole).width; pen.font = `800 150px ${FONT}`; pen.fillText("99", 44 + w, 176);
+      DAYS.forEach((d, i) => { const x = 520 + i * 122, on = i === day; pen.fillStyle = on ? (i === 3 && !off ? red : fg) : bg; pen.fillRect(x, 34, 112, 74); pen.fillStyle = on ? bg : fg; pen.font = `800 54px ${FONT}`; pen.textAlign = "center"; pen.fillText(d, x + 56, 92); pen.textAlign = "left"; });
+      for (let i = 0; i <= Math.min(day, 3); i++) { const top = i === 3 ? 226 : 138; pen.fillStyle = i === 3 && !off ? red : fg; for (let a = 0; a < 122; a += 12) for (let b = top; b < 330; b += 12) if ((a / 12 + Math.round(b / 12)) % 2) pen.fillRect(520 + i * 122 + a, b, 8, 8); pen.fillRect(520 + i * 122, top - 8, 122, 10); }
+      pen.fillStyle = fg; pen.fillRect(520, 330, 480, 8); face.needsUpdate = true;
+    };
+    write(0, 0); solid.box(15.8, 6.3, 0.7, 0, 10.9, Z + 0.8, ink); for (const s of [-1, 1]) solid.box(0.6, 1, 0.6, s * 5, 10.1, Z + 0.8, ink); const board = new THREE.Mesh(new THREE.PlaneGeometry(15, 5.62), new THREE.MeshBasicMaterial({ map: face })); board.position.set(0, 14.05, Z + 1.17); g.add(board);
+    // the people who waited
+    const spots = [[-8.8, 3.6], [-7, 4.9], [-5.3, 3.4], [-3.6, 4.7], [-1.7, 3.5], [0.2, 4.9], [2, 3.5], [3.9, 4.8], [5.6, 3.5], [7.4, 4.9], [9.1, 3.7]], folk = spots.map(([x, z]) => { const m = mesh((k) => person(k, 0, 0, 0, pick(SHIRTS), 1.45)); m.position.set(x, 0.3, z); m.rotation.y = Math.PI; g.add(m); return { m, x, z }; });
+    const cart = mesh((k) => { for (let i = 0; i < 6; i++) k.box(0.09, 1, 0.09, -0.95 + i * 0.38, 0.75, 0.6, grey), k.box(0.09, 1, 0.09, -0.95 + i * 0.38, 0.75, -0.6, grey); for (const z of [-0.6, 0.6]) for (const y of [0.75, 1.2, 1.68]) k.box(2.1, 0.09, 0.09, 0, y, z, grey); k.box(2, 0.09, 1.2, 0, 0.7, 0, grey); k.box(0.1, 0.1, 1.4, -1.3, 1.85, 0, red); for (const x of [-0.8, 0.8]) for (const z of [-0.5, 0.5]) k.cyl(0.16, 0.16, 0.1, x, 0.05, z, ink, { rx: Math.PI / 2, seg: 10 }), k.box(0.07, 0.6, 0.07, x, 0.15, z, grey); k.box(0.8, 1.3, 0.7, -0.4, 0.8, 0, red); k.box(0.82, 0.4, 0.72, -0.4, 1.2, 0, paper); k.cyl(0.36, 0.36, 1.1, 0.45, 0.8, 0, paper, { seg: 12 }); k.cyl(0.37, 0.37, 0.4, 0.45, 1.1, 0, ink, { seg: 12 }); person(k, -2, 0, 0, C.yellow, 1.45); }); g.add(cart);
+    tree(-14, 7.8, 1.1, 0); tree(14.1, 7.6, 1.15, 1); tree(-9.4, -9, 1.5, 5); tree(9.8, -9.2, 1.4, 4);
+    let clock = 0, shown = "00"; const LOOP = 9.6;
+    ticks.push((t, dt) => {
+      clock = mod(clock + dt * lerp(0.6, 1, near()), LOOP); const day = clock < 1.35 ? 0 : clock < 2.7 ? 1 : clock < 4.05 ? 2 : 3, since = day === 3 ? clock - 4.05 : day === 0 ? clock : 9, flash = since < 0.12 ? 1 : since < 0.22 ? 2 : since < 0.34 && day === 3 ? 3 : 0;
+      if (`${day}${flash}` !== shown) { shown = `${day}${flash}`; write(day, flash); }
+      const joy = day === 3 ? smooth(0.3, 0.6, since) * (1 - smooth(4.4, 5.2, since)) : 0;
+      folk.forEach((f, i) => { f.m.position.y = 0.3 + joy * Math.abs(Math.sin(t * 6.5 + i * 0.9)) * 1.15; f.m.rotation.z = joy ? 0 : Math.sin(t * 1.1 + i * 1.7) * 0.06; f.m.rotation.y = Math.PI + joy * Math.sin(t * 3 + i) * 0.5; });
+      const ride = day === 3 ? since / 5.55 : -1; cart.visible = ride >= 0 && ride < 1; cart.position.set(lerp(-14.5, 15.5, clamp(ride, 0, 1)), 0.3 + Math.abs(Math.sin(t * 11)) * 0.06, 7.2);
+    });
+  }
+
+  // 7. visual search: photograph one thing, and everything like it steps forward
+  {
+    const g = plot(7, "#f0cdb8", 30), near = close(7);
     solid.box(19, 11.4, 6, 0, 0.3, -5, "#ff8f6b"); solid.box(19.6, 0.5, 6.6, 0, 11.7, -5, C.white); solid.box(19.6, 0.4, 6.6, 0, 3.2, -5, C.white);
     lit.box(7.4, 2.3, 0.14, -5, 0.5, -1.98, C.glass); lit.box(7.4, 2.3, 0.14, 5, 0.5, -1.98, C.glass); solid.box(1.8, 2.5, 0.16, 0, 0.35, -1.98, C.ink); awning(-5, 3, -1.4, 8.4, 1.5, C.white, C.pink); awning(5, 3, -1.4, 8.4, 1.5, C.white, C.pink);
     const shoe = (k) => { k.slab([[-0.75, 0], [0.8, 0], [0.8, 0.28], [0.25, 0.5], [-0.05, 0.9], [-0.7, 0.95]], 0.5, 0, -0.45, 0, C.blue); k.box(1.62, 0.14, 0.56, 0.02, -0.55, 0, C.white); };
@@ -657,10 +698,10 @@ export function createCity(canvas, options = {}) {
     ticks.push((t, dt) => { const T = 3.6, n = Math.floor(t / T), f = t - n * T, want = [0, 2, 1, 3][n % 4]; flash.material.opacity = f < 0.28 ? (1 - f / 0.28) * 0.95 : 0; items.forEach((o) => { const hit = o.kind === want && f > 0.18 && f < T - 0.35; o.on = damp(o.on, hit ? 1 : 0, 9, dt); o.m.position.z = -1.3 + o.on * 1.5; o.m.scale.setScalar(1 + o.on * 0.5); o.m.rotation.y = o.on * Math.sin(t * 2.2) * 0.7; o.halo.material.opacity = o.on * 0.95; }); glassG.rotation.z = Math.sin(t * 0.9) * 0.07; });
   }
 
-  // 7. price prediction: a street of towers that is really a price chart; three models vote on the last ones.
+  // 8. price prediction: a street of towers that is really a price chart; three models vote on the last ones.
   // options.street holds the visitor's own prices, if they drew some on the price page: ten past, three guesses, each 0 to 10
   {
-    const g = plot(7, "#e8d6a8", 32), near = close(7);
+    const g = plot(8, "#e8d6a8", 32), near = close(8);
     const own = options.street?.map((v) => 1.4 + v * 0.84), hist = own?.slice(0, 10) || [6.6, 7.4, 6.9, 8.4, 9.3, 8.6, 7.6, 6.2, 5.6, 6.1], xs = (i) => -13 + i * 2.05;
     hist.forEach((h, i) => { const c = ["#2fa39a", "#46b5a4"][i % 2]; solid.box(1.75, h, 3.4, xs(i), 0.3, -4.6, c); solid.box(1.95, 0.25, 3.6, xs(i), 0.3 + h, -4.6, C.white); for (let y = 0.9; y < h - 0.5; y += 1.15) for (const s of [-0.42, 0.42]) win(0.5, 0.65, 0.12, xs(i) + s, y, -2.88); });
     const votes = [C.pink, C.yellow, C.blue].map((c, i) => { const m = mesh((k) => { k.box(1.75, 1, 3.4, 0, 0, 0, c); }); m.position.set(xs(10 + i) + 0.35, 0.3, -4.6); g.add(m); const cap = mesh((k) => k.box(1.95, 0.25, 3.6, 0, 0, 0, C.white)); g.add(cap); return { m, cap }; });
@@ -677,9 +718,9 @@ export function createCity(canvas, options = {}) {
     });
   }
 
-  // 8. CommandOS: the CEO's tower sends work over three bridges and gets answers back
+  // 9. CommandOS: the CEO's tower sends work over three bridges and gets answers back
   {
-    const g = plot(8, "#cfd6e6", 31), near = close(8);
+    const g = plot(9, "#cfd6e6", 31), near = close(9);
     const tower = (x, z, w, h, c, d = w) => { solid.box(w, h, d, x, 0.3, z, c); solid.box(w + 0.4, 0.4, d + 0.4, x, h + 0.3, z, C.white); const cols = Math.floor(w / 1.15); for (let y = 1.2; y < h - 0.8; y += 1.5) for (let i = 0; i < cols; i++) { const o = (i + 0.5 - cols / 2) * (w / cols); win(0.78, 1, 0.12, x + o, y, z + d / 2); win(0.12, 1, 0.78, x + w / 2, y, z + o * d / w); win(0.12, 1, 0.78, x - w / 2, y, z + o * d / w); } };
     tower(0, -4, 6.4, 18, "#5b3f9e"); solid.box(4, 1.6, 4, 0, 18.7, -4, "#4b338a");
     solid.cyl(1.7, 1.5, 1, 0, 20.3, -4, C.yellow, { seg: 10 }); for (let i = 0; i < 5; i++) { const a = (i / 5) * TAU; solid.cyl(0.02, 0.46, 1.2, Math.cos(a) * 1.35, 21.2, -4 + Math.sin(a) * 1.35, C.yellow, { seg: 6 }); glow.ball(0.2, Math.cos(a) * 1.35, 22.5, -4 + Math.sin(a) * 1.35, C.pink, { d: 1 }); }
@@ -693,10 +734,10 @@ export function createCity(canvas, options = {}) {
     ticks.push((t) => balls.forEach((o) => { const T = 4.4, f = mod(t + o.j * 0.32 - o.i * 0.12, T) / T, a = hub[o.i], b = top[o.i], k = f < 0.36 ? smooth(0, 0.36, f) : f < 0.52 ? 1 : f < 0.88 ? 1 - smooth(0.52, 0.88, f) : 0; o.m.visible = (f > 0.01 && f < 0.36) || (f > 0.52 && f < 0.88); o.m.position.set(lerp(a[0], b[0], k), a[2] + 0.75 + Math.sin(k * Math.PI) * 0.5, lerp(a[1], b[1], k)); }));
   }
 
-  // 9. heart-rate monitor: a hospital whose heart beats at 72, or at your own pulse once you have measured it
+  // 10. heart-rate monitor: a hospital whose heart beats at 72, or at your own pulse once you have measured it
   {
     let ph = 0;
-    const g = plot(9, "#dfe6ea", 30), near = close(9);
+    const g = plot(10, "#dfe6ea", 30), near = close(10);
     solid.box(18, 8.4, 6.4, -1, 0.3, -4.6, C.white); solid.box(18.6, 0.5, 7, -1, 8.7, -4.6, C.red); solid.box(6.4, 5, 5.6, 10.8, 0.3, -4.4, "#f6cfd6"); solid.box(6.8, 0.4, 6, 10.8, 5.3, -4.4, C.white);
     for (let i = 0; i < 9; i++) { win(1.2, 1.2, 0.14, -9 + i * 2, 3.35, -1.36); if (Math.abs(i - 4) > 0.5) win(1.2, 1.5, 0.14, -9 + i * 2, 0.9, -1.36); } for (let i = 0; i < 3; i++) for (let j = 0; j < 2; j++) win(1.2, 1.1, 0.14, 9 + i * 1.8, 1 + j * 2, -1.56);
     solid.box(2.6, 2.5, 0.2, -1, 0.35, -1.3, C.ink); solid.box(4.6, 0.3, 2.6, -1, 3, -0.2, C.red); for (const s of [-1, 1]) solid.cyl(0.12, 0.12, 2.7, -1 + s * 2, 0.3, 0.9, C.white, { seg: 8 });
@@ -718,9 +759,9 @@ export function createCity(canvas, options = {}) {
     });
   }
 
-  // 10. Braille to speech: a library whose windows spell "hello", or whatever the visitor wrote on the Braille page
+  // 11. Braille to speech: a library whose windows spell "hello", or whatever the visitor wrote on the Braille page
   {
-    const g = plot(10, "#d9cfe4", 31), near = close(10);
+    const g = plot(11, "#d9cfe4", 31), near = close(11);
     const stone = "#f6e2c4", trim = "#fff6e6"; for (let i = 0; i < 3; i++) solid.box(24 - i, 0.3, 9.6 - i * 0.9, 0, 0.3 + i * 0.3, -3.6, "#e2d3bb");
     solid.box(21, 3.6, 6, 0, 1.2, -4.8, stone); lit.box(18.6, 2.5, 0.12, 0, 1.4, -1.8, C.glass); for (let i = 0; i < 9; i++) solid.cyl(0.32, 0.38, 3.3, -9.6 + i * 2.4, 1.2, -0.9, trim, { seg: 10 });
     solid.box(22, 0.7, 7.6, 0, 4.7, -4.2, trim); solid.box(21, 7.2, 6, 0, 5.4, -4.8, "#8a5cc4"); solid.box(22, 0.6, 7, 0, 12.6, -4.8, trim); solid.slab([[-7, 0], [7, 0], [0, 2.4]], 5.6, 0, 13.2, -4.8, stone); solid.cyl(0.8, 0.8, 0.2, 0, 13.95, -1.95, C.yellow, { seg: 14, rx: Math.PI / 2 });
@@ -826,7 +867,7 @@ export function createCity(canvas, options = {}) {
   addKit(ground, solidMat, false, true); addKit(solid, solidMat, true, true); addKit(lit, windowMat, false, true); addKit(dark, solidMat, false, true); const glowMesh = addKit(glow, glowMat, false, false);
 
   /* ----- things you can click ----- */
-  const hits = []; for (let i = 0; i < PLACES; i++) { const m = new THREE.Mesh(new THREE.BoxGeometry(27, i === 8 ? 20 : i === 4 || i === 5 ? 15 : 12, 17)); m.applyMatrix4(frameAt(i / PLACES, OFF)); m.translateY(i === 8 ? 10 : i === 4 || i === 5 ? 7.5 : 6); m.userData.stop = i; m.updateMatrixWorld(); hits.push(m); }
+  const hits = []; for (let i = 0; i < PLACES; i++) { const m = new THREE.Mesh(new THREE.BoxGeometry(27, i === 9 ? 20 : i === 4 || i === 5 || i === 6 ? 15 : 12, 17)); m.applyMatrix4(frameAt(i / PLACES, OFF)); m.translateY(i === 9 ? 10 : i === 4 || i === 5 || i === 6 ? 7.5 : 6); m.userData.stop = i; m.updateMatrixWorld(); hits.push(m); }
   const autoHit = new THREE.Mesh(new THREE.BoxGeometry(5, 4, 3.4)); autoHit.userData.auto = true;
   const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
 

@@ -1,0 +1,19 @@
+# What happened when people waited, for the diagram on Blink's page (_includes/flows/blink.html).
+# From 450,261 buying decisions, July to November 2026, scaled down to 100. Every decision was made on a Monday.
+# days: how many got a price at least 5% lower on day 1 to 28. bit, same, more: what the others paid on day 28.
+
+- key: wait
+  label: It said wait
+  days: [0, 0, 12, 1, 1, 0, 0, 0, 0, 10, 1, 1, 0, 0, 0, 0, 7, 1, 0, 0, 0, 0, 0, 6, 1, 0, 0, 0]
+  bit: 1
+  same: 53
+  more: 5
+  say: "Of 100 people it told to wait, 41 got a lower price, 35 of them on a Thursday. Five paid more. On average, waiting saved 8.2%."
+
+- key: now
+  label: It said buy now
+  days: [0, 0, 2, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0]
+  bit: 1
+  same: 72
+  more: 21
+  say: "Of 100 people it told to buy now, only 6 would have found a lower price, and 21 would have paid more. On average, waiting would have cost 4.5% extra."

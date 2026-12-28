@@ -1,0 +1,22 @@
+{%- comment -%} A month of waiting, with 100 people in it. Works without a script: it shows the people who were told to wait. assets/js/waiters.js adds the rest. {%- endcomment -%}
+{%- assign w = site.data.waiters[0] -%}
+{%- assign names = "Tue,Wed,Thu,Fri,Sat,Sun,Mon" | split: "," -%}
+{::nomarkdown}
+<figure class="waiters" data-waiters aria-label="A calendar of 28 days of waiting. Each tag is one person in a hundred, on the day they got a lower price.">
+<div class="waiters__pick" role="group" aria-label="Which advice they got" hidden>
+{%- for s in site.data.waiters -%}<button type="button" data-set="{{ forloop.index0 }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}">{{ s.label }}</button>{%- endfor -%}
+</div>
+<div class="waiters__week" aria-hidden="true">{%- for n in names -%}<span{% if n == "Thu" %} class="is-thu"{% endif %}>{{ n }}</span>{%- endfor -%}</div>
+<ol class="waiters__days" role="list" aria-hidden="true">
+{%- for n in w.days -%}<li data-day="{{ forloop.index }}"><small>{{ forloop.index }}</small><span>{%- for i in (1..n) -%}<i></i>{%- endfor -%}</span></li>{%- endfor -%}
+</ol>
+<div class="waiters__end" aria-hidden="true">
+<div class="is-same"><p><b>{{ w.same }}</b> paid the same</p><span>{%- for i in (1..w.same) -%}<i></i>{%- endfor -%}</span></div>
+<div class="is-more"><p><b>{{ w.more }}</b> paid more</p><span>{%- for i in (1..w.more) -%}<i></i>{%- endfor -%}</span></div>
+<div class="is-bit"><p><b>{{ w.bit }}</b> paid a bit less</p><span>{%- for i in (1..w.bit) -%}<i></i>{%- endfor -%}</span></div>
+</div>
+<figcaption data-say>{{ w.say }}</figcaption>
+<script type="application/json" data-sets>{{ site.data.waiters | jsonify }}</script>
+</figure>
+<script type="module" src="{{ '/assets/js/waiters.js' | relative_url }}"></script>
+{:/nomarkdown}
