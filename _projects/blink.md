@@ -1,6 +1,6 @@
 ---
 title: "Blink"
-description: "Buy now, or wait? Pick one of 85,864 supermarket products and Blink says whether a lower price is likely to come. Then slide back in time and check if it was right."
+description: "Buy now, or wait? Pick one of about 85,000 supermarket products and Blink says whether a lower price is likely to come. Then slide back in time and check if it was right."
 kind: Personal
 period: "2026"
 role: "Personal project, built with AI assistance. It follows on from the price prediction I did at HeyBobo.ai, but all of the code and data are new."
@@ -61,6 +61,8 @@ shops start their new weekly prices.
 - **It learns from decisions, not prices.** A small network sees 28 clues about a product, such as how long the price has
   stood still and how often waiting has paid off. It then guesses what waiting would save.
 - **It can't peek.** An automatic check wipes out the future and makes sure none of the clues change.
+- **It updates itself.** Every Saturday GitHub fetches the new prices, works out all the advice again, checks it and publishes
+  it. If anything fails, the old page stays up.
 - **The packages are drawn by code.** Each one is lit like a solid object, then turned into dots. Its shape is a guess from
   the product's name.
 
@@ -69,7 +71,7 @@ shops start their new weekly prices.
 - **"Wait" is a bet.** About half the time the price just stays the same. It pays off because the drops are big when they come.
 - **It was too sure of itself.** In the test, a "75% chance" came true 63% of the time. After a correction it's 69%.
 - **The shop matters.** It saved 8.0% at Save-On-Foods and 0.7% at Galleria, where prices hardly move.
-- **The prices are a snapshot.** They stop on 27 December 2026.
+- **Prices can be a few days old.** New ones come once a week, and the page shows their date.
 
 Prices come from [Project Hammer](https://www.projecthammer.org/), Jacob Filipp's open database of Canadian grocery prices.
 No shop is involved in this.
